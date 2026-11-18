@@ -88,7 +88,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
 </head>
 <body>
 <header>
-  <h1>🌍 Videos <span>Culturales</span> automáticos <small style="font-size:13px;font-weight:600;color:var(--muted);vertical-align:middle">versión 15 · videos bíblicos largos con imágenes</small></h1>
+  <h1>🌍 Videos <span>Culturales</span> automáticos <small style="font-size:13px;font-weight:600;color:var(--muted);vertical-align:middle">versión 17 · ropa limpia, fondos reales y 8K</small></h1>
   <p>Escribe un país → la página arma el video vertical con sus lugares históricos, turísticos y su cultura, con voz que narra cada lugar, música y efectos. Solo descargas y subes a TikTok.</p>
 </header>
 <main>
@@ -96,7 +96,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
     <div class="tabs">
       <button type="button" id="tabTk" class="tab on">📱 TikTok · video corto vertical</button>
       <button type="button" id="tabYt" class="tab">🎬 YouTube · video largo (10+ min)</button>
-      <button type="button" id="tabAn" class="tab">✏️ Animados · motivación</button>
+      <button type="button" id="tabAn" class="tab">✏️ Animados · motivación y chistes</button>
       <button type="button" id="tabCh" class="tab">✝️ Iglesia · mensajes bíblicos</button>
     </div>
     <div id="tkContent">
@@ -154,8 +154,8 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
         <div><label for="anLength">Duración</label>
           <select id="anLength"><option value="corto">~40 s (viral)</option><option value="medio" selected>~1 min</option><option value="largo">~3 min</option><option value="muylargo">~7 min (YouTube)</option></select></div>
         <div><label for="anSize">Formato</label>
-          <select id="anSize"><option value="v720">Vertical 720p</option><option value="v1080" selected>Vertical 1080p (TikTok/Reels/Shorts)</option><option value="v1440">Vertical 2K</option><option value="v2160">Vertical 4K</option>
-            <option value="h720">Horizontal 720p</option><option value="h1080">Horizontal 1080p (YouTube)</option><option value="h1440">Horizontal 2K</option><option value="h2160">Horizontal 4K</option></select></div>
+          <select id="anSize"><option value="v720">Vertical 720p</option><option value="v1080" selected>Vertical 1080p (TikTok/Reels/Shorts)</option><option value="v1440">Vertical 2K</option><option value="v2160">Vertical 4K</option><option value="v4320">Vertical 8K (muy lento)</option>
+            <option value="h720">Horizontal 720p</option><option value="h1080">Horizontal 1080p (YouTube)</option><option value="h1440">Horizontal 2K</option><option value="h2160">Horizontal 4K</option><option value="h4320">Horizontal 8K (muy lento, YouTube)</option></select></div>
         <div><label for="anCount">Cantidad de videos</label><input id="anCount" type="number" min="1" max="10" value="1"></div>
       </div>
       <h2>Guion</h2>
@@ -178,9 +178,14 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
       <h2>Reparto y estilo</h2>
       <div class="row3">
         <div><label for="anCastN">Personajes</label><select id="anCastN"><option value="1" selected>1 (narrador)</option><option value="2">2 (diálogo)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-        <div><label for="anTheme">Fondo</label><select id="anTheme"><option value="papel" selected>📄 Papel blanco</option><option value="crema">📜 Papel crema</option><option value="pizarra">🟩 Pizarra</option></select></div>
+        <div><label for="anTheme">Papel</label><select id="anTheme"><option value="papel" selected>📄 Papel blanco</option><option value="crema">📜 Papel crema</option><option value="pizarra">🟩 Pizarra</option></select></div>
         <div><label for="anAccent">Color de las palabras</label><input id="anAccent" type="color" value="#e0263f"></div>
       </div>
+      <div class="row">
+        <div><label for="anBgMode">Fondos de los lugares</label><select id="anBgMode"><option value="dibujo" selected>🎨 Dibujados (38 lugares animados)</option><option value="foto">📷 Fotos reales en alta calidad (hasta 4K)</option></select></div>
+        <div><label for="anBgFiles">O tus propias fotos/videos de fondo (uno por lugar)</label><input id="anBgFiles" type="file" accept="image/*,video/*" multiple></div>
+      </div>
+      <div class="hint">Fotos reales: para cada lugar (playa, parque, cocina, oficina, iglesia, metro…) la página busca en Wikimedia Commons fotos de alta calidad, las recorta a tu formato, les da un leve desenfoque de cine y un acercamiento lento. Si un lugar no tiene foto, se usa el dibujado. Los créditos salen al final.</div>
       <div class="hint" id="anCastHint"></div>
       <div id="anCast"></div>
       <label class="check"><input id="anSubs" type="checkbox" checked> Subtítulos (usa el estilo del apartado Subtítulos)</label>
@@ -204,8 +209,8 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
       <div class="hint">Acepta varias partes separadas por «;» (Génesis 5:24; Hebreos 11:5). Si la cita no existe en la Biblia, la página te avisa y no hace el video.</div>
       <div class="row3">
         <div><label for="chSize">Formato</label>
-          <select id="chSize"><option value="v720">Vertical 720p</option><option value="v1080" selected>Vertical 1080p (TikTok/Reels/Shorts)</option><option value="v1440">Vertical 2K</option><option value="v2160">Vertical 4K</option>
-            <option value="h720">Horizontal 720p</option><option value="h1080">Horizontal 1080p (YouTube)</option><option value="h1440">Horizontal 2K</option><option value="h2160">Horizontal 4K</option></select></div>
+          <select id="chSize"><option value="v720">Vertical 720p</option><option value="v1080" selected>Vertical 1080p (TikTok/Reels/Shorts)</option><option value="v1440">Vertical 2K</option><option value="v2160">Vertical 4K</option><option value="v4320">Vertical 8K (muy lento)</option>
+            <option value="h720">Horizontal 720p</option><option value="h1080">Horizontal 1080p (YouTube)</option><option value="h1440">Horizontal 2K</option><option value="h2160">Horizontal 4K</option><option value="h4320">Horizontal 8K (muy lento, YouTube)</option></select></div>
         <div><label for="chBg">Fondo animado</label><select id="chBg"></select></div>
         <div><label for="chCount">Cantidad de videos</label><input id="chCount" type="number" min="1" max="10" value="1"></div>
       </div>
@@ -292,6 +297,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
             <option value="1080" selected>1080p (Full HD)</option>
             <option value="1440">1440p (2K)</option>
             <option value="2160">2160p (4K)</option>
+            <option value="4320">4320p (8K · muy lento)</option>
           </select>
         </div>
       </div>
@@ -490,6 +496,7 @@ footer{max-width:1180px;margin:0 auto;padding:8px 16px 30px;color:var(--muted);f
           <option value="1080" selected>1080p (Full HD)</option>
           <option value="1440">1440p (2K)</option>
           <option value="2160">2160p (4K)</option>
+          <option value="4320">4320p (8K · muy lento, para YouTube)</option>
         </select>
       </div>
       <div>
@@ -1621,8 +1628,12 @@ async function mixAudio(S, music, opts){
 }
 
 /* ============================== CODIFICACIÓN ============================== */
-const QUALITY = { 720:[720,1280,6e6], 1080:[1080,1920,10e6], 1440:[1440,2560,20e6], 2160:[2160,3840,35e6] };
+const QUALITY = { 720:[720,1280,6e6], 1080:[1080,1920,10e6], 1440:[1440,2560,20e6], 2160:[2160,3840,35e6], 4320:[4320,7680,80e6] };
 async function pickVideoCodec(w, h, fps, bitrate){
+  if (w*h > 4096*2304){ // 8K: H.264 no llega; VP9 nivel 6.x o AV1
+    for (const [name, codec] of [["vp9", "vp09.00.61.08"], ["vp9", "vp09.00.60.08"], ["av1", "av01.0.16M.08"], ["av1", "av01.0.17M.08"]]){
+      const cfg = { codec, width: w, height: h, bitrate, framerate: fps, latencyMode: "quality" }; try { const r = await VideoEncoder.isConfigSupported(cfg); if (r.supported) return { name, cfg }; } catch(e){} }
+    return null; }
   const opts = [ ["avc", w >= 2160 ? ["avc1.640034","avc1.640033","avc1.4d0034"] : w >= 1440 ? ["avc1.640032","avc1.640033"] : w >= 1080 ? ["avc1.640028","avc1.640029","avc1.42E028"] : ["avc1.64001f","avc1.42E01f"]],
                  ["vp9", ["vp09.00.51.08","vp09.00.41.08"]], ["av1", ["av01.0.12M.08","av01.0.08M.08"]] ];
   for (const [name, codecs] of opts) for (const codec of codecs){
@@ -2284,7 +2295,7 @@ async function encodeLong(L, audio, res, fileHandle){
   catch(e){ if (st.writable) { try { await st.writable.abort(); } catch(_){} } throw e; }
 }
 async function encodeLongOnce(L, audio, res, fileHandle, st){
-  const Q = { 720: [1280, 720, 4e6], 1080: [1920, 1080, 6e6], 1440: [2560, 1440, 12e6], 2160: [3840, 2160, 24e6] }[res], [w, h, bitrate] = Q, fps = 30;
+  const Q = { 720: [1280, 720, 4e6], 1080: [1920, 1080, 6e6], 1440: [2560, 1440, 12e6], 2160: [3840, 2160, 24e6], 4320: [7680, 4320, 70e6] }[res], [w, h, bitrate] = Q, fps = 30;
   const vc = await pickVideoCodec(w, h, fps, bitrate);
   let acd = null; for (const [name, codec] of [["aac", "mp4a.40.2"], ["opus", "opus"]]){ try { const r = await AudioEncoder.isConfigSupported({codec, sampleRate: audio.sampleRate, numberOfChannels: 1, bitrate: 160000}); if (r.supported){ acd = {name, cfg: {codec, sampleRate: audio.sampleRate, numberOfChannels: 1, bitrate: 160000}}; break; } } catch(e){} }
   if (!vc || !acd) throw new Error("Tu navegador no puede codificar el video. Usa Chrome o Edge actualizados.");
@@ -2735,7 +2746,7 @@ function anPrompt(nicheKey, format, length, topic, cast){
   const N = NICHES[nicheKey], words = { corto: "90 a 110", medio: "150 a 180", largo: "450 a 520", muylargo: "1000 a 1150" }[length];
   const fmt = { historia: "una mini historia real o verosímil con giro y lección", lista: "una lista de 3 pasos prácticos numerados", verdades: "verdades duras dichas con empatía", carta: "una carta directa al espectador (para ti que...)", estoico: "una frase de un filósofo estoico (cita real y bien atribuida) y su aplicación a la vida actual", mix: "varias partes combinadas: historia, verdades y pasos" }[format];
   return `Escribe el guion de un video corto animado en español latino neutro para TikTok/Reels/Shorts.
-Nicho: ${N.name}.${topic ? ` Tema específico: ${topic}.` : ""}
+Nicho: ${N.name}.${topic ? ` Tema específico: ${topic}.` : ""}${nicheKey === "chistes" ? " Escribe entre 3 y 6 chistes blancos para toda la familia (pregunta y remate, o diálogo corto). Nada ofensivo ni de burla a grupos de personas. Pon el remate de cada chiste como una línea aparte con pose \"celebra\"." : ""}
 Formato: ${fmt}. Extensión total: ${words} palabras.
 Reglas de estilo para que retenga y se comparta:
 - La primera línea (tipo "hook") es un gancho de máximo 12 palabras que obligue a seguir viendo.
@@ -2783,36 +2794,51 @@ const AN_THEMES = {
 const AN_SKINS = { dibujo: null, clara: "#ffe2cc", media: "#e8b48f", morena: "#b97c55", oscura: "#7a4b2e" };
 // Modelos de personaje (todos originales). g = género para elegir voz/ropa por defecto
 const CHAR_PRESETS = {
-  leo:       { label: "🧢 Leo (chico con gorra)", g: "m", hair: "gorra", top: "camiseta", bottom: "short", shirt: "#3f9b4a", pants: "#2f5fa7", cap: "#2f5fa7", hairColor: "#1b1b1b" },
-  sofia:     { label: "👩 Sofía (pelo largo)", g: "f", hair: "largo", top: "camiseta", bottom: "falda", shirt: "#e0566f", pants: "#3a3f8f", hairColor: "#5a3420", lashes: true, blush: true },
-  mateo:     { label: "🧑 Mateo (sudadera)", g: "m", hair: "corto", top: "sudadera", bottom: "pantalon", shirt: "#7a8796", pants: "#2b2f3a", hairColor: "#1b1b1b" },
-  valentina: { label: "👱‍♀️ Valentina (coleta)", g: "f", hair: "coleta", top: "camiseta", bottom: "pantalon", shirt: "#f2a43a", pants: "#2f5fa7", hairColor: "#c98a2c", lashes: true, blush: true },
-  camila:    { label: "👩‍🦱 Camila (vestido)", g: "f", hair: "bob", top: "vestido", bottom: "none", shirt: "#7b4fd6", pants: "#7b4fd6", hairColor: "#1b1b1b", lashes: true, blush: true, earrings: true },
-  ejecutiva: { label: "👩‍💼 Laura (ejecutiva)", g: "f", hair: "mono", top: "saco", bottom: "falda", shirt: "#2b3445", pants: "#2b3445", hairColor: "#3a2414", lashes: true, glasses: true },
-  jefe:      { label: "👨‍💼 Ricardo (jefe)", g: "m", hair: "corto", top: "saco", bottom: "pantalon", shirt: "#33415c", pants: "#33415c", hairColor: "#2a2a2a", mustache: true, tie: "#c0392b" },
-  atleta:    { label: "🏃 Diego (atleta)", g: "m", hair: "cinta", top: "camiseta", bottom: "short", shirt: "#e8402e", pants: "#1b1b1b", hairColor: "#1b1b1b", band: "#ffffff" },
-  abuelo:    { label: "👴 Don Julio (abuelo)", g: "m", hair: "canas", top: "saco", bottom: "pantalon", shirt: "#8a6d4b", pants: "#5b5148", hairColor: "#d9d9d9", glasses: true, beard: true, scale: 0.95 },
-  abuela:    { label: "👵 Doña Rosa (abuela)", g: "f", hair: "monoGris", top: "vestido", bottom: "none", shirt: "#6aa38f", pants: "#6aa38f", hairColor: "#dcdcdc", glasses: true, blush: true, scale: 0.93 },
-  nino:      { label: "👦 Tomás (niño)", g: "m", hair: "corto", top: "camiseta", bottom: "short", shirt: "#2fa7c9", pants: "#f2a43a", hairColor: "#6b3e1f", scale: 0.74 },
-  nina:      { label: "👧 Lucía (niña)", g: "f", hair: "coletas", top: "vestido", bottom: "none", shirt: "#ff7aa8", pants: "#ff7aa8", hairColor: "#3a2414", lashes: true, blush: true, scale: 0.72 }
+  leo:       { label: "🧢 Leo (gorra, camiseta y short)", g: "m", hair: "gorra", top: "camiseta", bottom: "short", shirt: "#3f9b4a", pants: "#2f5fa7", cap: "#2f5fa7", hairColor: "#1b1b1b", shoe: "tenis", shoeColor: "#ffffff", print: "★" },
+  sofia:     { label: "👩 Sofía (pelo largo, blusa y falda)", g: "f", hair: "largo", top: "camiseta", bottom: "falda", shirt: "#e0566f", pants: "#3a3f8f", hairColor: "#5a3420", lashes: true, blush: true, shoe: "tenis", shoeColor: "#ffffff", necklace: true },
+  mateo:     { label: "🧑 Mateo (sudadera y jeans)", g: "m", hair: "corto", top: "sudadera", bottom: "jeans", shirt: "#7a8796", pants: "#3b5b8c", hairColor: "#1b1b1b", shoe: "tenis", shoeColor: "#222222" },
+  valentina: { label: "👱‍♀️ Valentina (coleta y jeans)", g: "f", hair: "coleta", top: "camiseta", bottom: "jeans", shirt: "#f2a43a", pants: "#4a6fa5", hairColor: "#c98a2c", lashes: true, blush: true, shoe: "tenis", shoeColor: "#ffffff" },
+  camila:    { label: "👩‍🦱 Camila (vestido y tacones)", g: "f", hair: "bob", top: "vestido", bottom: "none", shirt: "#7b4fd6", pants: "#7b4fd6", hairColor: "#1b1b1b", lashes: true, blush: true, earrings: true, shoe: "tacon", shoeColor: "#1b1b1b" },
+  ejecutiva: { label: "👩‍💼 Laura (ejecutiva)", g: "f", hair: "mono", top: "saco", bottom: "falda", shirt: "#2b3445", pants: "#2b3445", hairColor: "#3a2414", lashes: true, glasses: true, shoe: "tacon", shoeColor: "#1b1b1b", watch: "#d4af37" },
+  jefe:      { label: "👨‍💼 Ricardo (traje y corbata)", g: "m", hair: "corto", top: "saco", bottom: "traje", shirt: "#33415c", pants: "#33415c", hairColor: "#2a2a2a", mustache: true, tie: "#c0392b", shoe: "zapato", watch: "#d4af37" },
+  atleta:    { label: "🏃 Diego (atleta)", g: "m", hair: "cinta", top: "tirantes", bottom: "short", shirt: "#e8402e", pants: "#1b1b1b", hairColor: "#1b1b1b", band: "#ffffff", shoe: "tenis", shoeColor: "#2ecc71", socks: "#ffffff", number: "10" },
+  abuelo:    { label: "👴 Don Julio (abuelo)", g: "m", hair: "canas", top: "saco", bottom: "pantalon", shirt: "#8a6d4b", pants: "#5b5148", hairColor: "#d9d9d9", glasses: true, beard: true, scale: 0.95, shoe: "zapato" },
+  abuela:    { label: "👵 Doña Rosa (abuela)", g: "f", hair: "monoGris", top: "vestido", bottom: "none", shirt: "#6aa38f", pants: "#6aa38f", hairColor: "#dcdcdc", glasses: true, blush: true, scale: 0.93, shoe: "zapato", shoeColor: "#5a3a22", longSleeve: true, necklace: true },
+  nino:      { label: "👦 Tomás (niño)", g: "m", hair: "corto", top: "camiseta", bottom: "short", shirt: "#2fa7c9", pants: "#f2a43a", hairColor: "#6b3e1f", scale: 0.74, shoe: "tenis", shoeColor: "#e74c3c", bag: "#e67e22", socks: "#ffffff" },
+  nina:      { label: "👧 Lucía (niña)", g: "f", hair: "coletas", top: "vestido", bottom: "none", shirt: "#ff7aa8", pants: "#ff7aa8", hairColor: "#3a2414", lashes: true, blush: true, scale: 0.72, shoe: "tenis", shoeColor: "#ffffff", socks: "#ffffff" },
+  andres:    { label: "🧥 Andrés (chaqueta y jeans)", g: "m", hair: "rizos", top: "chaqueta", bottom: "jeans", shirt: "#2d3e50", inner: "#e74c3c", pants: "#3b5b8c", hairColor: "#2a1a10", shoe: "tenis", shoeColor: "#ffffff" },
+  daniela:   { label: "👩 Daniela (chaqueta y falda)", g: "f", hair: "trenza", top: "chaqueta", bottom: "falda", shirt: "#e8b4c8", inner: "#ffffff", pants: "#2d3e50", hairColor: "#7a3b1d", lashes: true, blush: true, earrings: true, shoe: "bota", shoeColor: "#3a2414" },
+  elena:     { label: "👩‍⚕️ Dra. Elena (bata)", g: "f", hair: "mono", top: "bata", bottom: "pantalon", shirt: "#ffffff", inner: "#4fb3a9", pants: "#4fb3a9", hairColor: "#1b1b1b", lashes: true, glasses: true, stetho: true, shoe: "tenis", shoeColor: "#ffffff" },
+  carlos:    { label: "🧔 Carlos (camisa y bermuda)", g: "m", hair: "rapado", top: "camisa", rolled: true, bottom: "bermuda", shirt: "#8fc1e3", pants: "#c9a96e", hairColor: "#2a1a10", beard: true, shoe: "tenis", shoeColor: "#8a5a35", watch: "#333333" },
+  mariana:   { label: "🏋️‍♀️ Mariana (deportiva)", g: "f", hair: "coleta", top: "tirantes", bottom: "deportivo", shirt: "#ff6b9a", pants: "#2b2b2b", hairColor: "#1b1b1b", lashes: true, shoe: "tenis", shoeColor: "#ffffff", phones: "#222222" },
+  pablo:     { label: "👨‍🍳 Pablo (chef)", g: "m", hair: "chef", top: "delantal", bottom: "pantalon", shirt: "#ffffff", inner: "#ffffff", pants: "#2b2b2b", hairColor: "#1b1b1b", mustache: true, tie: "#e74c3c", shoe: "zapato" },
+  isabel:    { label: "🧥 Isabel (abrigo largo y botas)", g: "f", hair: "largo", top: "abrigo", bottom: "pantalon", shirt: "#b5523b", inner: "#f1e3c8", pants: "#2b2b2b", hairColor: "#8a4b2a", lashes: true, earrings: true, shoe: "bota", shoeColor: "#3a2414" },
+  santi:     { label: "🎧 Santi (estudiante)", g: "m", hair: "flequillo", top: "sudadera", bottom: "jeans", shirt: "#6c5ce7", pants: "#34495e", hairColor: "#3a2414", shoe: "tenis", shoeColor: "#ffffff", bag: "#e17055", phones: "#222222" },
+  kevin:     { label: "🎸 Kevin (rockero)", g: "m", hair: "gorro", top: "chaqueta", bottom: "jeans", shirt: "#1e1e1e", inner: "#c0392b", pants: "#3a4a6b", cap: "#c0392b", hairColor: "#1b1b1b", shoe: "bota", shoeColor: "#111111" }
 };
+// Conjuntos de ropa para cambiar el de cualquier personaje: [nombre, parte de arriba, parte de abajo, zapatos]
+const AN_OUTFITS = { preset: ["Del personaje"], casual: ["Camiseta y jeans", "camiseta", "jeans", "tenis"], short: ["Camiseta y short", "camiseta", "short", "tenis"], chaqueta: ["Chaqueta y jeans", "chaqueta", "jeans", "tenis"],
+  camisa: ["Camisa y pantalón", "camisa", "pantalon", "zapato"], bermuda: ["Polo y bermuda", "polo", "bermuda", "tenis"], traje: ["Traje formal", "saco", "traje", "zapato"], deportivo: ["Deportivo", "tirantes", "deportivo", "tenis"],
+  sudadera: ["Sudadera y pants", "sudadera", "deportivo", "tenis"], vestido: ["Vestido", "vestido", "none", "tacon"], falda: ["Blusa y falda", "camisa", "falda", "tacon"], abrigo: ["Abrigo largo y botas", "abrigo", "pantalon", "bota"],
+  bata: ["Bata de doctor", "bata", "pantalon", "tenis"], overol: ["Overol", "overol", "jeans", "tenis"], chef: ["Chef", "delantal", "pantalon", "zapato"] };
 const AN_POSE_DEF = { // ángulos: 0 = hacia abajo, positivo = hacia afuera; codo relativo
-  habla:      { la: 12, le: 8,   ra: 40, re: 70,  ll: 4, rl: 4, head: 0,  mouth: "talk", brow: 0, talk: 1 },
+  habla:      { la: 12, le: 8,   ra: 40, re: 70,  ll: 4, rl: 4, head: 0,  mouth: "talk", brow: 0, talk: 1, hand: "open" },
   escucha:    { la: 10, le: 6,   ra: 10, re: 6,   ll: 4, rl: 4, head: 6,  mouth: "smile", brow: 0.5, listen: 1 },
   feliz:      { la: 14, le: 10,  ra: 14, re: 10,  ll: 5, rl: 5, head: 0,  mouth: "smile", brow: 0 },
   triste:     { la: 4,  le: 2,   ra: 4,  re: 2,   ll: 2, rl: 2, head: 12, mouth: "sad", brow: -1, slump: 1 },
   pensando:   { la: 10, le: 5,   ra: 150, re: 118, ll: 3, rl: 6, head: -6, mouth: "flat", brow: 1 },
-  senala:     { la: 10, le: 5,   ra: 92, re: 0,   ll: 5, rl: 5, head: 0,  mouth: "talk", brow: 0 },
+  senala:     { la: 10, le: 5,   ra: 92, re: 0,   ll: 5, rl: 5, head: 0,  mouth: "talk", brow: 0, hand: "point" },
   camina:     { la: 16, le: 10,  ra: 16, re: 10,  ll: 0, rl: 0, head: 0,  mouth: "smile", brow: 0, walk: 1 },
-  corre:      { la: 30, le: -80, ra: 30, re: -80, ll: 0, rl: 0, head: -4, mouth: "open", brow: -1, walk: 2 },
-  celebra:    { la: 155, le: -20, ra: 155, re: -20, ll: 10, rl: 10, head: -4, mouth: "open", brow: 1, jump: 1 },
-  decidido:   { la: 45, le: -89, ra: 45, re: -89, ll: 9, rl: 9, head: 0,  mouth: "smirk", brow: -2 },
+  corre:      { la: 30, le: -80, ra: 30, re: -80, ll: 0, rl: 0, head: -4, mouth: "open", brow: -1, walk: 2, hand: "fist" },
+  celebra:    { la: 155, le: -20, ra: 155, re: -20, ll: 10, rl: 10, head: -4, mouth: "open", brow: 1, jump: 1, hand: "open" },
+  decidido:   { la: 45, le: -89, ra: 45, re: -89, ll: 9, rl: 9, head: 0,  mouth: "smirk", brow: -2, hand: "fist" },
   cruzado:    { la: 28, le: -138, ra: 28, re: -138, ll: 6, rl: 6, head: 4, mouth: "flat", brow: -1 },
   cansado:    { la: 3,  le: 0,   ra: 3,  re: 0,   ll: 3, rl: 3, head: 16, mouth: "flat", brow: -1, slump: 1 },
   llora:      { la: 150, le: 118, ra: 150, re: 118, ll: 3, rl: 3, head: 14, mouth: "sad", brow: -2, slump: 1, tears: 1 },
-  enojado:    { la: 22, le: -25, ra: 22, re: -25, ll: 10, rl: 10, head: -2, mouth: "angry", brow: -3 },
-  sorprendido:{ la: 50, le: 70,  ra: 50, re: 70,  ll: 6, rl: 6, head: -3, mouth: "o", brow: 2 },
-  saluda:     { la: 12, le: 6,   ra: 140, re: 30, ll: 5, rl: 5, head: 0,  mouth: "smile", brow: 1, wave: 1 }
+  enojado:    { la: 22, le: -25, ra: 22, re: -25, ll: 10, rl: 10, head: -2, mouth: "angry", brow: -3, hand: "fist" },
+  sorprendido:{ la: 50, le: 70,  ra: 50, re: 70,  ll: 6, rl: 6, head: -3, mouth: "o", brow: 2, hand: "open" },
+  rie:        { la: 38, le: -105, ra: 38, re: -105, ll: 7, rl: 7, head: -12, mouth: "open", brow: 1.5, laugh: 1, hand: "open" },
+  saluda:     { la: 12, le: 6,   ra: 140, re: 30, ll: 5, rl: 5, head: 0,  mouth: "smile", brow: 1, wave: 1, hand: "open" }
 };
 const AN_POSES = Object.keys(AN_POSE_DEF);
 // Temblor de trazo a mano (cambia unas 8 veces por segundo)
@@ -2834,6 +2860,7 @@ function drawCharacter(g, ch, P, t, amp, T){
   if (P.walk){ bob = -Math.abs(Math.sin(tt*(P.walk > 1 ? 9 : 6)))*u*(P.walk > 1 ? 0.12 : 0.06); }
   if (P.jump){ const ph = (tt*1.6) % 1, air = Math.sin(ph*Math.PI); bob = -air*u*0.55; squash = ph < 0.08 || ph > 0.92 ? 0.9 : 1 + air*0.04; }
   const nod = amp > 0.05 ? Math.sin(tt*9)*u*0.05*amp : (P.listen ? Math.max(0, Math.sin(tt*2.3))*u*0.04 : 0);
+  if (P.laugh){ bob -= Math.abs(Math.sin(tt*16))*u*0.07; }
   const slump = P.slump ? u*0.12 : 0;
   const hipY = gy - 2.7*u*squash + bob, shY = hipY - 1.75*u*(1 + breathe*0.4) + slump, R = 1.08*u;
   const xC = x0 + sway, headX = xC + Math.sin((P.head || 0)*Math.PI/180)*u*0.25 + f*u*0.06, headY = shY - 0.38*u - R + nod + slump*0.5;
@@ -2841,8 +2868,12 @@ function drawCharacter(g, ch, P, t, amp, T){
   // sombra en el suelo
   g.fillStyle = T.dark ? "rgba(0,0,0,.25)" : "rgba(0,0,0,.13)"; g.beginPath(); g.ellipse(x0, gy + u*0.12, u*1.45*(1 + bob/u*0.25), u*0.2, 0, 0, Math.PI*2); g.fill();
   const limb = (sx, sy, a, e, l1, l2, side) => { const r = Math.PI/180, a1 = a*r*side, ex = sx + Math.sin(a1)*l1, ey = sy + Math.cos(a1)*l1, a2 = a1 + e*r*side, hx = ex + Math.sin(a2)*l2, hy = ey + Math.cos(a2)*l2; return [ex, ey, hx, hy]; };
-  // piernas: los pies quedan plantados en el suelo y la rodilla se dobla sola (cinemática inversa)
-  const longPants = ch.bottom === "pantalon", stepPh = tt*(P.walk > 1 ? 9 : 6);
+  // ===== cuerpo: piernas con grosor, ropa variada y manos con dedos =====
+  const skin = face, bt = ch.bottom || "pantalon", PANTS = ["pantalon", "jeans", "deportivo", "traje"], SHORTS = ["short", "bermuda"];
+  const longPants = PANTS.includes(bt), shorts = SHORTS.includes(bt), stepPh = tt*(P.walk > 1 ? 9 : 6);
+  const thick = (pts, col, w) => { g.strokeStyle = ink; g.lineWidth = w; anLine(g, pts, tt, jit*0.4); g.stroke(); g.strokeStyle = col; g.lineWidth = Math.max(1, w - lw*1.5); anLine(g, pts, tt, jit*0.4); g.stroke(); g.strokeStyle = ink; g.lineWidth = lw; };
+  const lerpP = (a, b, k) => [a[0] + (b[0] - a[0])*k, a[1] + (b[1] - a[1])*k];
+  const shoeT = ch.shoe || "tenis", shoeC = ch.shoeColor || (shoeT === "zapato" ? "#2a2018" : shoeT === "bota" ? "#3a2414" : shoeT === "tacon" ? "#c0392b" : "#f4f4f4");
   [[-1, P.ll], [1, P.rl]].forEach(([side, ang], k) => {
     const hx = xC + side*0.36*u, hy = hipY + 0.3*u;
     let fx = x0 + side*(0.4*u + Math.sin((ang || 0)*Math.PI/180)*1.1*u), fy = gy - 0.04*u, lift = 0;
@@ -2851,25 +2882,45 @@ function drawCharacter(g, ch, P, t, amp, T){
     const l1 = 1.2*u, l2 = 1.2*u; let dx = fx - hx, dy = fy - hy, d = Math.hypot(dx, dy); const maxD = (l1 + l2)*0.998;
     if (d > maxD){ fx = hx + dx/d*maxD; fy = hy + dy/d*maxD; dx = fx - hx; dy = fy - hy; d = maxD; }
     const a = (l1*l1 - l2*l2 + d*d)/(2*d), hk = Math.sqrt(Math.max(0, l1*l1 - a*a)), ux = dx/d, uy = dy/d;
-    const kx = hx + ux*a + uy*hk*side, ky = hy + uy*a - ux*hk*side;
-    const legPts = [[hx, hy], [kx, ky], [fx, fy - 0.08*u]];
-    if (longPants){ g.strokeStyle = ink; g.lineWidth = u*0.48; anLine(g, legPts, tt, jit*0.6); g.stroke(); g.strokeStyle = ch.pants; g.lineWidth = u*0.48 - lw*1.6; anLine(g, legPts, tt, jit*0.6); g.stroke(); g.lineWidth = lw; g.strokeStyle = ink; }
-    else { anLine(g, legPts, tt, jit*0.6); g.stroke(); }
-    // zapato plano, apuntando un poco hacia afuera; se inclina al levantarse
+    const kx = hx + ux*a + uy*hk*side, ky = hy + uy*a - ux*hk*side, hip = [hx, hy], knee = [kx, ky], ankle = [fx, fy - 0.14*u];
+    if (longPants){ thick([hip, knee, ankle], ch.pants, u*0.52);
+      if (bt === "jeans"){ g.save(); g.strokeStyle = "rgba(255,226,150,.75)"; g.lineWidth = Math.max(1, lw*0.3); g.setLineDash([u*0.09, u*0.07]); const o = side*0.13*u;
+        g.beginPath(); g.moveTo(hx + o, hy + 0.1*u); g.lineTo(kx + o, ky); g.lineTo(ankle[0] + o, ankle[1] - 0.12*u); g.stroke(); g.restore(); }
+      if (bt === "deportivo"){ g.save(); g.strokeStyle = "#ffffff"; g.lineWidth = u*0.06; const o = side*0.17*u; g.beginPath(); g.moveTo(hx + o, hy); g.lineTo(kx + o, ky); g.lineTo(ankle[0] + o, ankle[1] - 0.05*u); g.stroke(); g.restore(); }
+      if (bt === "traje"){ g.save(); g.strokeStyle = shade(ch.pants, 0.7); g.lineWidth = Math.max(1, lw*0.35); g.beginPath(); g.moveTo(hx, hy + 0.1*u); g.lineTo(kx, ky); g.lineTo(ankle[0], ankle[1]); g.stroke(); g.restore(); }
+      g.lineWidth = lw*0.6; g.beginPath(); g.moveTo(ankle[0] - 0.25*u, ankle[1] + 0.02*u); g.lineTo(ankle[0] + 0.25*u, ankle[1] + 0.02*u); g.stroke(); g.lineWidth = lw; }
+    else { thick([hip, knee, ankle], skin, u*0.36);
+      if (shorts || ch.socks){ thick([lerpP(knee, ankle, 0.72), ankle], ch.socks || "#ffffff", u*0.4); }
+      if (shorts){ const end = bt === "bermuda" ? lerpP(knee, ankle, 0.18) : lerpP(hip, knee, 0.72); thick(bt === "bermuda" ? [hip, knee, end] : [hip, end], ch.pants, u*0.6);
+        g.lineWidth = lw*0.6; g.beginPath(); g.moveTo(end[0] - 0.29*u, end[1]); g.lineTo(end[0] + 0.29*u, end[1]); g.stroke(); g.lineWidth = lw; } }
+    // zapatos: tenis con suela, zapato de vestir, bota o tacón
     const rot = side*(0.06 + lift*0.3), sq = lift > 0.05 ? 1 : 1 + 0.05*Math.max(0, Math.sin(stepPh*2));
-    g.save(); g.translate(fx + side*0.24*u, fy + 0.02*u); g.rotate(rot); g.scale(sq, 1/sq);
-    g.fillStyle = ink; g.beginPath(); g.ellipse(0, 0, 0.48*u, 0.22*u, 0, 0, Math.PI*2); g.fill();
-    g.fillStyle = "rgba(255,255,255,.28)"; g.beginPath(); g.ellipse(-side*0.1*u, -0.08*u, 0.17*u, 0.05*u, 0, 0, Math.PI*2); g.fill(); g.restore();
+    g.save(); g.translate(fx + side*0.24*u, fy + 0.02*u); g.rotate(rot); g.scale(sq, 1/sq); g.lineWidth = lw*0.7;
+    if (shoeT === "bota"){ g.fillStyle = shoeC; rrect(g, -0.28*u, -0.5*u, 0.46*u, 0.5*u, 0.08*u); g.fill(); g.stroke(); }
+    if (shoeT === "tacon"){ g.fillStyle = shoeC; g.fillRect(-side*0.3*u - 0.04*u, -0.02*u, 0.08*u, 0.2*u); g.beginPath(); g.ellipse(side*0.06*u, -0.02*u, 0.38*u, 0.16*u, 0, 0, Math.PI*2); g.fill(); g.stroke(); }
+    else { g.fillStyle = shoeC; g.beginPath(); g.ellipse(side*0.02*u, -0.02*u, 0.5*u, 0.23*u, 0, 0, Math.PI*2); g.fill(); g.stroke();
+      if (shoeT === "tenis"){ g.fillStyle = "#ffffff"; g.beginPath(); g.ellipse(side*0.02*u, 0.11*u, 0.5*u, 0.08*u, 0, 0, Math.PI*2); g.fill(); g.stroke();
+        g.lineWidth = lw*0.4; for (let q = 0; q < 3; q++){ g.beginPath(); g.moveTo(-side*0.05*u + side*q*0.1*u, -0.18*u); g.lineTo(side*0.03*u + side*q*0.1*u, -0.1*u); g.stroke(); } }
+      else { g.fillStyle = "rgba(255,255,255,.35)"; g.beginPath(); g.ellipse(side*0.15*u, -0.1*u, 0.15*u, 0.05*u, 0, 0, Math.PI*2); g.fill(); } }
+    g.restore(); g.lineWidth = lw;
   });
-  // ropa de abajo
+  // ropa de abajo (cadera)
   const grad = (c, y1, y2) => { const gr = g.createLinearGradient(0, y1, 0, y2); gr.addColorStop(0, c); gr.addColorStop(1, shade(c, 0.82)); return gr; };
-  if (ch.bottom === "short" || ch.bottom === "pantalon"){ g.fillStyle = grad(ch.pants, hipY, hipY + u); anLine(g, [[xC - 0.85*u, hipY - 0.1*u], [xC + 0.85*u, hipY - 0.1*u], [xC + 0.95*u, hipY + 0.95*u], [xC + 0.08*u, hipY + 0.95*u], [xC, hipY + 0.45*u], [xC - 0.08*u, hipY + 0.95*u], [xC - 0.95*u, hipY + 0.95*u]], tt, jit, true); g.fill(); g.stroke(); }
-  if (ch.bottom === "falda"){ g.fillStyle = grad(ch.pants, hipY, hipY + u); anLine(g, [[xC - 0.85*u, hipY - 0.1*u], [xC + 0.85*u, hipY - 0.1*u], [xC + 1.25*u + Math.sin(tt*3)*u*0.04, hipY + 1.0*u], [xC - 1.25*u + Math.sin(tt*3)*u*0.04, hipY + 1.0*u]], tt, jit, true); g.fill(); g.stroke(); }
+  if (longPants || shorts){ // la cadera se une a las piernas: mismo color, sin borde abajo
+    const hb = hipY + 0.62*u, hw = 0.64*u; g.fillStyle = ch.pants; g.beginPath(); g.moveTo(xC - 0.86*u, hipY - 0.1*u); g.lineTo(xC + 0.86*u, hipY - 0.1*u); g.lineTo(xC + hw, hb); g.lineTo(xC + 0.09*u, hb); g.lineTo(xC, hipY + 0.42*u); g.lineTo(xC - 0.09*u, hb); g.lineTo(xC - hw, hb); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(xC - hw, hb); g.lineTo(xC - 0.86*u, hipY - 0.1*u); g.moveTo(xC + hw, hb); g.lineTo(xC + 0.86*u, hipY - 0.1*u); g.moveTo(xC - 0.09*u, hb); g.lineTo(xC, hipY + 0.42*u); g.lineTo(xC + 0.09*u, hb); g.stroke();
+    g.fillStyle = shade(ch.pants, 0.7); g.fillRect(xC - 0.86*u, hipY - 0.1*u, 1.72*u, 0.12*u);
+    if (bt === "jeans" && ch.top !== "overol"){ g.lineWidth = lw*0.4; g.beginPath(); g.moveTo(xC - 0.55*u, hipY + 0.05*u); g.quadraticCurveTo(xC - 0.35*u, hipY + 0.35*u, xC - 0.1*u, hipY + 0.05*u); g.stroke(); g.lineWidth = lw; } }
+  if (bt === "falda"){ g.fillStyle = grad(ch.pants, hipY, hipY + u); anLine(g, [[xC - 0.85*u, hipY - 0.1*u], [xC + 0.85*u, hipY - 0.1*u], [xC + 1.25*u + Math.sin(tt*3)*u*0.04, hipY + 1.0*u], [xC - 1.25*u + Math.sin(tt*3)*u*0.04, hipY + 1.0*u]], tt, jit, true); g.fill(); g.stroke(); }
+  // mochila (detrás del cuerpo)
+  const back = -(f || 1);
+  if (ch.bag){ g.fillStyle = ch.bag; rrect(g, xC + back*0.55*u - 0.55*u, shY + 0.15*u, 1.1*u, 1.45*u, 0.3*u); g.fill(); g.stroke(); }
   // torso
-  const top = ch.top || "camiseta", torsoBottom = top === "vestido" ? hipY + 1.15*u : hipY + 0.05*u, wide = top === "vestido" ? 1.3 : 0.92;
-  g.fillStyle = grad(ch.shirt, shY, torsoBottom);
-  anLine(g, [[xC - 0.78*u, shY], [xC + 0.78*u, shY], [xC + 1.25*u, shY + 0.55*u], [xC + 0.95*u, shY + 0.85*u], [xC + 0.85*u, shY + 0.5*u], [xC + wide*u + (top === "vestido" ? Math.sin(tt*3)*u*0.05 : 0), torsoBottom],
-    [xC - wide*u + (top === "vestido" ? Math.sin(tt*3)*u*0.05 : 0), torsoBottom], [xC - 0.85*u, shY + 0.5*u], [xC - 0.95*u, shY + 0.85*u], [xC - 1.25*u, shY + 0.55*u]], tt, jit, true); g.fill(); g.stroke();
+  const top = ch.top || "camiseta", coat = top === "bata" || top === "abrigo", sw3 = (top === "vestido" || coat) ? Math.sin(tt*3)*u*0.05 : 0;
+  const torsoBottom = top === "vestido" ? hipY + 1.15*u : top === "abrigo" ? hipY + 1.75*u : top === "bata" ? hipY + 1.35*u : hipY + 0.05*u, wide = top === "vestido" ? 1.3 : coat ? 1.15 : 0.92;
+  const torso = [[xC - 0.8*u, shY], [xC + 0.8*u, shY], [xC + 0.98*u, shY + 0.38*u], [xC + 0.9*u, shY + 0.9*u], [xC + wide*u + sw3, torsoBottom], [xC - wide*u + sw3, torsoBottom], [xC - 0.9*u, shY + 0.9*u], [xC - 0.98*u, shY + 0.38*u]];
+  g.fillStyle = grad(ch.shirt, shY, torsoBottom); anLine(g, torso, tt, jit, true); g.fill(); g.stroke();
+  const inner = ch.inner || "#ffffff";
   g.lineWidth = lw*0.6;
   if (top === "saco"){ g.fillStyle = "#ffffff"; anLine(g, [[xC - 0.3*u, shY], [xC, shY + 0.75*u], [xC + 0.3*u, shY]], tt, jit, true); g.fill(); g.stroke();
     anLine(g, [[xC - 0.3*u, shY], [xC - 0.08*u, shY + 1.0*u]], tt, jit); g.stroke(); anLine(g, [[xC + 0.3*u, shY], [xC + 0.08*u, shY + 1.0*u]], tt, jit); g.stroke();
@@ -2877,25 +2928,71 @@ function drawCharacter(g, ch, P, t, amp, T){
     g.fillStyle = ink; [0.85, 1.25].forEach(k => { g.beginPath(); g.arc(xC + 0.12*u, shY + k*u, u*0.05, 0, Math.PI*2); g.fill(); }); }
   else if (top === "sudadera"){ anLine(g, [[xC - 0.45*u, shY + 0.05*u], [xC, shY + 0.35*u], [xC + 0.45*u, shY + 0.05*u]], tt, jit); g.stroke();
     anLine(g, [[xC - 0.1*u, shY + 0.3*u], [xC - 0.12*u, shY + 0.75*u]], tt, jit); g.stroke(); anLine(g, [[xC + 0.1*u, shY + 0.3*u], [xC + 0.12*u, shY + 0.75*u]], tt, jit); g.stroke();
-    anLine(g, [[xC - 0.55*u, hipY - 0.45*u], [xC + 0.55*u, hipY - 0.45*u]], tt, jit); g.stroke(); }
-  else { anLine(g, [[xC - 0.3*u, shY + 0.02*u], [xC, shY + 0.22*u], [xC + 0.3*u, shY + 0.02*u]], tt, jit); g.stroke(); }
+    g.save(); g.strokeStyle = shade(ch.shirt, 0.65); g.lineWidth = lw*0.5; g.beginPath(); g.moveTo(xC - 0.45*u, hipY - 0.15*u); g.lineTo(xC - 0.35*u, hipY - 0.55*u); g.lineTo(xC + 0.35*u, hipY - 0.55*u); g.lineTo(xC + 0.45*u, hipY - 0.15*u); g.stroke(); g.restore(); }
+  else if (top === "chaqueta" || coat){ const vb = coat ? shY + 0.95*u : hipY + 0.02*u; g.fillStyle = inner; g.beginPath(); g.moveTo(xC - 0.32*u, shY + 0.02*u); g.lineTo(xC + 0.32*u, shY + 0.02*u); g.lineTo(xC + (coat ? 0.04 : 0.2)*u, vb); g.lineTo(xC - (coat ? 0.04 : 0.2)*u, vb); g.closePath(); g.fill();
+    g.save(); g.lineWidth = lw*0.55; g.beginPath(); g.moveTo(xC - 0.32*u, shY + 0.02*u); g.lineTo(xC - (coat ? 0.04 : 0.2)*u, vb); g.moveTo(xC + 0.32*u, shY + 0.02*u); g.lineTo(xC + (coat ? 0.04 : 0.2)*u, vb); g.stroke(); g.restore();
+    g.fillStyle = shade(ch.shirt, 0.86); g.save(); g.lineWidth = lw*0.55; [-1, 1].forEach(s => { g.beginPath(); g.moveTo(xC + s*0.3*u, shY); g.lineTo(xC + s*0.6*u, shY + 0.08*u); g.lineTo(xC + s*0.27*u, shY + 0.65*u); g.closePath(); g.fill(); g.stroke(); }); g.restore();
+    if (coat){ g.save(); g.strokeStyle = shade(ch.shirt, 0.65); g.lineWidth = lw*0.5; [-1, 1].forEach(s => { g.beginPath(); g.moveTo(xC + s*0.62*u - 0.22*u, hipY + 0.18*u); g.lineTo(xC + s*0.62*u + 0.22*u, hipY + 0.18*u); g.stroke(); }); g.beginPath(); g.moveTo(xC, shY + 0.95*u); g.lineTo(xC, torsoBottom); g.stroke();
+      g.fillStyle = shade(ch.shirt, 0.6); [0.2, 0.55].forEach(k => { g.beginPath(); g.arc(xC + 0.1*u, hipY - 0.45*u + k*u, 0.05*u, 0, 7); g.fill(); }); g.restore();
+      if (top === "abrigo"){ g.fillStyle = shade(ch.shirt, 0.7); g.fillRect(xC - 0.95*u, hipY - 0.2*u, 1.9*u, 0.18*u); g.fillStyle = "#d4af37"; g.fillRect(xC - 0.1*u, hipY - 0.22*u, 0.2*u, 0.22*u); }
+      if (ch.stetho){ g.strokeStyle = "#555"; g.lineWidth = lw*0.7; g.beginPath(); g.moveTo(xC - 0.3*u, shY + 0.05*u); g.quadraticCurveTo(xC - 0.45*u, shY + 0.9*u, xC - 0.05*u, shY + 1.0*u); g.stroke(); g.fillStyle = "#999"; g.beginPath(); g.arc(xC - 0.05*u, shY + 1.0*u, 0.09*u, 0, 7); g.fill(); g.strokeStyle = ink; } }
+    else { g.strokeStyle = shade(ch.shirt, 0.7); g.lineWidth = lw*0.45; [-1, 1].forEach(s => { g.beginPath(); g.moveTo(xC + s*0.21*u, shY + 0.7*u); g.lineTo(xC + s*0.2*u, hipY); g.stroke(); }); g.strokeStyle = ink; } }
+  else if (top === "camisa" || top === "polo"){ g.save(); g.lineWidth = lw*0.55; g.fillStyle = shade(ch.shirt, 1.12); [-1, 1].forEach(s => { g.beginPath(); g.moveTo(xC, shY + 0.18*u); g.lineTo(xC + s*0.36*u, shY - 0.03*u); g.lineTo(xC + s*0.3*u, shY + 0.26*u); g.closePath(); g.fill(); g.stroke(); });
+    g.fillStyle = shade(ch.shirt, 0.55); for (let q = 0; q < (top === "polo" ? 2 : 5); q++){ g.beginPath(); g.arc(xC, shY + 0.35*u + q*0.3*u, u*0.04, 0, Math.PI*2); g.fill(); }
+    if (top === "camisa"){ g.strokeStyle = shade(ch.shirt, 0.7); g.lineWidth = lw*0.4; g.beginPath(); g.moveTo(xC + 0.06*u, shY + 0.22*u); g.lineTo(xC + 0.06*u, hipY); g.stroke(); } g.restore(); }
+  else if (top === "overol"){ // una sola pieza: el peto se une al pantalón sin costuras encimadas
+    anLine(g, [[xC - 0.3*u, shY + 0.02*u], [xC, shY + 0.22*u], [xC + 0.3*u, shY + 0.02*u]], tt, jit); g.stroke();
+    const by0 = shY + 0.5*u, bw0 = 0.46*u, bw1 = 0.93*u;
+    g.fillStyle = grad(ch.pants, by0, hipY + 0.4*u); g.beginPath(); g.moveTo(xC - bw0, by0); g.lineTo(xC + bw0, by0); g.lineTo(xC + bw1, hipY + 0.06*u); g.lineTo(xC + 0.95*u, hipY + 0.3*u); g.lineTo(xC - 0.95*u, hipY + 0.3*u); g.lineTo(xC - bw1, hipY + 0.06*u); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(xC - bw1, hipY + 0.05*u); g.lineTo(xC - bw0, by0); g.lineTo(xC + bw0, by0); g.lineTo(xC + bw1, hipY + 0.05*u); g.stroke();
+    g.strokeStyle = shade(ch.pants, 0.75); g.lineWidth = lw*0.8; [-1, 1].forEach(s2 => { g.beginPath(); g.moveTo(xC + s2*0.36*u, by0); g.lineTo(xC + s2*0.52*u, shY + 0.03*u); g.stroke(); });
+    g.lineWidth = Math.max(1, lw*0.3); g.setLineDash([u*0.06, u*0.05]); g.strokeStyle = "rgba(255,226,150,.8)"; g.strokeRect(xC - 0.22*u, by0 + 0.18*u, 0.44*u, 0.3*u); g.setLineDash([]);
+    g.fillStyle = "#d4af37"; [-1, 1].forEach(s2 => { g.beginPath(); g.arc(xC + s2*0.36*u, by0 + 0.06*u, 0.06*u, 0, 7); g.fill(); }); g.strokeStyle = ink; g.lineWidth = lw*0.6; }
+  else if (top === "delantal"){ g.save(); g.lineWidth = lw*0.6; g.fillStyle = "#ffffff"; g.beginPath(); g.moveTo(xC - 0.36*u, shY + 0.32*u); g.lineTo(xC + 0.36*u, shY + 0.32*u); g.lineTo(xC + 0.42*u, hipY - 0.15*u); g.lineTo(xC + 0.7*u, hipY - 0.1*u); g.lineTo(xC + 0.66*u, hipY + 0.7*u);
+    g.quadraticCurveTo(xC, hipY + 0.8*u, xC - 0.66*u, hipY + 0.7*u); g.lineTo(xC - 0.7*u, hipY - 0.1*u); g.lineTo(xC - 0.42*u, hipY - 0.15*u); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(xC - 0.3*u, shY + 0.32*u); g.lineTo(xC - 0.18*u, shY); g.moveTo(xC + 0.3*u, shY + 0.32*u); g.lineTo(xC + 0.18*u, shY); g.stroke(); g.restore();
+    g.fillStyle = ch.tie || "#e74c3c"; anLine(g, [[xC - 0.25*u, shY + 0.02*u], [xC + 0.25*u, shY + 0.02*u], [xC, shY + 0.28*u]], tt, jit, true); g.fill(); g.stroke(); }
+  else if (top === "tirantes"){ g.fillStyle = skin; anLine(g, [[xC - 0.4*u, shY - 0.01*u], [xC, shY + 0.32*u], [xC + 0.4*u, shY - 0.01*u]], tt, jit, true); g.fill(); g.stroke();
+    if (ch.number){ g.fillStyle = "#fff"; g.font = `800 ${0.55*u}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText(ch.number, xC, shY + 1.1*u); } }
+  else { anLine(g, [[xC - 0.3*u, shY + 0.02*u], [xC, shY + 0.22*u], [xC + 0.3*u, shY + 0.02*u]], tt, jit); g.stroke();
+    if (ch.print){ g.fillStyle = "rgba(255,255,255,.85)"; g.font = `800 ${0.42*u}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText(ch.print, xC, shY + 0.95*u); } }
+  if (ch.bag){ g.strokeStyle = shade(ch.bag, 0.7); g.lineWidth = u*0.13; g.beginPath(); g.moveTo(xC - back*0.5*u, shY + 0.05*u); g.quadraticCurveTo(xC - back*0.65*u, shY + 0.6*u, xC - back*0.55*u, shY + 1.05*u); g.stroke(); g.strokeStyle = ink; }
+  if (ch.necklace){ g.strokeStyle = "#d4af37"; g.lineWidth = lw*0.5; g.beginPath(); g.arc(xC, shY - 0.1*u, 0.42*u, 0.25*Math.PI, 0.75*Math.PI); g.stroke(); g.strokeStyle = ink; }
   g.lineWidth = lw;
-  // brazos: al hablar gesticulan siguiendo la voz
+  // brazos con mangas (cortas, largas, remangadas o sin mangas) y manos con cinco dedos
+  const SLEEVE = { camiseta: "short", polo: "short", vestido: ch.longSleeve ? "long" : "short", tirantes: "none", camisa: ch.rolled ? "roll" : "long", saco: "long", sudadera: "long", chaqueta: "long", bata: "long", abrigo: "long", overol: "short", delantal: "short" };
+  const sleeve = ch.sleeve || SLEEVE[top] || "short", sleeveC = top === "overol" || top === "delantal" ? inner : ch.shirt;
   const wave = P.wave ? Math.sin(tt*9)*22 : 0;
   const gest = P.talk ? (amp*18 + Math.sin(tt*3.1)*8) : 0, alt = (ch.gesture || 0) % 3;
   const arms = [[-1, P.la + (alt === 1 ? gest*0.8 : 0), P.le + (alt === 1 ? gest : 0)], [1, P.ra + wave + (alt !== 1 ? gest*0.6 : gest*0.8), P.re + (P.wave ? wave*0.5 : gest)]];
+  const hand = (x, y, ang, kind, side) => { const r = 0.2*u, F = [];
+    if (kind === "point"){ F.push([0, r*0.6, 0, r*1.9, r*0.46], [-side*r*0.55, r*0.3, -side*0.9, r*0.7, r*0.42]); }
+    else if (kind === "open"){ [-0.5, -0.17, 0.17, 0.5].forEach((a2, q) => F.push([Math.sin(a2)*r*0.7, r*0.55, a2*1.1, r*[1.25, 1.5, 1.45, 1.15][q], r*0.42])); F.push([-side*r*0.75, r*0.05, -side*1.15, r*1.0, r*0.44]); }
+    else if (kind === "relax"){ [-0.18, -0.06, 0.06, 0.18].forEach((a2, q) => F.push([Math.sin(a2)*r*1.5, r*0.6, a2*0.6, r*[1.0, 1.2, 1.15, 0.95][q], r*0.42])); F.push([-side*r*0.7, r*0.15, -side*0.6, r*0.85, r*0.44]); }
+    g.save(); g.translate(x, y); g.rotate(ang - Math.PI/2); const rp = kind === "fist" ? r*1.15 : r;
+    const fing = (col, extra) => F.forEach(([bx, by, a2, len, w]) => { g.strokeStyle = col; g.lineWidth = w + extra; g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + Math.sin(-a2)*len*-1, by + Math.cos(a2)*len); g.stroke(); });
+    fing(ink, lw*1.2); g.fillStyle = ink; g.beginPath(); g.arc(0, r*0.25, rp + lw*0.6, 0, Math.PI*2); g.fill();
+    fing(skin, 0); g.fillStyle = skin; g.beginPath(); g.arc(0, r*0.25, rp, 0, Math.PI*2); g.fill();
+    if (kind === "fist"){ g.strokeStyle = ink; g.lineWidth = lw*0.35; for (let q = -1; q <= 1; q++){ g.beginPath(); g.moveTo(q*r*0.45, r*0.55); g.lineTo(q*r*0.45, r*1.0); g.stroke(); } }
+    g.restore(); g.strokeStyle = ink; g.lineWidth = lw; };
   arms.forEach(([side, a, e]) => {
-    const sx = xC + side*0.85*u, sy = shY + 0.3*u, [ex, ey, hx, hy] = limb(sx, sy, a, e, 1.05*u, 1.0*u, side);
-    if (top === "saco" || top === "sudadera"){ g.strokeStyle = ink; g.lineWidth = u*0.36; anLine(g, [[sx, sy], [ex, ey], [hx, hy]], tt, jit); g.stroke(); g.strokeStyle = shade(ch.shirt, 0.95); g.lineWidth = u*0.36 - lw*1.5; anLine(g, [[sx, sy], [ex, ey], [hx, hy]], tt, jit); g.stroke(); g.lineWidth = lw; g.strokeStyle = ink; }
-    else { anLine(g, [[sx, sy], [ex, ey], [hx, hy]], tt, jit); g.stroke(); }
-    g.fillStyle = ink; g.beginPath(); g.ellipse(hx, hy, 0.24*u, 0.3*u, 0, 0, Math.PI*2); g.fill();
+    const sx = xC + side*0.85*u, sy = shY + 0.3*u, [ex, ey, hx, hy] = limb(sx, sy, a, e, 1.05*u, 1.0*u, side), S0 = [sx, sy], E = [ex, ey], Hh = [hx, hy];
+    thick([S0, E, Hh], skin, u*0.3);
+    if (sleeve === "long") thick([S0, E, lerpP(E, Hh, 0.78)], sleeveC, u*0.36);
+    else if (sleeve === "roll") thick([S0, E, lerpP(E, Hh, 0.3)], sleeveC, u*0.36);
+    else if (sleeve === "short") thick([S0, lerpP(S0, E, 0.58)], sleeveC, u*0.42);
+    if (ch.watch && side === -1){ const w0 = lerpP(E, Hh, 0.8); g.fillStyle = ch.watch; g.beginPath(); g.arc(w0[0], w0[1], 0.11*u, 0, 7); g.fill(); g.stroke(); }
+    const kind = P.hand === "point" ? (side === 1 ? "point" : "relax") : P.hand === "fist" ? "fist" : (P.hand === "open" || P.wave || (P.talk && amp > 0.05)) ? (side === 1 || P.hand === "open" ? "open" : "relax") : "relax";
+    hand(hx, hy, Math.atan2(hy - ey, hx - ex), kind, side);
   });
   // cuello
-  anLine(g, [[xC, shY], [headX, headY + R*0.92]], tt, jit); g.stroke();
+  thick([[xC, shY + 0.05*u], [headX, headY + R*0.9]], skin, u*0.34);
   // pelo de atrás (largo, coletas)
   const hc = ch.hairColor || ink;
   if (ch.hair === "largo"){ g.fillStyle = hc; g.beginPath(); g.moveTo(headX - R*1.05, headY - R*0.1); g.quadraticCurveTo(headX - R*1.25, headY + R*1.3, headX - R*0.7 + Math.sin(tt*2)*R*0.05, headY + R*1.75);
     g.lineTo(headX + R*0.7 + Math.sin(tt*2)*R*0.05, headY + R*1.75); g.quadraticCurveTo(headX + R*1.25, headY + R*1.3, headX + R*1.05, headY - R*0.1); g.closePath(); g.fill(); g.stroke(); }
+  if (ch.hair === "trenza"){ g.fillStyle = hc; for (let q = 0; q < 5; q++){ const by = headY + R*0.5 + q*R*0.38, bx = headX - (f || 1)*R*0.75 + Math.sin(tt*2 + q*0.6)*R*0.05*q;
+      g.beginPath(); g.ellipse(bx, by, R*0.24 - q*R*0.02, R*0.22, (q % 2 ? 0.4 : -0.4), 0, Math.PI*2); g.fill(); g.stroke(); } }
   if (ch.hair === "coletas"){ g.fillStyle = hc; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(headX + s*R*1.15, headY + R*0.2 + Math.sin(tt*3 + s)*R*0.05, R*0.3, R*0.55, s*0.4, 0, Math.PI*2); g.fill(); g.stroke(); }); }
   // cabeza
   g.fillStyle = face; g.beginPath(); const [cx, cy] = anJit(headX, headY, tt, jit*0.5); g.arc(cx, cy, R, 0, Math.PI*2); g.fill(); g.stroke();
@@ -2921,9 +3018,26 @@ function drawCharacter(g, ch, P, t, amp, T){
   } else if (ch.hair === "mono" || ch.hair === "monoGris"){
     g.fillStyle = hc; g.beginPath(); g.arc(headX, headY, R*1.03, Math.PI*1.02, Math.PI*1.98); g.quadraticCurveTo(headX, headY - R*0.5, headX - R*1.0, headY - R*0.15); g.fill();
     g.beginPath(); g.arc(headX, headY - R*1.15, R*0.38, 0, Math.PI*2); g.fill(); g.stroke();
+  } else if (ch.hair === "rizos"){
+    g.fillStyle = hc; for (let q = 0; q < 11; q++){ const ang = Math.PI*(0.95 + q*0.11); g.beginPath(); g.arc(headX + Math.cos(ang)*R*0.98, headY + Math.sin(ang)*R*0.92 - R*0.05, R*0.3, 0, Math.PI*2); g.fill(); g.stroke(); }
+    g.beginPath(); g.arc(headX, headY - R*0.2, R*0.9, Math.PI*1.05, Math.PI*1.95); g.fill();
+  } else if (ch.hair === "rapado"){
+    g.fillStyle = shade(hc === ink ? "#333333" : hc, 1); g.globalAlpha *= 0.55; g.beginPath(); g.arc(headX, headY, R*1.0, Math.PI*1.1, Math.PI*1.9); g.quadraticCurveTo(headX, headY - R*0.55, headX - R*0.95, headY - R*0.31); g.fill(); g.globalAlpha /= 0.55;
+  } else if (ch.hair === "flequillo" || ch.hair === "trenza"){
+    g.fillStyle = hc; g.beginPath(); g.arc(headX, headY, R*1.04, Math.PI*1.0, Math.PI*2.0); for (let q = 0; q <= 5; q++){ const xx = headX + R*0.95 - q*R*0.38; g.lineTo(xx, headY - R*(q % 2 ? 0.28 : 0.42)); } g.closePath(); g.fill(); g.stroke();
+  } else if (ch.hair === "gorro"){
+    g.fillStyle = ch.cap || "#c0392b"; g.beginPath(); g.arc(headX, headY - R*0.42, R*1.0, Math.PI, Math.PI*2); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = shade(ch.cap || "#c0392b", 0.8); rrect(g, headX - R*1.08, headY - R*0.62, R*2.16, R*0.3, R*0.1); g.fill(); g.stroke();
+    g.fillStyle = "#ffffff"; g.beginPath(); g.arc(headX, headY - R*1.48, R*0.2, 0, Math.PI*2); g.fill(); g.stroke();
+  } else if (ch.hair === "chef"){
+    g.fillStyle = "#ffffff"; rrect(g, headX - R*0.8, headY - R*1.35, R*1.6, R*0.75, R*0.1); g.fill(); g.stroke();
+    [-0.55, 0, 0.55].forEach(q => { g.beginPath(); g.arc(headX + q*R, headY - R*1.45, R*0.45, 0, Math.PI*2); g.fill(); g.stroke(); });
+    g.fillRect(headX - R*0.78, headY - R*1.3, R*1.56, R*0.6);
   } else if (ch.hair === "canas"){
     g.fillStyle = hc; [-1, 1].forEach(s => { g.beginPath(); g.ellipse(headX + s*R*0.88, headY - R*0.15, R*0.22, R*0.36, s*0.3, 0, Math.PI*2); g.fill(); g.stroke(); });
   }
+  if (ch.phones){ g.strokeStyle = ch.phones; g.lineWidth = R*0.16; g.beginPath(); g.arc(headX, headY, R*1.12, Math.PI*1.08, Math.PI*1.92); g.stroke(); g.strokeStyle = ink; g.lineWidth = lw;
+    g.fillStyle = ch.phones; [-1, 1].forEach(s2 => { rrect(g, headX + s2*R*1.05 - R*0.17, headY - R*0.25, R*0.34, R*0.55, R*0.12); g.fill(); g.stroke(); }); }
   // cara: ojos que miran hacia quien habla, parpadeo, cejas
   const look = clamp((ch.look || 0) + f*0.5, -1, 1), blinkT = (tt + seed*0.37) % 4.3, blink = blinkT < 0.12 ? 0.12 : 1, ey = headY + ((P.head || 0) > 8 ? R*0.12 : 0) - R*0.02;
   const ex0 = headX + f*R*0.08;
@@ -3035,6 +3149,51 @@ function drawAnScene(g, name, W, H, gy, t, T, reveal, hz, noGround){
 }
 
 /* ============================== ANIMADOS: AUDIO Y VIDEO ============================== */
+// Efectos de sonido de los animados: transiciones, palabras clave, chistes (remate y risas), campanita final,
+// pasos al caminar y sonido ambiente según el lugar (tráfico, pájaros, olas, lluvia, gente, teclados, monitor, motor…)
+function anSfx(oc, out, noise, A){
+  const env = (node, t0, a, peak, d) => { const gg = oc.createGain(); gg.gain.setValueAtTime(0.0001, t0); gg.gain.exponentialRampToValueAtTime(peak, t0 + a); gg.gain.exponentialRampToValueAtTime(0.0001, t0 + a + d); node.connect(gg); gg.connect(out); return gg; };
+  const tone = (type, f0, f1, t0, a, peak, d) => { const o = oc.createOscillator(); o.type = type; o.frequency.setValueAtTime(f0, t0); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t0 + a + d); env(o, t0, a, peak, d); o.start(t0); o.stop(t0 + a + d + 0.05); };
+  const burst = (t0, ftype, f, q, a, peak, d, f1) => { const n = oc.createBufferSource(); n.buffer = noise; const fl = oc.createBiquadFilter(); fl.type = ftype; fl.frequency.setValueAtTime(f, t0); if (f1) fl.frequency.exponentialRampToValueAtTime(f1, t0 + a + d); fl.Q.value = q; n.connect(fl); env(fl, t0, a, peak, d); n.start(t0, Math.random()*1.5); n.stop(t0 + a + d + 0.05); };
+  const pop = t0 => tone("sine", 500, 1100, t0, 0.01, 0.25, 0.14);
+  const swish = t0 => burst(t0, "bandpass", 800, 1.5, 0.08, 0.12, 0.25, 4000);
+  const chime = t0 => { [1318, 1760, 2093].forEach((f, k) => tone("sine", f, 0, t0 + k*0.09, 0.005, 0.12, 0.9)); };
+  const rimshot = t0 => { tone("sine", 160, 60, t0, 0.003, 0.5, 0.18); burst(t0 + 0.18, "bandpass", 2200, 0.8, 0.002, 0.35, 0.12); tone("sine", 140, 60, t0 + 0.36, 0.003, 0.45, 0.2); burst(t0 + 0.36, "highpass", 7000, 0.7, 0.003, 0.3, 0.9); };
+  // risas: varias "voces" que dicen ja-ja-ja con tono y ritmo distintos
+  const laugh = (t0, dur) => { for (let v = 0; v < 6; v++){ const f = 210 + v*45 + Math.random()*40, rate = 5.5 + Math.random()*2, st = t0 + Math.random()*0.25;
+    const o = oc.createOscillator(); o.type = "sawtooth"; o.frequency.setValueAtTime(f*1.15, st); o.frequency.linearRampToValueAtTime(f*0.85, st + dur);
+    const bp = oc.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 900 + v*120; bp.Q.value = 2.2; const gg = oc.createGain(); gg.gain.setValueAtTime(0, st);
+    const nHa = Math.floor(dur*rate); for (let k = 0; k < nHa; k++){ const tk = st + k/rate, pk = 0.06*(1 - k/nHa*0.7); gg.gain.setValueAtTime(0.0001, tk); gg.gain.linearRampToValueAtTime(pk, tk + 0.03); gg.gain.linearRampToValueAtTime(0.0001, tk + 0.6/rate); }
+    o.connect(bp); bp.connect(gg); gg.connect(out); o.start(st); o.stop(st + dur + 0.2); burst(st, "bandpass", 1800, 1, 0.05, 0.02, dur*0.8); } };
+  const step = t0 => { burst(t0, "lowpass", 400, 0.7, 0.004, 0.18, 0.08); };
+  const horn = t0 => { tone("square", 415, 0, t0, 0.01, 0.05, 0.22); tone("square", 330, 0, t0, 0.01, 0.04, 0.22); };
+  const bird = t0 => { for (let k = 0; k < 3; k++) tone("sine", 2600 + Math.random()*900, 4200, t0 + k*0.12, 0.005, 0.05, 0.07); };
+  const beep = t0 => tone("sine", 1000, 0, t0, 0.004, 0.06, 0.09);
+  const click = t0 => burst(t0, "highpass", 3000, 0.7, 0.001, 0.08, 0.03);
+  // ambiente continuo (bajo) por tramo de lugar
+  const bed = (t0, t1, ftype, f, q, vol, lfo) => { const n = oc.createBufferSource(); n.buffer = noise; n.loop = true; const fl = oc.createBiquadFilter(); fl.type = ftype; fl.frequency.value = f; fl.Q.value = q;
+    const gg = oc.createGain(); gg.gain.setValueAtTime(0.0001, t0); gg.gain.linearRampToValueAtTime(vol, t0 + 0.6); gg.gain.setValueAtTime(vol, Math.max(t0 + 0.6, t1 - 0.6)); gg.gain.linearRampToValueAtTime(0.0001, t1);
+    if (lfo){ const lo = oc.createOscillator(), lg = oc.createGain(); lo.frequency.value = lfo; lg.gain.value = vol*0.8; lo.connect(lg); lg.connect(gg.gain); lo.start(t0); lo.stop(t1); }
+    n.connect(fl); fl.connect(gg); gg.connect(out); n.start(t0); n.stop(t1); };
+  const AMB = { calle: ["lowpass", 300, 0.7, 0.05], carretera: ["lowpass", 260, 0.7, 0.08], noche: ["lowpass", 250, 0.7, 0.03], pueblo: ["lowpass", 300, 0.7, 0.02], lluvia: ["highpass", 2500, 0.5, 0.06],
+    playa: ["lowpass", 700, 0.6, 0.06, 0.12], lago: ["lowpass", 600, 0.6, 0.03, 0.15], piscina: ["lowpass", 900, 0.6, 0.03, 0.2], restaurante: ["bandpass", 600, 0.8, 0.035], cafe: ["bandpass", 650, 0.8, 0.03],
+    mercado: ["bandpass", 700, 0.8, 0.045], fiesta: ["bandpass", 500, 0.7, 0.04], supermercado: ["bandpass", 800, 0.8, 0.02], autobus: ["lowpass", 180, 0.7, 0.07, 0.6], metro: ["lowpass", 220, 0.7, 0.08, 1.4],
+    aeropuerto: ["lowpass", 400, 0.7, 0.04], estacion: ["lowpass", 350, 0.7, 0.04], cancha: ["bandpass", 900, 0.7, 0.03], escenario: ["bandpass", 1000, 0.7, 0.025] };
+  const runs = []; A.segs.forEach(sg => { const p = sg.place || "vacio", last = runs[runs.length - 1]; if (last && last.p === p) last.t1 = sg.end; else runs.push({ p, t0: sg.start, t1: sg.end }); });
+  runs.forEach(r => { const a = AMB[r.p]; if (a) bed(r.t0, r.t1, a[0], a[1], a[2], a[3], a[4]);
+    for (let tt = r.t0 + 1.2; tt < r.t1 - 0.5; tt += 2.3 + Math.random()*2.5){
+      if (["parque", "jardin", "bosque", "campo", "terraza", "lago"].includes(r.p)) bird(tt);
+      if ((r.p === "calle" || r.p === "carretera") && Math.random() < 0.25) horn(tt);
+      if (r.p === "oficina") for (let k = 0; k < 8; k++) click(tt + k*0.09 + Math.random()*0.04);
+      if (r.p === "hospital") beep(tt); if (r.p === "hospital") beep(tt + 1.1); }
+    if (r.p === "iglesia") [523, 659, 784].forEach((f, k) => tone("sine", f, 0, r.t0 + 0.3 + k*0.15, 0.01, 0.06, 2.5)); });
+  A.segs.forEach((sg, i) => { const prev = A.segs[i - 1];
+    if (i && ((sg.place && prev.place && sg.place !== prev.place) || sg.scene !== prev.scene)) swish(sg.start);
+    if (sg.keyword && sg.beat !== "laugh") pop(sg.start + 0.05);
+    if (sg.beat === "laugh"){ rimshot(sg.start); laugh(sg.start + 0.35, 1.3); }
+    if (sg.beat === "cta") chime(sg.start + 0.1);
+    if (sg.poses && sg.poses.some(p => p === "camina" || p === "corre")){ const fast = sg.poses.includes("corre"); for (let tt = sg.start; tt < sg.end; tt += fast ? 0.17 : 0.26) step(tt); } });
+}
 async function anMix(A, music, opts){
   const sr = 48000, ch = A.total > 200 ? 1 : 2, oc = new OfflineAudioContext(ch, Math.ceil(A.total*sr), sr);
   const voices = A.segs.filter(s => s.voice);
@@ -3045,15 +3204,11 @@ async function anMix(A, music, opts){
     const pres = oc.createBiquadFilter(); pres.type = "peaking"; pres.frequency.value = 3200; pres.Q.value = 0.9; pres.gain.value = 2; const comp = oc.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3;
     const vg = oc.createGain(); vg.gain.value = 1.3; hp.connect(warm); warm.connect(pres); pres.connect(comp); comp.connect(vg); vg.connect(oc.destination);
     voices.forEach(s => { const b = oc.createBufferSource(); b.buffer = s.voice; b.connect(hp); b.start(s.voiceAt); }); }
-  if (opts.sfxVol > 0){ const out = oc.createGain(); out.gain.value = opts.sfxVol; out.connect(oc.destination); const noise = noiseBuffer(oc);
-    const pop = (t0) => { const o = oc.createOscillator(), g2 = oc.createGain(); o.frequency.setValueAtTime(500, t0); o.frequency.exponentialRampToValueAtTime(1100, t0 + 0.08); g2.gain.setValueAtTime(0.0001, t0); g2.gain.exponentialRampToValueAtTime(0.25, t0 + 0.01); g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15); o.connect(g2); g2.connect(out); o.start(t0); o.stop(t0 + 0.2); };
-    const swish = (t0) => { const n = oc.createBufferSource(); n.buffer = noise; const bp = oc.createBiquadFilter(), g2 = oc.createGain(); bp.type = "bandpass"; bp.Q.value = 1.5; bp.frequency.setValueAtTime(800, t0); bp.frequency.exponentialRampToValueAtTime(4000, t0 + 0.25);
-      g2.gain.setValueAtTime(0.0001, t0); g2.gain.exponentialRampToValueAtTime(0.12, t0 + 0.08); g2.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.3); n.connect(bp); bp.connect(g2); g2.connect(out); n.start(t0); n.stop(t0 + 0.35); };
-    A.segs.forEach((sg, i) => { if (i && sg.scene !== A.segs[i-1].scene) swish(sg.start); if (sg.keyword) pop(sg.start + 0.05); }); }
+  if (opts.sfxVol > 0){ const out = oc.createGain(); out.gain.value = opts.sfxVol; out.connect(oc.destination); const noise = noiseBuffer(oc); anSfx(oc, out, noise, A); }
   return await oc.startRendering();
 }
 async function anEncode(A, audio, w, h, fileHandle){
-  const fps = 30, bitrate = w*h >= 3840*2160*0.9 ? 24e6 : w*h >= 2560*1440*0.9 ? 14e6 : w*h >= 1920*1080*0.9 ? 8e6 : 5e6;
+  const fps = 30, bitrate = w*h > 4096*2304 ? 70e6 : w*h >= 3840*2160*0.9 ? 24e6 : w*h >= 2560*1440*0.9 ? 14e6 : w*h >= 1920*1080*0.9 ? 8e6 : 5e6;
   const vc = await pickVideoCodec(w, h, fps, bitrate), chs = audio.numberOfChannels;
   let acd = null; for (const [name, codec] of [["aac", "mp4a.40.2"], ["opus", "opus"]]){ try { const r = await AudioEncoder.isConfigSupported({codec, sampleRate: audio.sampleRate, numberOfChannels: chs, bitrate: 160000}); if (r.supported){ acd = {name, cfg: {codec, sampleRate: audio.sampleRate, numberOfChannels: chs, bitrate: 160000}}; break; } } catch(e){} }
   if (!vc || !acd) throw new Error("Tu navegador no puede codificar el video. Usa Chrome o Edge actualizados.");
@@ -3080,6 +3235,70 @@ async function anEncode(A, audio, w, h, fileHandle){
   } catch(e){ if (writable){ try { await writable.abort(); } catch(_){} } throw e; }
 }
 
+/* ============================== ANIMADOS: FONDOS REALISTAS (FOTOS EN ALTA CALIDAD) ============================== */
+// Para cada lugar se buscan fotos reales en Wikimedia Commons (primero las marcadas como «Quality images»), en la
+// resolución del video (hasta 3840 px). Si no hay conexión o no se encuentra, ese lugar usa el fondo dibujado.
+const AN_PHOTO_Q = { calle: "city street sidewalk", noche: "city skyline at night", lluvia: "rainy street", parque: "city park path trees", playa: "beach sea sand", casa: "living room interior",
+  cocina: "kitchen interior", aula: "classroom interior", oficina: "office interior desks", gimnasio: "fitness gym interior", bosque: "forest path", montana: "mountain landscape valley", cafe: "cafe interior",
+  escenario: "theatre stage", dormitorio: "bedroom interior", biblioteca: "library reading room interior", terraza: "terrace sunset view", estacion: "railway station platform", aeropuerto: "airport terminal interior",
+  campo: "countryside meadow field", cancha: "football pitch stadium", ring: "boxing ring", pueblo: "village street houses", nieve: "snowy mountains winter landscape", carretera: "highway road landscape",
+  hospital: "hospital room interior", supermercado: "supermarket aisle", restaurante: "restaurant interior", iglesia: "church interior nave", autobus: "bus interior seats", metro: "metro station platform",
+  jardin: "garden backyard flowers", azotea: "rooftop city view", mercado: "street market stalls", cine: "cinema auditorium seats", fiesta: "party lights", piscina: "swimming pool", lago: "lake pier wooden" };
+async function anPhotoList(place){
+  const key = "cv:anfoto:" + place; try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.t < 10*864e5 && c.v.length) return c.v; } catch(e){}
+  const q = AN_PHOTO_Q[place]; if (!q) return [];
+  const search = async extra => { const j = await fetchJSON(COMMONS_API + new URLSearchParams({ action: "query", generator: "search", gsrnamespace: "6", gsrlimit: "40",
+      gsrsearch: `filetype:bitmap ${q}${extra}`, prop: "imageinfo", iiprop: "size|mime" }), { timeout: 15000, tries: 2 });
+    return Object.values((j.query || {}).pages || {}).filter(pg => { const ii = (pg.imageinfo || [])[0]; return ii && /jpeg/.test(ii.mime) && ii.width >= 1600 && ii.width >= ii.height*1.1; }).map(pg => pg.title.replace(/^File:/, "")); };
+  let list = []; try { list = await search(" incategory:Quality_images"); } catch(e){}
+  if (list.length < 4){ try { list = list.concat((await search("")).filter(n => !list.includes(n))); } catch(e){} }
+  // segunda fuente: fotos de lugares reales de ese tipo en Wikidata
+  const WDC = { playa: "Q40080", parque: "Q22698", bosque: "Q4421", montana: "Q8502", lago: "Q23397", calle: "Q79007", pueblo: "Q174782", carretera: "Q46622", estacion: "Q55488", metro: "Q928830",
+    biblioteca: "Q7075", cafe: "Q30022", restaurante: "Q11707", supermercado: "Q180846", mercado: "Q132510", piscina: "Q1501", jardin: "Q1107656", cancha: "Q483110", cine: "Q41253", escenario: "Q24354",
+    iglesia: "Q16970", hospital: "Q16917", aeropuerto: "Q1248784", nieve: "Q35666", campo: "Q8502", terraza: "Q22698", noche: "Q79007", lluvia: "Q79007" };
+  if (list.length < 4 && WDC[place]){ try { const off = Math.floor(Math.random()*1500);
+      const rows = await sparql(`SELECT ?img WHERE { ?i wdt:P31 wd:${WDC[place]}; wdt:P18 ?img . } LIMIT 60 OFFSET ${off}`, 20000);
+      list = list.concat(rows.map(r => commonsName(r.img.value)).filter(n => /\.jpe?g$/i.test(n) && !/map|plan|logo|karte/i.test(n))); } catch(e){} }
+  try { if (list.length) localStorage.setItem(key, JSON.stringify({ t: Date.now(), v: list })); } catch(e){}
+  return list;
+}
+// Prepara la foto ya recortada al tamaño del video, con un leve desenfoque (profundidad de campo) y un tono cálido
+function anPrepPhoto(im, w, h){
+  const c = document.createElement("canvas"), m = 1.12; c.width = Math.round(w*m); c.height = Math.round(h*m); const g = c.getContext("2d"); g.imageSmoothingQuality = "high";
+  const s = Math.min(w, h)/1080; try { g.filter = `blur(${Math.max(1, 2.2*s).toFixed(1)}px) saturate(1.08)`; } catch(e){}
+  coverDraw(g, im, 0, 0, c.width, c.height, 1.02, 0.5, 0.5); g.filter = "none";
+  const gr = g.createLinearGradient(0, 0, 0, c.height); gr.addColorStop(0, "rgba(255,240,220,.06)"); gr.addColorStop(0.7, "rgba(0,0,0,0)"); gr.addColorStop(1, "rgba(0,0,0,.38)"); g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+async function anLoadBackgrounds(A, places, w, h, mode){
+  A.photos = {}; A.bgVids = {}; const credits = [];
+  // tus fotos o videos: uno por lugar, en el orden en que aparecen
+  const files = [...(($("anBgFiles") || {}).files || [])];
+  if (files.length){ for (let i = 0; i < places.length && i < files.length; i++){ const f = files[i], url = URL.createObjectURL(f);
+      try { if (/^video/.test(f.type)){ const v = await loadVideo(url); v._start = 0; v._len = Math.max(0.5, (isFinite(v.duration) ? v.duration : 1) - 0.1); A.bgVids[places[i]] = v; }
+        else A.photos[places[i]] = anPrepPhoto(await loadImage(url), w, h); } catch(e){ log(`No se pudo usar ${f.name}`, "warn"); } }
+    log(`Fondos tuyos: ${Object.keys(A.photos).length + Object.keys(A.bgVids).length}`, "ok"); }
+  if (mode === "foto"){
+    const widths = w*h >= 2160*3840*0.9 ? [3840, 1920] : w*h >= 1440*2560*0.9 ? [3840, 1920, 1280] : [1920, 1280];
+    const used = (() => { try { return new Set(JSON.parse(localStorage.getItem("cv:anfoto:usadas") || "[]")); } catch(e){ return new Set(); } })();
+    for (const pl of places){ if (A.photos[pl] || A.bgVids[pl] || pl === "vacio") continue; status(`Buscando foto real: ${AN_PLACES[pl] || pl}…`);
+      const list = await anPhotoList(pl).catch(() => []), order = [...pickN(list.filter(n => !used.has(n)), 6, Math.random), ...pickN(list.filter(n => used.has(n)), 3, Math.random)];
+      for (const name of order){ try { A.photos[pl] = anPrepPhoto(await loadCommonsImage(name, widths), w, h); used.add(name); credits.push(name); break; } catch(e){} } }
+    try { localStorage.setItem("cv:anfoto:usadas", JSON.stringify([...used].slice(-300))); } catch(e){}
+    const ok = places.filter(pl => A.photos[pl]).length, miss = places.filter(pl => pl !== "vacio" && !A.photos[pl] && !A.bgVids[pl]);
+    log(`Fotos reales: ${ok} de ${places.filter(p => p !== "vacio").length} lugares${miss.length ? " (dibujado en: " + miss.map(p => AN_PLACES[p] || p).join(", ") + ")" : ""}`, ok ? "ok" : "warn"); }
+  A.credits = credits;
+  if (Object.keys(A.bgVids).length) A.sync = async t => { const i = A.segs.findIndex(sg => t >= sg.start && t < sg.end), sg = A.segs[i < 0 ? A.segs.length - 1 : i]; const v = sg && A.bgVids[sg.place]; if (v) await seekTo(v, t); };
+}
+// Dibuja el fondo del lugar: foto o video real (con acercamiento lento) o el escenario dibujado
+function anDrawBg(g, place, W, H, gy, t, T, hz, A){
+  const v = A && A.bgVids && A.bgVids[place], ph = A && A.photos && A.photos[place];
+  if (v || ph){ const z = 1 + 0.035*Math.sin(t*0.07), el = v && v.readyState >= 2 ? v : ph;
+    if (el){ g.save(); g.translate(W/2, H/2); g.scale(z, z); g.translate(-W/2, -H/2); coverDraw(g, el, -W*0.05, -H*0.05, W*1.1, H*1.1, 1, 0.5 + 0.03*Math.sin(t*0.05), 0.5); g.restore();
+      const s = Math.min(W, H)/1080, sh = g.createLinearGradient(0, gy - 40*s, 0, H); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.28)"); g.fillStyle = sh; g.fillRect(0, gy - 40*s, W, H - gy + 40*s); return; } }
+  drawPlace(g, place, W, H, gy, t, T, hz);
+}
+
 /* ============================== ANIMADOS: FLUJO ============================== */
 function anShowResult(r){
   const { A, music } = r, N = NICHES[A.script.niche], slug = norm(A.script.title).replace(/ /g, "-").slice(0, 50) || "animado";
@@ -3097,6 +3316,7 @@ function anShowResult(r){
     const cp = document.createElement("button"); cp.textContent = "📋 Copiar"; cp.style.marginTop = "6px"; cp.onclick = async () => { try { await navigator.clipboard.writeText(ta.value); } catch(e){ ta.select(); document.execCommand("copy"); } cp.textContent = "✔ Copiado"; }; box.append(lb, ta, cp); };
   mk("Texto para publicar (TikTok / Reels / Shorts)", `${A.script.title} ${N.emoji}\n\n${A.script.lines.find(l => l.beat === "close")?.text || ""}\n\n${A.script.hashtags} #motivacion #frasesmotivadoras #superacionpersonal #fyp #parati`, 5);
   mk("Guion completo", A.script.lines.map(l => l.text).join("\n"), 8);
+  if (A.credits && A.credits.length) mk("Créditos de las fotos de fondo (Wikimedia Commons; ponlos en la descripción)", "Fotos de fondo: Wikimedia Commons (licencias libres). Archivos: " + A.credits.map(n => n.replace(/_/g, " ")).join(" · "), 3);
   addThumbStudio(box, { sources: A.frames, text: A.script.title, tag: N.name.split(" ")[0].toUpperCase(), flag: null, size: r.w > r.h ? "youtube" : "tiktok", name: slug });
   $("results").prepend(box);
 }
@@ -3105,7 +3325,7 @@ async function anStart(){
   const n = clamp(+$("anCount").value || 1, 1, 10), [w, h] = AN_SIZES[$("anSize").value];
   const longVid = $("anLength").value === "largo" || $("anLength").value === "muylargo";
   let handle = null;
-  if (longVid && n === 1 && window.showSaveFilePicker && typeof Mp4Muxer.FileSystemWritableFileStreamTarget === "function"){
+  if ((longVid || w*h > 4096*2304) && n === 1 && window.showSaveFilePicker && typeof Mp4Muxer.FileSystemWritableFileStreamTarget === "function"){
     try { handle = await window.showSaveFilePicker({ suggestedName: `animado-${Date.now().toString().slice(-5)}.mp4`, types: [{ description: "Video MP4", accept: { "video/mp4": [".mp4"] } }] }); }
     catch(e){ if (e.name === "AbortError"){ status("Elige dónde guardar el video para continuar."); return; } }
   }
@@ -3206,7 +3426,7 @@ function drawPlace(g, name, W, H, gy, t, T, hz){
       floor("#6b4a32"); for (let i = 0; i < 14; i++){ const x = (i + 0.5)*W/14, y = H - 40*s + Math.sin(t*6 + i)*6*s; g.fillStyle = "#1b1b1b"; g.beginPath(); g.arc(x, y - 40*s, 26*s, 0, Math.PI*2); g.fill(); g.fillRect(x - 34*s, y - 15*s, 68*s, 60*s); }
       for (let i = 0; i < 18; i++){ const fx = (i*97 % 1000)/1000*W, fy = ((t*220*s + i*143*s) % gy); g.fillStyle = ["#e0263f","#25f4ee","#ffd400","#3ddc84"][i % 4]; g.save(); g.translate(fx, fy); g.rotate(t*3 + i); g.fillRect(-6*s, -10*s, 12*s, 20*s); g.restore(); } }
   };
-  const pc = { g, W, H, gy, t, T, hz, s, lw, jit, ink, dk, L, fillA, box, sky, floor, cloud, tree, win }, X = anExtraPlaces(pc);
+  const pc = { g, W, H, gy, t, T, hz, s, lw, jit, ink, dk, L, fillA, box, sky, floor, cloud, tree, win }, X = { ...anExtraPlaces(pc), ...anMorePlaces(pc) };
   (P[name] || X[name] || P.vacio)(); if (name !== "vacio") anPlaceDetails(pc, name);
   g.restore();
 }
@@ -3371,6 +3591,142 @@ const NICHE_MORE = {
     closers: ["Sueña en grande, empieza en pequeño, avanza cada día.", "Tu idea merece una oportunidad.", "El miedo no se va. Se camina con él.", "Que tu sueño tenga plan y fecha."] }
 };
 for (const [k, more] of Object.entries(NICHE_MORE)) for (const f of ["hooks", "ideas", "stories", "steps", "closers"]) NICHES[k][f] = NICHES[k][f].concat(more[f] || []);
+/* ============================== ANIMADOS: MENSAJES DEL DÍA A DÍA Y CHISTES ============================== */
+Object.assign(NICHES, {
+  buenosdias: { name: "Buenos días (mensaje para empezar el día)", emoji: "☀️", music: "acustico", scenes: ["amanecer", "camino", "reloj", "ciudad", "puerta"],
+    tags: "#buenosdias #felizdia #mensajedeldia #buenavibra #motivacion",
+    hooks: ["Antes de revisar tu celular, escucha esto.", "Buenos días. Hoy tengo algo para ti.", "Si acabas de despertar, este mensaje es tuyo.", "Hoy es un buen día para empezar de nuevo.",
+      "Tu día empieza con lo primero que piensas. Que sea esto.", "Abre los ojos: hoy tienes otra oportunidad.", "Un minuto para empezar bien el día.", "Desayuna esto antes que las malas noticias."],
+    ideas: ["Despertar ya es un regalo que muchos no tuvieron hoy.", "No arrastres el cansancio de ayer al día de hoy.", "Haz la cama: es tu primera victoria del día.", "Sonríele a alguien hoy. Es gratis y cambia días.",
+      "Toma agua antes que café. Tu cuerpo lo agradece.", "Hoy no tiene que ser perfecto para ser bueno.", "Elige una sola cosa importante y termínala.", "La actitud con la que empiezas decide cómo terminas.",
+      "Agradece tres cosas antes de levantarte.", "Ayer ya pasó. Hoy está en blanco."],
+    stories: [["Él siempre empezaba el día leyendo noticias malas.", "Llegaba al trabajo ya de mal humor.", "Un día cambió una sola cosa: diez minutos de silencio y un café en la ventana.", "No cambió el mundo.", "Cambió cómo lo recibía."],
+      ["Ella ponía cinco alarmas y se levantaba corriendo.", "Una noche dejó la ropa lista y el celular lejos de la cama.", "A la mañana siguiente se levantó con la primera alarma.", "Desayunó sentada por primera vez en meses.", "A veces el buen día se prepara la noche anterior."]],
+    steps: ["Levántate con la primera alarma: negociar con el sueño te roba energía.", "Abre la ventana y deja entrar la luz del día.", "Toma un vaso de agua antes de cualquier otra cosa.", "Escribe las tres cosas que sí o sí harás hoy.",
+      "No revises redes sociales durante los primeros treinta minutos.", "Muévete cinco minutos: estira, camina, baila."],
+    closers: ["Que tengas un día increíble. Te lo mereces.", "Sal y hazlo tuyo.", "Hoy es tuyo. Úsalo bien.", "Buenos días. Ahora sí, a brillar."] },
+  buenasnoches: { name: "Buenas noches (mensaje para descansar)", emoji: "🌙", music: "piano", scenes: ["noche", "habitacion", "lluvia", "reloj", "amanecer"],
+    tags: "#buenasnoches #descansa #paz #mensajedeldia #reflexion",
+    hooks: ["Antes de dormir, escucha esto.", "Si hoy fue un día difícil, este mensaje es para ti.", "Suelta el celular en un minuto. Pero primero, esto.", "Buenas noches. Hoy hiciste lo que pudiste.",
+      "No te vayas a dormir pensando en lo que salió mal.", "Un minuto de calma antes de cerrar los ojos."],
+    ideas: ["Hoy hiciste lo que pudiste con lo que tenías.", "Los problemas se ven más pequeños después de dormir.", "Mañana es una página nueva.", "Perdónate lo de hoy y descansa.",
+      "Tu cuerpo necesita descanso, no más preocupaciones.", "No todo se resuelve hoy, y está bien.", "Agradece algo bueno que pasó hoy, por pequeño que sea.", "Dormir bien también es una forma de cuidarte."],
+    stories: [["Ella se acostaba repasando cada error del día.", "Le daba vueltas hasta la madrugada.", "Un día empezó a escribir antes de dormir: una preocupación y una cosa buena.", "La hoja se quedaba con lo pesado.", "Y ella por fin se quedaba con el sueño."]],
+    steps: ["Deja el celular lejos de la cama treinta minutos antes de dormir.", "Escribe en un papel lo que te preocupa para mañana.", "Baja las luces y respira lento cinco veces.", "Acuéstate a la misma hora todos los días."],
+    closers: ["Descansa. Mañana lo intentamos otra vez.", "Buenas noches. Te lo ganaste.", "Cierra los ojos. Ya fue suficiente por hoy.", "Que descanses y despiertes con fuerza."] },
+  consejos: { name: "Consejos de vida", emoji: "💡", music: "lofi", scenes: ["libros", "camino", "reloj", "dinero", "puerta"],
+    tags: "#consejos #consejosdevida #aprendizaje #crecimientopersonal #reflexion",
+    hooks: ["Consejos que me hubiera gustado escuchar a los veinte.", "Te ahorro años de errores en un minuto.", "Cosas que nadie te enseña en la escuela.", "Si nadie te lo ha dicho, te lo digo yo.",
+      "Aprende esto ahora y no tendrás que aprenderlo por las malas.", "Tres consejos que cambian cómo vives.", "Lo que aprendí después de equivocarme mucho.", "Guarda este video. Algún día lo vas a necesitar."],
+    ideas: ["No le prestes dinero a quien no le prestarías tu tiempo.", "Antes de responder enojado, espera diez minutos.", "Ahorra aunque sea poco: lo importante es el hábito.", "No compres cosas para impresionar a gente que no te importa.",
+      "Pide perdón rápido y da las gracias seguido.", "Lee los contratos antes de firmar, aunque sean aburridos.", "Aprende a cocinar cinco platos que te gusten.", "Cuida tus dientes y tu espalda: los vas a usar toda la vida.",
+      "Escucha más de lo que hablas.", "Si algo se puede hacer en dos minutos, hazlo ya.", "Elige amigos que te hagan mejor, no solo que te hagan reír.", "Di que no sin dar tantas explicaciones."],
+    stories: [["Un chico compró un celular caro a meses sin intereses.", "Luego otro antojo, y otro más.", "Al final del año sus pagos eran más grandes que su sueldo.", "Aprendió una regla simple: si no lo puedes pagar dos veces, no lo puedes comprar.", "Hoy compra menos y duerme mejor."],
+      ["Una señora mayor le dijo a su nieta: la gente olvida lo que dijiste.", "Olvida lo que hiciste.", "Pero nunca olvida cómo la hiciste sentir.", "La nieta lo escribió en su cuaderno.", "Y desde entonces cuida cómo trata a todos."]],
+    steps: ["Ten un fondo para emergencias, aunque empieces con muy poco.", "Duerme sobre las decisiones importantes antes de tomarlas.", "Aprende algo nuevo cada mes.", "Revisa en qué se te va el dinero una vez por semana.",
+      "Rodéate de gente que hable de ideas, no de otras personas.", "Cuida tu salud antes de que te obligue a hacerlo."],
+    closers: ["Guárdalo. Algún día te va a servir.", "Compártelo con alguien que lo necesite.", "No tienes que aplicarlos todos hoy. Empieza por uno.", "La vida es más fácil cuando aprendes de otros."] },
+  amor: { name: "Amor y pareja", emoji: "❤️", music: "piano", scenes: ["amanecer", "camino", "telefono", "lluvia", "noche"],
+    tags: "#amor #pareja #relaciones #frasesdeamor #reflexion",
+    hooks: ["El amor no se demuestra con palabras grandes, sino con esto.", "Si tienes pareja, escucha esto.", "Lo que hace que una relación dure no es lo que crees.", "Para ti, que amas de verdad.",
+      "Una relación sana se nota en las cosas pequeñas.", "Si te cuesta confiar otra vez, esto es para ti."],
+    ideas: ["El amor se cuida todos los días, no solo en aniversarios.", "Escuchar sin el celular en la mano también es amar.", "Pedir perdón no es perder.", "Quien te quiere te lo hace sentir, no adivinar.",
+      "No compitas con tu pareja: son equipo.", "Los detalles pequeños dicen mucho.", "Hablar a tiempo evita peleas largas.", "Amar también es respetar el espacio del otro.", "Quererte a ti es el primer paso para querer bien a otro."],
+    stories: [["Una pareja llevaba cincuenta años casada.", "Les preguntaron cuál era su secreto.", "Ella sonrió: nunca nos fuimos a dormir enojados sin hablarlo.", "Él agregó: y yo siempre le guardo el último pedazo de pan.", "El amor también vive en lo pequeño."]],
+    steps: ["Pregunta cómo le fue en el día y escucha la respuesta.", "Di gracias por lo que hace, aunque sea rutina.", "Planea una salida sencilla al mes, solo ustedes dos.", "Discutan el problema, no a la persona."],
+    closers: ["Cuida a quien te cuida.", "El amor bonito sí existe. Se construye.", "Etiqueta a esa persona especial.", "Ama sin perderte a ti."] },
+  amistad: { name: "Amistad", emoji: "🤝", music: "acustico", scenes: ["camino", "ciudad", "telefono", "multitud", "amanecer"],
+    tags: "#amistad #amigos #mejoresamigos #reflexion #buenavibra",
+    hooks: ["Si tienes un amigo así, no lo pierdas.", "Los amigos de verdad se reconocen en esto.", "Manda este video a tu mejor amigo.", "Una amistad sincera vale más que mil seguidores.", "¿Hace cuánto no le escribes a ese amigo?"],
+    ideas: ["Un buen amigo te dice la verdad, aunque no te guste.", "La amistad no se mide en tiempo juntos, sino en confianza.", "Los amigos verdaderos se alegran de tus logros.", "A veces un mensaje de 'te extraño' arregla un mes entero.",
+      "Pocos amigos, pero buenos.", "Un amigo es quien llega cuando los demás se van.", "Cuida a quien te escucha sin juzgarte."],
+    stories: [["Dos amigos dejaron de hablar por una tontería.", "Pasaron dos años de orgullo.", "Un día uno escribió: oye, perdón, te extraño.", "El otro respondió en un segundo: yo también.", "Perdieron dos años por no escribir una frase."]],
+    steps: ["Escríbele hoy a un amigo que no ves hace tiempo.", "Celebra sus logros como si fueran tuyos.", "Cumple lo que prometes, aunque sea pequeño.", "Guarda los secretos que te confían."],
+    closers: ["Etiqueta a ese amigo que vale oro.", "Cuida a tus amigos. Son la familia que elegiste.", "Manda este video y dile que lo quieres."] },
+  familia: { name: "Familia", emoji: "🏡", music: "piano", scenes: ["habitacion", "puerta", "amanecer", "reloj", "camino"],
+    tags: "#familia #mama #papa #hijos #valores #reflexion",
+    hooks: ["Llama a tu mamá después de ver esto.", "Un día vas a extrañar estos momentos.", "Para los papás que dan todo sin decir nada.", "Lo que tus hijos van a recordar no es lo que crees.", "Si todavía tienes a tus padres, escucha esto."],
+    ideas: ["Tus hijos no recordarán los juguetes, sino el tiempo contigo.", "Un abrazo a tiempo cura más que mil palabras.", "Los papás también se cansan, aunque no lo digan.", "Comer juntos sin celulares es un regalo.",
+      "Pide perdón a tus hijos cuando te equivoques: les enseñas a hacerlo.", "Tus padres no son perfectos, pero dieron lo que tenían.", "La casa no la hacen las paredes, sino quienes la viven."],
+    stories: [["Un niño contaba cuánto ganaba su papá por hora.", "Juntó sus monedas y le dijo: te compro una hora de tu tiempo.", "El papá se quedó en silencio.", "Esa tarde apagó el celular y jugaron hasta la noche.", "Hay cosas que solo se pagan con tiempo."]],
+    steps: ["Cenen juntos al menos una vez por semana sin pantallas.", "Pregunta a tus padres por su historia: un día vas a querer saberla.", "Di te quiero en voz alta, aunque no sea costumbre.", "Guarda un rato del domingo para la familia."],
+    closers: ["Abraza a tu familia hoy.", "El tiempo con los tuyos nunca es tiempo perdido.", "Compártelo con tu familia."] },
+  trabajo: { name: "Trabajo y vida laboral", emoji: "💼", music: "inspirador", scenes: ["oficina", "reloj", "escaleras", "telefono", "ciudad"],
+    tags: "#trabajo #empleo #oficina #productividad #crecimientoprofesional",
+    hooks: ["Si odias los lunes, escucha esto.", "Lo que nadie te dice en tu primer trabajo.", "Consejos para que tu jefe te tome en serio.", "Si sientes que tu trabajo no avanza, mira esto.", "Tres cosas que te harán destacar en cualquier trabajo."],
+    ideas: ["Llega cinco minutos antes: dice más de ti que tu currículum.", "Aprende a decir: no lo sé, pero lo averiguo.", "Tu reputación se construye en lo que haces cuando nadie revisa.", "Pide retroalimentación antes de que te la den.",
+      "No hables mal de tus compañeros: tarde o temprano se sabe.", "Descansar también es productivo.", "Tu trabajo no es tu identidad, es parte de tu vida."],
+    stories: [["Ella era la nueva de la oficina y nadie le explicaba nada.", "En vez de quejarse, hizo una lista de preguntas y las fue resolviendo.", "Seis meses después, ella era quien enseñaba a los nuevos.", "No fue la más experta.", "Fue la que no dejó de aprender."]],
+    steps: ["Anota las tareas del día antes de abrir el correo.", "Haz primero lo más difícil, cuando tienes más energía.", "Al terminar algo importante, avisa y muestra el resultado.", "Toma pausas cortas cada hora para estirarte."],
+    closers: ["Haz bien tu trabajo, aunque nadie aplauda.", "Tu esfuerzo sí se nota.", "Compártelo con tu compañero de trabajo."] },
+  chistes: { name: "Chistes para reír", emoji: "😂", music: "acustico", scenes: ["vacio", "ciudad", "telefono", "multitud", "puerta"],
+    tags: "#chistes #humor #risa #chistesbuenos #comedia",
+    hooks: ["¿Quieres reírte un rato? Escucha estos.", "Te reto a no reírte con estos chistes.", "Un chiste para alegrarte el día.", "Chistes tan malos que son buenos.", "Mándale esto a alguien que necesite reírse."],
+    ideas: ["Reírse también es salud.", "Un día sin risa es un día perdido."], stories: [], steps: [],
+    closers: ["¿Cuál te gustó más? Escríbelo en los comentarios.", "Manda este video a alguien que necesite reír.", "Sígueme para más chistes cada día."] }
+});
+// Chistes blancos (para toda la familia). [quién, texto]: 0 pregunta o empieza, 1 remata; el último es el remate.
+const JOKES = [
+  [[0, "¿Por qué el libro de matemáticas estaba triste?"], [1, "Porque tenía demasiados problemas."]],
+  [[0, "Mamá, en la escuela me dicen distraído."], [1, "Niño, tú vives en la casa de enfrente."]],
+  [[0, "¿Qué le dice una iguana a su hermana gemela?"], [1, "¡Somos iguanitas!"]],
+  [[0, "Oye, ¿cuál es tu plato favorito?"], [1, "El hondo, porque cabe más comida."]],
+  [[0, "Mesero, este filete tiene muchos nervios."], [1, "Normal, es la primera vez que se lo comen."]],
+  [[0, "¿Qué hace una abeja en el gimnasio?"], [1, "¡Zum-ba!"]],
+  [[0, "¿Cómo se despiden los químicos?"], [1, "Ácido un placer."]],
+  [[0, "Doctor, siento que soy invisible."], [1, "¿Quién dijo eso?"]],
+  [[0, "¿Sabes cuál es el café más peligroso del mundo?"], [1, "El ex-preso."]],
+  [[0, "¿Qué le dijo un semáforo a otro?"], [1, "No me mires, que me estoy cambiando."]],
+  [[0, "¿Cuál es el colmo de un electricista?"], [1, "Que su esposa se llame Luz y sus hijos le sigan la corriente."]],
+  [[0, "¿Cuál es el colmo de un jardinero?"], [1, "Que lo dejen plantado."]],
+  [[0, "¿Cuál es el colmo de un astronauta?"], [1, "Quedarse sin espacio en el celular."]],
+  [[0, "¿Qué le dice un gusano a otro gusano?"], [1, "Voy a dar una vuelta a la manzana."]],
+  [[0, "¿Por qué el tomate no toma café?"], [1, "Porque toma-te."]],
+  [[0, "Hoy hice ejercicio."], [1, "¿En serio? ¿Qué hiciste?"], [0, "Me levanté del sofá para buscar el control remoto."]],
+  [[0, "Oye, ¿tienes Wi-Fi?"], [1, "Sí."], [0, "¿Y cuál es la clave?"], [1, "Tener dinero y pagarlo."]],
+  [[0, "¿Qué le dijo el número uno al número diez?"], [1, "Para ser como yo, tienes que ser sincero."]],
+  [[0, "¿Cómo se dice pañuelo en japonés?"], [1, "Saka-moko."]],
+  [[0, "¿Cómo se llama el campeón japonés de buceo?"], [1, "Tokofondo."], [0, "¿Y el subcampeón?"], [1, "Kasitoko."]],
+  [[0, "¿Qué le dijo una impresora a otra?"], [1, "¿Esa hoja es tuya o es impresión mía?"]],
+  [[0, "Doctor, no me acuerdo de nada."], [1, "¿Desde cuándo?"], [0, "¿Desde cuándo qué?"]],
+  [[0, "Amor, ¿darías la vida por mí?"], [1, "No, mi amor. Es la única que tengo para estar contigo."]],
+  [[0, "¿Por qué las focas miran siempre hacia arriba?"], [1, "¡Porque ahí están los focos!"]],
+  [[0, "¿Cuál es el animal más antiguo?"], [1, "La cebra, porque está en blanco y negro."]],
+  [[0, "Mesero, hay una mosca en mi sopa."], [1, "No grite, que todos van a querer una."]],
+  [[0, "¿Qué le dijo el mar a la playa?"], [1, "Nada, solo la saludó con una ola."]],
+  [[0, "Profe, ¿me castigaría por algo que no hice?"], [1, "Claro que no."], [0, "Qué bueno, porque no hice la tarea."]],
+  [[0, "¿Qué hace un perro con un taladro?"], [1, "¡Taladrando!"]],
+  [[0, "¿Qué le dijo la cuchara a la gelatina?"], [1, "No tiembles, cobarde."]],
+  [[0, "Hijo, ¿por qué llegas tan tarde a la escuela?"], [1, "Es que vi un letrero que decía: escuela, vaya despacio."]],
+  [[0, "Me compré un reloj que se adelanta."], [1, "¿Y qué haces?"], [0, "Nada. Vivo en el futuro, pero llego temprano a todo."]],
+  [[0, "¿Por qué la escoba está feliz?"], [1, "Porque ba-rriendo."]],
+  [[0, "¿Qué le dijo un techo a otro techo?"], [1, "Techo de menos."]],
+  [[0, "Oye, ¿qué estás haciendo?"], [1, "Nada."], [0, "¿Y ayer qué hiciste?"], [1, "Tampoco. Es que todavía no termino."]],
+  [[0, "¿Por qué el esqueleto no fue a la fiesta?"], [1, "Porque no tenía cuerpo para bailar."]],
+  [[0, "¿Qué le dijo el cero al ocho?"], [1, "Bonito cinturón."]],
+  [[0, "¿Qué le dijo el pan al cuchillo?"], [1, "¡No me cortes el rollo!"]],
+  [[0, "Papá, ¿qué se siente tener un hijo tan guapo?"], [1, "No sé, hijo. Pregúntale a tu abuelo."]],
+  [[0, "¿Qué le dijo el café al azúcar?"], [1, "Sin ti, mi vida es amarga."]]
+];
+Object.assign(NICHE_PLACES, { buenosdias: ["cocina", "parque", "calle", "terraza"], buenasnoches: ["dormitorio", "azotea", "noche", "terraza"], consejos: ["cafe", "parque", "biblioteca", "jardin"],
+  amor: ["parque", "restaurante", "lago", "terraza"], amistad: ["cafe", "parque", "cancha", "fiesta"], familia: ["casa", "cocina", "jardin", "parque"], trabajo: ["oficina", "autobus", "cafe", "calle"],
+  chistes: ["casa", "cafe", "parque", "restaurante", "oficina", "aula", "supermercado", "autobus", "fiesta", "hospital"] });
+// Guion de chistes: gancho, varios chistes (pregunta → pausa → remate → risas) y cierre. Con 1 personaje lo cuenta solo.
+function anJokeScript(castSize, length, seed){
+  const rnd = anRand(seed), n = { corto: 3, medio: 5, largo: 12, muylargo: 26 }[length] || 4, N = NICHES.chistes;
+  const never = JOKES.filter(j => !anMem.has("joke:" + j[0][1])), pool = pickN(never.length >= n ? never : JOKES, n, rnd), lines = [], used = [];
+  const places = pickN(NICHE_PLACES.chistes, 6, rnd); let pi = 0;
+  const hook = pickN(N.hooks, 1, rnd)[0]; lines.push({ text: hook, who: castSize > 1 ? -1 : 0, beat: "hook", pose: "saluda", place: places[0], scene: "vacio", keyword: "JAJAJA" });
+  pool.forEach((j, k) => { if (k && k % 2 === 0) pi++; const place = places[pi % places.length];
+    j.forEach(([who, text], q) => { const last = q === j.length - 1, w = castSize > 1 ? who % castSize : 0;
+      lines.push({ text, who: w, beat: last ? "punch" : "story", pose: last ? "senala" : (q === 0 ? "pensando" : "habla"), place, scene: "vacio", keyword: "" }); });
+    lines.push({ text: "", silent: true, who: -1, beat: "laugh", pose: "rie", place, scene: "vacio", keyword: ["JAJAJA", "JAJA", "😂", "JEJEJE"][k % 4] });
+    used.push("joke:" + j[0][1]); });
+  const lp = lines[lines.length - 1].place;
+  lines.push({ text: pickN(N.closers, 1, rnd)[0], who: castSize > 1 ? -1 : 0, beat: "cta", pose: "saluda", place: lp, scene: "vacio", keyword: "" });
+  return { title: hook.replace(/[.!]+$/, ""), niche: "chistes", lines, hashtags: N.tags, usedItems: used };
+}
+
 // Ganchos armados con plantillas para que salgan siempre distintos
 const HOOK_TEMPLATES = { disciplina: ["Si llevas {n} intentando empezar, esto es para ti.", "Lo que cambió cuando dejé de esperar ganas para {x}."],
   fracaso: ["Si hoy {x}, no cierres este video.", "Perdí {x} y aprendí esto."], autoestima: ["Para ti, que {x}.", "Si alguien te hizo sentir {x}, escucha."],
@@ -3490,10 +3846,182 @@ function anExtraPlaces(c){
   };
 }
 // Detalles extra para los lugares que ya existían y viñeta suave para dar profundidad
+/* ============================== ANIMADOS: VEHÍCULOS ============================== */
+// Vista lateral con carrocería degradada, vidrios con reflejo, puertas, manijas, espejo, faros, calaveras y llantas con rin que gira.
+const AN_CAR_COLORS = ["#c0392b", "#2e86de", "#f5f6fa", "#2d3436", "#27ae60", "#8e44ad", "#e67e22", "#7f8c8d"];
+function anVehicle(c, kind, x, gyy, k, color, dir, night){
+  const { g, t, ink } = c, lw = 4.2;
+  g.save(); g.translate(x, gyy); g.scale(dir*k, k); g.lineJoin = "round"; g.lineCap = "round"; g.strokeStyle = ink; g.lineWidth = lw;
+  const spin = (x/(k*28))*dir;
+  const wheel = (wx, r) => { g.fillStyle = "#1b1b1b"; g.beginPath(); g.arc(wx, -r, r, 0, Math.PI*2); g.fill();
+    const rg = g.createRadialGradient(wx - r*0.2, -r - r*0.2, 1, wx, -r, r*0.62); rg.addColorStop(0, "#f2f2f2"); rg.addColorStop(1, "#8a8f96"); g.fillStyle = rg; g.beginPath(); g.arc(wx, -r, r*0.6, 0, Math.PI*2); g.fill();
+    g.strokeStyle = "#5c6168"; g.lineWidth = 3; for (let q = 0; q < 5; q++){ const a = spin + q*Math.PI*2/5; g.beginPath(); g.moveTo(wx + Math.cos(a)*r*0.15, -r + Math.sin(a)*r*0.15); g.lineTo(wx + Math.cos(a)*r*0.55, -r + Math.sin(a)*r*0.55); g.stroke(); }
+    g.fillStyle = "#3a3f45"; g.beginPath(); g.arc(wx, -r, r*0.14, 0, Math.PI*2); g.fill(); g.strokeStyle = ink; g.lineWidth = lw; g.beginPath(); g.arc(wx, -r, r, 0, Math.PI*2); g.stroke(); };
+  const glass = (pts) => { const gr = g.createLinearGradient(0, pts[0][1] - 40, 0, pts[0][1] + 10); gr.addColorStop(0, night ? "#2a3550" : "#d9f0ff"); gr.addColorStop(1, night ? "#121a2c" : "#7fa6c4"); g.fillStyle = gr;
+    g.beginPath(); pts.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); g.fill(); g.save(); g.clip(); g.fillStyle = "rgba(255,255,255,.45)"; const mx = Math.min(...pts.map(p => p[0]));
+    g.beginPath(); g.moveTo(mx + 20, pts[0][1] + 10); g.lineTo(mx + 45, pts[0][1] + 10); g.lineTo(mx + 85, pts[0][1] - 60); g.lineTo(mx + 60, pts[0][1] - 60); g.fill(); g.restore();
+    g.beginPath(); pts.forEach(([px, py], i) => i ? g.lineTo(px, py) : g.moveTo(px, py)); g.closePath(); g.stroke(); };
+  const bodyFill = (y1, y2) => { const gr = g.createLinearGradient(0, y1, 0, y2); gr.addColorStop(0, shade(color, 1.18)); gr.addColorStop(0.55, color); gr.addColorStop(1, shade(color, 0.7)); return gr; };
+  const lights = (fx, fy, rx, ry) => { g.fillStyle = "#fff6c2"; g.beginPath(); g.ellipse(fx, fy, 9, 7, 0, 0, Math.PI*2); g.fill(); g.stroke(); g.fillStyle = "#e0262f"; g.beginPath(); g.ellipse(rx, ry, 7, 8, 0, 0, Math.PI*2); g.fill(); g.stroke();
+    if (night){ g.save(); g.globalCompositeOperation = "lighter"; const bg2 = g.createLinearGradient(fx, fy, fx + 260, fy); bg2.addColorStop(0, "rgba(255,240,180,.55)"); bg2.addColorStop(1, "rgba(255,240,180,0)"); g.fillStyle = bg2;
+      g.beginPath(); g.moveTo(fx, fy - 6); g.lineTo(fx + 260, fy - 50); g.lineTo(fx + 260, fy + 40); g.closePath(); g.fill(); g.restore(); } };
+  // sombra
+  g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(0, 2, kind === "bus" ? 300 : kind === "camion" ? 220 : 170, 12, 0, 0, Math.PI*2); g.fill();
+  if (kind === "bus"){
+    g.fillStyle = bodyFill(-210, -20); rrect(g, -290, -215, 580, 190, 26); g.fill(); g.stroke();
+    g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(-288, -95, 576, 16); g.strokeRect(-288, -95, 576, 16);
+    for (let q = 0; q < 5; q++){ const wx = -250 + q*84; glass([[wx, -195], [wx + 64, -195], [wx + 64, -120], [wx, -120]]); }
+    glass([[232, -195], [282, -195], [286, -110], [232, -110]]); g.fillStyle = shade(color, 0.6); g.fillRect(180, -195, 44, 168); g.strokeRect(180, -195, 44, 168); g.beginPath(); g.moveTo(202, -195); g.lineTo(202, -27); g.stroke();
+    g.fillStyle = "#1b1b1b"; g.fillRect(-150, -212, 300, 14); g.fillStyle = "#ffcc33"; g.font = "700 12px Poppins, sans-serif"; g.textAlign = "center"; g.fillText("RUTA 27 · CENTRO", 0, -201);
+    lights(284, -50, -286, -50); wheel(-190, 34); wheel(190, 34);
+  } else if (kind === "camion"){
+    g.fillStyle = "#f2f2f2"; rrect(g, -220, -200, 280, 175, 10); g.fill(); g.stroke(); g.fillStyle = color; g.fillRect(-212, -150, 264, 50); g.fillStyle = "#fff"; g.font = "800 30px Poppins, sans-serif"; g.textAlign = "center"; g.fillText("ENVÍOS", -80, -114);
+    g.fillStyle = bodyFill(-150, -25); g.beginPath(); g.moveTo(66, -25); g.lineTo(66, -150); g.lineTo(140, -150); g.lineTo(185, -90); g.lineTo(200, -80); g.lineTo(200, -25); g.closePath(); g.fill(); g.stroke();
+    glass([[80, -138], [134, -138], [170, -92], [80, -92]]); lights(196, -55, -218, -45); wheel(-150, 30); wheel(140, 30);
+  } else {
+    // sedán, taxi, camioneta (suv) o deportivo
+    const suv = kind === "suv", sport = kind === "deportivo", roofY = suv ? -150 : sport ? -95 : -118, beltY = suv ? -88 : sport ? -60 : -74, r = suv ? 32 : 28, len = sport ? 160 : 150;
+    g.fillStyle = bodyFill(roofY, -20); g.beginPath(); g.moveTo(-len + 5, -22); g.lineTo(-len, beltY + 18); g.quadraticCurveTo(-len, beltY, -len + 30, beltY - 2);
+    if (suv){ g.lineTo(-len + 22, roofY + 8); g.quadraticCurveTo(-len + 24, roofY, -len + 40, roofY); g.lineTo(70, roofY); g.lineTo(108, beltY - 4); }
+    else { g.lineTo(sport ? -70 : -62, beltY - 2); g.quadraticCurveTo(sport ? -45 : -42, roofY, sport ? -10 : -20, roofY); g.lineTo(sport ? 20 : 38, roofY); g.quadraticCurveTo(sport ? 60 : 60, roofY + 8, sport ? 95 : 84, beltY - 2); }
+    g.lineTo(len - 12, beltY + (sport ? 10 : 6)); g.quadraticCurveTo(len + 4, beltY + 10, len + 2, -40); g.lineTo(len, -22); g.lineTo(85 + r + 4, -22); g.arc(85, -22, r + 4, 0, Math.PI, true); g.lineTo(-85 + r + 4, -22); g.arc(-85, -22, r + 4, 0, Math.PI, true); g.closePath(); g.fill(); g.stroke();
+    if (suv){ glass([[-len + 34, roofY + 10], [-50, roofY + 10], [-50, beltY - 8], [-len + 30, beltY - 8]]); glass([[-40, roofY + 10], [20, roofY + 10], [20, beltY - 8], [-40, beltY - 8]]); glass([[30, roofY + 10], [66, roofY + 10], [98, beltY - 8], [30, beltY - 8]]);
+      g.fillStyle = "#333"; g.fillRect(-len + 30, roofY - 10, 170, 8); }
+    else { glass([[sport ? -58 : -50, beltY - 4], [sport ? -36 : -33, roofY + 8], [6, roofY + 8], [6, beltY - 4]]); glass([[16, beltY - 4], [16, roofY + 8], [sport ? 22 : 36, roofY + 8], [sport ? 82 : 70, beltY - 4]]); }
+    g.lineWidth = 2.5; g.beginPath(); g.moveTo(10, beltY - 2); g.lineTo(10, -30); g.moveTo(sport ? 90 : 95, beltY + 2); g.lineTo(sport ? 90 : 95, -40); g.moveTo(-75, beltY); g.lineTo(-75, -40); g.stroke();
+    g.fillStyle = "#e8e8e8"; [[-2, beltY + 12], [82, beltY + 12]].forEach(([hx2, hy2]) => { g.fillRect(hx2 - 9, hy2, 18, 5); g.strokeRect(hx2 - 9, hy2, 18, 5); });
+    g.fillStyle = shade(color, 0.6); g.beginPath(); g.ellipse(sport ? 88 : 76, beltY - 6, 9, 6, 0, 0, Math.PI*2); g.fill(); g.stroke(); g.lineWidth = lw;
+    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(-len + 4, -42, len*2 - 6, 8);
+    if (kind === "taxi"){ g.fillStyle = "#ffd400"; rrect(g, -18, roofY - 26, 50, 24, 5); g.fill(); g.stroke(); g.fillStyle = "#1b1b1b"; g.font = "800 13px Poppins, sans-serif"; g.textAlign = "center"; g.fillText("TAXI", 7, roofY - 9);
+      for (let q = 0; q < 10; q++){ g.fillStyle = q % 2 ? "#1b1b1b" : "#fff"; g.fillRect(-60 + q*14, -58, 14, 8); } }
+    if (sport){ g.fillStyle = "#1b1b1b"; g.fillRect(-len - 2, beltY - 10, 26, 6); }
+    lights(len - 4, -52, -len + 4, -54); wheel(-85, r); wheel(85, r);
+  }
+  g.restore();
+}
+// Tráfico: vehículos que pasan en un carril (se repiten en ciclo)
+function anTraffic(c, laneY, dir, speed, k, list, night){
+  const { W, t, s } = c, span = W + 700*k;
+  list.forEach(([kind, color, off]) => { let x = ((t*speed*s + off*span) % span) - 350*k; if (dir < 0) x = W - x; anVehicle(c, kind, x, laneY, k, color, dir, night); });
+}
+
+/* ============================== ANIMADOS: MÁS LUGARES ============================== */
+function anMorePlaces(c){
+  const { g, W, H, gy, t, T, hz, s, lw, jit, ink, dk, L, fillA, box, sky, floor, cloud, tree, win } = c;
+  const wall = (col) => { fillA(col, 0.9); g.fillRect(0, 0, W, gy); g.globalAlpha = 1; };
+  const lamp = (x, y, on = true) => { L([[x, 0], [x, y - 30*s]]); fillA("#2b2b2b", 0.95); g.beginPath(); g.moveTo(x - 50*s, y); g.lineTo(x + 50*s, y); g.lineTo(x + 25*s, y - 40*s); g.lineTo(x - 25*s, y - 40*s); g.closePath(); g.fill(); g.globalAlpha = 1; g.stroke();
+    if (on){ const gr = g.createRadialGradient(x, y, 5*s, x, y + 120*s, 260*s); gr.addColorStop(0, "rgba(255,230,160,.45)"); gr.addColorStop(1, "rgba(255,230,160,0)"); g.fillStyle = gr; g.fillRect(x - 260*s, y, 520*s, 380*s); } };
+  const stringLights = (y0, n) => { L([[0, y0], [W*0.25, y0 + 40*s], [W*0.5, y0], [W*0.75, y0 + 40*s], [W, y0]]); for (let i = 0; i < n; i++){ const x = (i + 0.5)*W/n, y = y0 + 20*s*Math.abs(Math.sin((x/W)*Math.PI*4)) + 6*s;
+    g.fillStyle = ["#ffd76a", "#ff7aa8", "#7fe0ff", "#9cff8a"][i % 4]; g.globalAlpha = 0.65 + 0.35*Math.sin(t*3 + i); g.beginPath(); g.arc(x, y, 9*s, 0, Math.PI*2); g.fill(); g.globalAlpha = 1; } };
+  const skyline = (col, lit) => { for (let i = 0; i < 10; i++){ const bw = 110*s + (i*37 % 70)*s, bh = 200*s + (i*83 % 330)*s, x = i*W/9 - 30*s; g.fillStyle = col; g.fillRect(x, gy*0.75 - bh, bw, bh + gy*0.25);
+    if (lit) for (let r = 0; r < 6; r++) for (let q = 0; q < 3; q++) if ((r + q*2 + i) % 3){ g.fillStyle = "#ffd76a"; g.globalAlpha = 0.6 + 0.3*Math.sin(t + r + i); g.fillRect(x + 14*s + q*32*s, gy*0.75 - bh + 18*s + r*42*s, 16*s, 22*s); g.globalAlpha = 1; } } };
+  const moon = (x, y) => { g.fillStyle = "#fff2c4"; g.beginPath(); g.arc(x, y, 55*s, 0, Math.PI*2); g.fill(); const gr = g.createRadialGradient(x, y, 50*s, x, y, 160*s); gr.addColorStop(0, "rgba(255,240,200,.3)"); gr.addColorStop(1, "rgba(255,240,200,0)"); g.fillStyle = gr; g.fillRect(x - 160*s, y - 160*s, 320*s, 320*s); };
+  const nightSky = () => { const gr = g.createLinearGradient(0, 0, 0, gy); gr.addColorStop(0, "#141a33"); gr.addColorStop(1, "#3d3a6b"); g.globalAlpha = dk ? 0.6 : 0.9; g.fillStyle = gr; g.fillRect(0, 0, W, gy); g.globalAlpha = 1;
+    for (let i = 0; i < 30; i++){ g.fillStyle = "#fff"; g.globalAlpha = 0.4 + 0.6*Math.abs(Math.sin(t*1.5 + i)); g.beginPath(); g.arc((i*211 % 1000)/1000*W, (i*137 % 400)/400*gy*0.5, 2.5*s, 0, Math.PI*2); g.fill(); } g.globalAlpha = 1; };
+  const people = (n, y, a = 0.4) => { for (let i = 0; i < n; i++){ const x = ((i*173 + t*(i % 2 ? 25 : -18)) % 1000 + 1000) % 1000/1000*W, h = (150 + (i*37 % 50))*s; g.save(); g.globalAlpha = dk ? a*0.6 : a; g.fillStyle = ["#6b7a8f", "#8f6b7a", "#7a8f6b", "#5a5a6a"][i % 4];
+    g.beginPath(); g.arc(x, y - h, h*0.15, 0, Math.PI*2); g.fill(); rrect(g, x - h*0.17, y - h*0.84, h*0.34, h*0.52, h*0.08); g.fill(); g.fillRect(x - h*0.13, y - h*0.36, h*0.1, h*0.36); g.fillRect(x + h*0.03, y - h*0.36, h*0.1, h*0.36); g.restore(); } };
+  return {
+    carretera: () => { sky("#8fd0ff", "#f0faff"); cloud(W*0.2 + (t*14*s) % (W*0.5), gy*0.12, 1); cloud(W*0.75, gy*0.2, 0.7);
+      fillA("#9fd88a", 0.75); g.beginPath(); g.moveTo(0, gy*0.6); g.quadraticCurveTo(W*0.3, gy*0.42, W*0.6, gy*0.58); g.quadraticCurveTo(W*0.85, gy*0.48, W, gy*0.56); g.lineTo(W, gy*0.68); g.lineTo(0, gy*0.68); g.fill(); g.globalAlpha = 1;
+      tree(W*0.12, 300*s, "#4f9e3c"); tree(W*0.9, 340*s, "#5fb04a");
+      fillA("#4a4d52", 0.95); g.fillRect(0, gy*0.68, W, gy*0.32); g.globalAlpha = 1; L([[0, gy*0.68], [W, gy*0.68]]); g.strokeStyle = "#ffd400"; g.lineWidth = 6*s; g.setLineDash([60*s, 40*s]); g.lineDashOffset = -t*300*s;
+      g.beginPath(); g.moveTo(0, gy*0.84); g.lineTo(W, gy*0.84); g.stroke(); g.setLineDash([]); g.strokeStyle = ink; g.lineWidth = lw;
+      anTraffic(c, gy*0.8, -1, 260, 0.8*s, [["camion", "#2e86de", 0.1], ["sedan", "#c0392b", 0.55]], false);
+      anTraffic(c, gy*0.98, 1, 330, 1.05*s, [["suv", "#2d3436", 0.2], ["taxi", "#ffd400", 0.62], ["bus", "#e67e22", 0.95]], false);
+      floor("#c8c3b8"); L([[0, gy + 6*s], [W, gy + 6*s]]); },
+    hospital: () => { wall("#e8f3f7"); floor("#cfd8dc"); g.fillStyle = "rgba(0,0,0,.05)"; for (let x = 0; x < W; x += 120*s) g.fillRect(x, gy, 3*s, H - gy);
+      const cx = hz ? W*0.2 : W*0.12; box(cx, gy*0.12, 150*s, 150*s, "#ffffff", 0.95); g.fillStyle = "#e0262f"; g.fillRect(cx + 55*s, gy*0.12 + 25*s, 40*s, 100*s); g.fillRect(cx + 25*s, gy*0.12 + 55*s, 100*s, 40*s);
+      const bx = hz ? W*0.6 : W*0.52; box(bx, gy - 210*s, 420*s, 80*s, "#ffffff", 0.95); box(bx - 10*s, gy - 300*s, 40*s, 300*s, "#b0bec5", 0.9); box(bx + 30*s, gy - 250*s, 120*s, 50*s, "#ffffff", 0.95); L([[bx + 60*s, gy - 130*s], [bx + 60*s, gy]]); L([[bx + 380*s, gy - 130*s], [bx + 380*s, gy]]);
+      fillA("#7fb8e6", 0.7); g.fillRect(bx + 20*s, gy - 205*s, 380*s, 40*s); g.globalAlpha = 1;
+      const mx = hz ? W*0.88 : W*0.86, my = gy*0.35; box(mx - 110*s, my - 70*s, 220*s, 140*s, "#1d2b2f", 0.95); g.strokeStyle = "#3ddc84"; g.lineWidth = 4*s; g.beginPath();
+      for (let q = 0; q <= 40; q++){ const xx = mx - 100*s + q*5*s, ph = ((q/40) + t*0.8) % 1; const yy = my + (ph > 0.45 && ph < 0.5 ? -50*s : ph > 0.5 && ph < 0.55 ? 35*s : 0); q ? g.lineTo(xx, yy) : g.moveTo(xx, yy); } g.stroke(); g.strokeStyle = ink; g.lineWidth = lw;
+      L([[mx, my + 70*s], [mx, gy]]); fillA("#a8d8ff", 0.6); g.fillRect(hz ? W*0.38 : W*0.3, 0, 26*s, gy*0.7); g.globalAlpha = 1; },
+    supermercado: () => { wall("#f4f6f8"); floor("#dfe4ea"); for (let i = 0; i < 4; i++){ const x = i*W/4 + 30*s, y = gy*0.06; g.fillStyle = "#ffffff"; g.globalAlpha = 0.8; g.fillRect(x, y, W/4 - 60*s, 14*s); g.globalAlpha = 1; }
+      const cols = ["#e74c3c", "#f1c40f", "#2ecc71", "#3498db", "#e67e22", "#9b59b6", "#1abc9c", "#ff7aa8"];
+      for (let sh = 0; sh < 2; sh++){ const x0 = sh ? W*0.55 : W*0.04, w0 = W*0.41; box(x0, gy*0.2, w0, gy*0.8 - 10*s, "#c9ced6", 0.6);
+        for (let r = 0; r < 5; r++){ const y = gy*0.2 + 20*s + r*(gy*0.8 - 40*s)/5; L([[x0, y + (gy*0.8 - 40*s)/5 - 6*s], [x0 + w0, y + (gy*0.8 - 40*s)/5 - 6*s]]);
+          for (let q = 0; q < 9; q++){ const pw = w0/9 - 10*s, ph = ((gy*0.8 - 40*s)/5)*(0.55 + ((q*7 + r*3) % 4)*0.08); box(x0 + 6*s + q*w0/9, y + (gy*0.8 - 40*s)/5 - 6*s - ph, pw, ph, cols[(q + r*3 + sh) % cols.length], 0.85); } } }
+      fillA("#e0262f", 0.95); rrect(g, W*0.38, gy*0.04, W*0.24, 70*s, 12*s); g.fill(); g.globalAlpha = 1; g.stroke(); g.fillStyle = "#fff"; g.font = `800 ${46*s}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText("OFERTA", W*0.5, gy*0.04 + 52*s); g.textAlign = "left";
+      const cx = hz ? W*0.8 : W*0.78; L([[cx, gy - 160*s], [cx + 200*s, gy - 160*s], [cx + 180*s, gy - 60*s], [cx + 20*s, gy - 60*s], [cx, gy - 160*s]]); for (let q = 1; q < 6; q++) L([[cx + q*34*s, gy - 160*s], [cx + 10*s + q*30*s, gy - 60*s]]);
+      L([[cx, gy - 160*s], [cx - 40*s, gy - 200*s]]); [cx + 40*s, cx + 160*s].forEach(wx => { g.fillStyle = ink; g.beginPath(); g.arc(wx, gy - 30*s, 16*s, 0, Math.PI*2); g.fill(); }); },
+    restaurante: () => { wall("#7a3b2e"); fillA("#f3d9b1", 0.85); g.fillRect(0, gy*0.45, W, gy*0.55); g.globalAlpha = 1; floor("#5b3a29");
+      for (let i = 0; i < 3; i++){ const x = (i + 0.5)*W/3 - 70*s; box(x, gy*0.1, 140*s, 100*s, ["#f5c26b", "#9fd3ff", "#c3e6b4"][i], 0.9); }
+      [0.3, 0.7].forEach(xx => lamp(W*xx, gy*0.35));
+      const tx = hz ? W*0.55 : W*0.5 - 200*s; fillA("#ffffff", 0.95); g.beginPath(); g.moveTo(tx, gy - 210*s); g.lineTo(tx + 400*s, gy - 210*s); g.lineTo(tx + 430*s, gy - 120*s); g.lineTo(tx - 30*s, gy - 120*s); g.closePath(); g.fill(); g.globalAlpha = 1; g.stroke();
+      L([[tx + 200*s, gy - 120*s], [tx + 200*s, gy]]); [tx + 90*s, tx + 310*s].forEach(px => { fillA("#ffffff", 1); g.beginPath(); g.ellipse(px, gy - 216*s, 60*s, 14*s, 0, 0, Math.PI*2); g.fill(); g.globalAlpha = 1; g.stroke(); });
+      const fl = 1 + 0.15*Math.sin(t*12); L([[tx + 200*s, gy - 212*s], [tx + 200*s, gy - 270*s]]); g.fillStyle = "#ffb347"; g.beginPath(); g.ellipse(tx + 200*s, gy - 288*s, 9*s, 18*s*fl, 0, 0, Math.PI*2); g.fill(); },
+    iglesia: () => { wall("#efe6d6"); floor("#8a6b4a"); const n = hz ? 5 : 3;
+      for (let i = 0; i < n; i++){ const x = (i + 0.5)*W/n, w0 = 120*s, top = gy*0.08, bot = gy*0.55; g.save(); g.beginPath(); g.moveTo(x - w0/2, bot); g.lineTo(x - w0/2, top + w0/2); g.arc(x, top + w0/2, w0/2, Math.PI, 0); g.lineTo(x + w0/2, bot); g.closePath(); g.clip();
+        const cols2 = ["#e74c3c", "#2e86de", "#f1c40f", "#27ae60", "#8e44ad"]; for (let r = 0; r < 6; r++) for (let q = 0; q < 3; q++){ g.fillStyle = cols2[(r + q + i) % 5]; g.globalAlpha = 0.75; g.fillRect(x - w0/2 + q*w0/3, top + r*(bot - top)/6, w0/3, (bot - top)/6); } g.restore(); g.globalAlpha = 1;
+        g.beginPath(); g.moveTo(x - w0/2, bot); g.lineTo(x - w0/2, top + w0/2); g.arc(x, top + w0/2, w0/2, Math.PI, 0); g.lineTo(x + w0/2, bot); g.closePath(); g.stroke();
+        g.save(); g.globalCompositeOperation = dk ? "lighter" : "source-over"; g.globalAlpha = 0.12 + 0.04*Math.sin(t + i); g.fillStyle = "#fff3c4"; g.beginPath(); g.moveTo(x - w0/2, bot); g.lineTo(x + w0/2, bot); g.lineTo(x + w0*1.4, gy); g.lineTo(x - w0*0.2, gy); g.fill(); g.restore(); }
+      const ax = hz ? W*0.85 : W*0.5; L([[ax, gy*0.6], [ax, gy*0.6 - 170*s]]); L([[ax - 55*s, gy*0.6 - 120*s], [ax + 55*s, gy*0.6 - 120*s]]);
+      for (let r = 0; r < 2; r++) box(r ? W*0.55 : W*0.05, gy - 110*s, W*0.4, 30*s, "#7a5232", 0.95);
+      [-1, 1].forEach(sd => { const cxx = W*0.5 + sd*W*0.32; box(cxx - 12*s, gy - 230*s, 24*s, 90*s, "#fff8e6", 1); g.fillStyle = "#ffb347"; g.beginPath(); g.ellipse(cxx, gy - 245*s, 7*s, 14*s*(1 + 0.12*Math.sin(t*11 + sd)), 0, 0, Math.PI*2); g.fill(); }); },
+    autobus: () => { wall("#d7dde5"); const wy = gy*0.15, wh = gy*0.35; g.save(); g.beginPath(); g.rect(0, wy, W, wh); g.clip(); sky("#9fd3ff", "#e8f6ff");
+      for (let i = 0; i < 14; i++){ const bw = 150*s, bh = 140*s + (i*53 % 120)*s, x = ((i*190*s - t*320*s) % (14*190*s) + 14*190*s) % (14*190*s) - 200*s; box(x, wy + wh - bh, bw, bh, ["#f2c48d", "#c7d6e8", "#e8a8a8", "#b9dcb4"][i % 4], 0.8); }
+      for (let i = 0; i < 6; i++){ const x = ((i*420*s - t*600*s) % (6*420*s) + 6*420*s) % (6*420*s) - 100*s; tree(x, 220*s, "#5fb04a"); } g.restore();
+      for (let i = 0; i <= 5; i++) L([[i*W/5, wy], [i*W/5, wy + wh]]); L([[0, wy], [W, wy]]); L([[0, wy + wh], [W, wy + wh]]);
+      L([[0, gy*0.08], [W, gy*0.08]]); for (let i = 0; i < 6; i++){ const x = (i + 0.5)*W/6, sw2 = Math.sin(t*2.2 + i)*0.18; g.save(); g.translate(x, gy*0.08); g.rotate(sw2); L([[0, 0], [0, 60*s]]); g.beginPath(); g.arc(0, 78*s, 18*s, 0, Math.PI*2); g.stroke(); g.restore(); }
+      floor("#6b6f76"); for (let i = 0; i < 3; i++){ const sx = (hz ? W*0.08 : W*0.05) + i*W*0.34; box(sx, gy - 160*s, 220*s, 60*s, "#2e86de", 0.9); box(sx + 180*s, gy - 320*s, 40*s, 220*s, "#2e86de", 0.9); }
+      L([[W*0.5, gy*0.08], [W*0.5, gy]]); },
+    metro: () => { wall("#c9d3dc"); const wy = gy*0.15, wh = gy*0.33; g.fillStyle = "#14161b"; g.fillRect(0, wy, W, wh);
+      for (let i = 0; i < 5; i++){ const x = ((i*500*s - t*1400*s) % (5*500*s) + 5*500*s) % (5*500*s); g.fillStyle = "#ffe08a"; g.globalAlpha = 0.85; g.fillRect(x, wy + wh*0.4, 140*s, 10*s); g.globalAlpha = 1; }
+      for (let i = 0; i <= 4; i++) L([[i*W/4, wy], [i*W/4, wy + wh]]); L([[0, wy], [W, wy]]); L([[0, wy + wh], [W, wy + wh]]);
+      g.fillStyle = "#e0262f"; g.fillRect(0, wy - 50*s, W, 22*s); g.fillStyle = "#fff"; g.font = `700 ${16*s}px Poppins, sans-serif`; for (let i = 0; i < 6; i++) g.fillText(["Centro", "Plaza", "Museo", "Parque", "Norte", "Sur"][i], 30*s + i*W/6, wy - 33*s);
+      floor("#55595f"); L([[0, gy*0.06], [W, gy*0.06]]); for (let i = 0; i < 7; i++) L([[(i + 0.5)*W/7, gy*0.06], [(i + 0.5)*W/7, gy*0.06 + 40*s]]); L([[W*0.25, gy*0.06], [W*0.25, gy]]); L([[W*0.75, gy*0.06], [W*0.75, gy]]); },
+    jardin: () => { sky("#a8dcff", "#effaff"); cloud(W*0.3 + (t*10*s) % (W*0.3), gy*0.15, 1); g.fillStyle = "#ffd34a"; g.beginPath(); g.arc(W*0.85, gy*0.14, 55*s, 0, Math.PI*2); g.fill();
+      for (let i = 0; i < 22; i++){ const x = i*W/21; box(x - 18*s, gy - 330*s, 36*s, 330*s, "#c99a64", 0.85); } L([[0, gy - 280*s], [W, gy - 280*s]]); L([[0, gy - 120*s], [W, gy - 120*s]]);
+      stringLights(gy*0.35, 14); floor("#8bcf6e");
+      const bx = hz ? W*0.82 : W*0.84; box(bx - 70*s, gy - 230*s, 140*s, 70*s, "#2b2b2b", 0.95); L([[bx - 50*s, gy - 160*s], [bx - 70*s, gy]]); L([[bx + 50*s, gy - 160*s], [bx + 70*s, gy]]);
+      for (let i = 0; i < 3; i++){ const k2 = (t*0.5 + i*0.33) % 1; g.globalAlpha = (1 - k2)*0.6; g.fillStyle = "#bbb"; g.beginPath(); g.arc(bx + Math.sin(t*2 + i)*20*s, gy - 250*s - k2*200*s, (20 + k2*40)*s, 0, Math.PI*2); g.fill(); } g.globalAlpha = 1;
+      for (let i = 0; i < 12; i++){ const x = (i*97 % 1000)/1000*W, y = gy - 10*s - (i % 3)*20*s; L([[x, gy], [x, y]]); g.fillStyle = ["#ff7aa8", "#ffd34a", "#ff6b6b", "#c56cf0"][i % 4]; g.beginPath(); g.arc(x, y, 14*s, 0, Math.PI*2); g.fill(); } },
+    azotea: () => { nightSky(); moon(W*0.8, gy*0.15); skyline("#1a1f38", true); stringLights(gy*0.3, 12); floor("#5a5560");
+      L([[0, gy - 90*s], [W, gy - 90*s]]); for (let i = 0; i < 16; i++) L([[i*W/15, gy - 90*s], [i*W/15, gy]]);
+      const tx = hz ? W*0.08 : W*0.06; box(tx, gy - 380*s, 160*s, 170*s, "#8a8f96", 0.9); L([[tx + 20*s, gy - 210*s], [tx + 20*s, gy - 90*s]]); L([[tx + 140*s, gy - 210*s], [tx + 140*s, gy - 90*s]]); },
+    mercado: () => { sky("#9fd3ff", "#fff7e8"); skyline("#e8d8c0", false);
+      for (let i = 0; i < 3; i++){ const x = i*W/3 + 20*s, w0 = W/3 - 40*s, cols3 = [["#e74c3c", "#fff"], ["#27ae60", "#fff"], ["#2e86de", "#fff"]][i];
+        for (let q = 0; q < 8; q++){ g.fillStyle = cols3[q % 2]; g.globalAlpha = 0.9; g.beginPath(); g.moveTo(x + q*w0/8, gy*0.45); g.lineTo(x + (q + 1)*w0/8, gy*0.45); g.lineTo(x + (q + 1)*w0/8, gy*0.52); g.arc(x + (q + 0.5)*w0/8, gy*0.52, w0/16, 0, Math.PI); g.closePath(); g.fill(); } g.globalAlpha = 1;
+        L([[x, gy*0.45], [x + w0, gy*0.45]]); L([[x, gy*0.45], [x, gy]]); L([[x + w0, gy*0.45], [x + w0, gy]]); box(x, gy - 150*s, w0, 40*s, "#a0703f", 0.9);
+        for (let q = 0; q < 10; q++){ g.fillStyle = [["#e74c3c", "#f1c40f", "#e67e22"], ["#2ecc71", "#27ae60", "#a3cb38"], ["#8e44ad", "#e84393", "#fdcb6e"]][i][q % 3]; g.beginPath(); g.arc(x + 20*s + q*(w0 - 40*s)/9, gy - 165*s - (q % 2)*14*s, 18*s, 0, Math.PI*2); g.fill(); g.stroke(); } }
+      people(6, gy, 0.3); floor("#c8b89a"); },
+    cine: () => { g.fillStyle = dk ? "#0c0c12" : "#1a1a24"; g.fillRect(0, 0, W, gy); const sx = W*0.1, sw2 = W*0.8, flick = 0.75 + 0.2*Math.sin(t*7) + 0.05*Math.sin(t*23);
+      const gr = g.createLinearGradient(0, gy*0.08, 0, gy*0.55); gr.addColorStop(0, `rgba(170,210,255,${flick})`); gr.addColorStop(1, `rgba(255,190,140,${flick})`); g.fillStyle = gr; g.fillRect(sx, gy*0.08, sw2, gy*0.45); g.strokeStyle = "#555"; g.strokeRect(sx, gy*0.08, sw2, gy*0.45); g.strokeStyle = ink;
+      g.save(); g.globalAlpha = 0.12*flick; g.fillStyle = "#cfe4ff"; g.beginPath(); g.moveTo(W*0.5 - 20*s, H); g.lineTo(sx, gy*0.53); g.lineTo(sx + sw2, gy*0.53); g.fill(); g.restore();
+      floor("#2a2230"); for (let r = 0; r < 2; r++) for (let i = 0; i < 9; i++){ const x = (i + 0.5)*W/9, y = gy*0.75 + r*gy*0.15; g.fillStyle = "#3b1d2a"; rrect(g, x - 55*s, y, 110*s, 80*s, 18*s); g.fill(); g.fillStyle = "#0e0e14"; g.beginPath(); g.arc(x, y - 10*s, 26*s, 0, Math.PI*2); g.fill(); } },
+    fiesta: () => { const hue = (t*40) % 360; g.fillStyle = dk ? "#120c22" : "#24163f"; g.fillRect(0, 0, W, gy);
+      for (let i = 0; i < 6; i++){ const a = t*0.8 + i*Math.PI/3; g.save(); g.globalAlpha = 0.16; g.fillStyle = `hsl(${(hue + i*60) % 360},90%,60%)`; g.beginPath(); g.moveTo(W/2, gy*0.12); g.lineTo(W/2 + Math.cos(a)*W, gy*0.12 + Math.abs(Math.sin(a))*gy*1.2 + 200*s); g.lineTo(W/2 + Math.cos(a + 0.18)*W, gy*0.12 + Math.abs(Math.sin(a + 0.18))*gy*1.2 + 200*s); g.fill(); g.restore(); }
+      L([[W/2, 0], [W/2, gy*0.08]]); g.fillStyle = "#c8ced6"; g.beginPath(); g.arc(W/2, gy*0.12, 45*s, 0, Math.PI*2); g.fill(); g.stroke(); for (let q = 0; q < 12; q++){ g.fillStyle = q % 2 ? "#fff" : "#8a93a0"; g.fillRect(W/2 - 40*s + (q % 4)*20*s, gy*0.12 - 30*s + Math.floor(q/4)*20*s, 16*s, 16*s); }
+      for (let i = 0; i < 7; i++){ const x = (i + 0.5)*W/7 + Math.sin(t + i)*10*s, y = gy*0.3 + Math.sin(t*1.5 + i)*15*s + (i % 2)*60*s; L([[x, y + 50*s], [x + 10*s, y + 200*s]]); g.fillStyle = ["#ff6b6b", "#ffd34a", "#4ecdc4", "#c56cf0"][i % 4]; g.beginPath(); g.ellipse(x, y, 34*s, 44*s, 0, 0, Math.PI*2); g.fill(); g.stroke(); }
+      g.fillStyle = "#ffd34a"; g.font = `800 ${70*s}px Poppins, sans-serif`; g.textAlign = "center"; g.fillText("¡FIESTA!", W/2, gy*0.6); g.textAlign = "left"; floor("#3a2a4a");
+      for (let i = 0; i < 24; i++){ const fx = (i*97 % 1000)/1000*W, fy = ((t*180*s + i*143*s) % gy); g.fillStyle = `hsl(${(i*40) % 360},90%,60%)`; g.save(); g.translate(fx, fy); g.rotate(t*3 + i); g.fillRect(-5*s, -9*s, 10*s, 18*s); g.restore(); } },
+    piscina: () => { sky("#7fd0ff", "#e9f8ff"); g.fillStyle = "#ffcf4a"; g.beginPath(); g.arc(W*0.8, gy*0.15, 70*s, 0, Math.PI*2); g.fill();
+      const px = hz ? W*0.05 : W*0.04, pw = W*0.92, py = gy*0.55, ph = gy*0.35; box(px, py, pw, ph, "#3fc1e8", 0.85);
+      g.save(); g.beginPath(); g.rect(px, py, pw, ph); g.clip(); g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 3*s; for (let i = 0; i < 18; i++){ const x = px + ((i*97 % 100)/100)*pw, y = py + ((i*61 % 100)/100)*ph; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 30*s, y + Math.sin(t*2 + i)*12*s, x + 60*s, y); g.stroke(); } g.restore();
+      const tx = hz ? W*0.92 : W*0.9; L([[tx, gy*0.55], [tx - 20*s, gy*0.1]]); fillA("#4f9e3c", 0.9); for (let q = 0; q < 6; q++){ const a = q*Math.PI/3 + Math.sin(t)*0.05; g.beginPath(); g.ellipse(tx - 20*s + Math.cos(a)*90*s, gy*0.1 + Math.sin(a)*40*s, 100*s, 22*s, a, 0, Math.PI*2); g.fill(); } g.globalAlpha = 1;
+      floor("#f0e6d2"); },
+    lago: () => { sky("#9fd3ff", "#eef8ff"); cloud(W*0.25, gy*0.15, 1); fillA("#7d9bb5", 0.85); g.beginPath(); g.moveTo(-W*0.1, gy*0.55); g.lineTo(W*0.25, gy*0.18); g.lineTo(W*0.55, gy*0.55); g.fill(); g.globalAlpha = 1;
+      fillA("#5f7f99", 0.9); g.beginPath(); g.moveTo(W*0.4, gy*0.55); g.lineTo(W*0.75, gy*0.1); g.lineTo(W*1.1, gy*0.55); g.fill(); g.globalAlpha = 1; fillA("#3aa7d8", 0.75); g.fillRect(0, gy*0.55, W, gy*0.45); g.globalAlpha = 1;
+      g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 3*s; for (let i = 0; i < 14; i++){ const y = gy*0.6 + (i % 7)*gy*0.05, x = ((i*173 + t*30) % 1000)/1000*W; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 70*s, y); g.stroke(); } g.strokeStyle = ink; g.lineWidth = lw;
+      const bx = W*0.3 + Math.sin(t*0.4)*W*0.15, by = gy*0.72 + Math.sin(t*2)*4*s; fillA("#a0522d", 0.95); g.beginPath(); g.moveTo(bx - 80*s, by); g.lineTo(bx + 80*s, by); g.lineTo(bx + 55*s, by + 28*s); g.lineTo(bx - 55*s, by + 28*s); g.closePath(); g.fill(); g.globalAlpha = 1; g.stroke();
+      L([[bx - 30*s, by - 5*s], [bx - 70*s + Math.sin(t*3)*15*s, by + 35*s]]);
+      for (let i = 0; i < 3; i++){ const dx = ((t*25*s + i*120*s) % (W*0.5)) + W*0.45, dy = gy*0.82 + i*15*s; g.fillStyle = "#fff"; g.beginPath(); g.ellipse(dx, dy, 22*s, 12*s, 0, 0, Math.PI*2); g.fill(); g.stroke(); g.beginPath(); g.arc(dx + 18*s, dy - 14*s, 9*s, 0, Math.PI*2); g.fill(); g.stroke(); g.fillStyle = "#f39c12"; g.fillRect(dx + 25*s, dy - 16*s, 10*s, 5*s); }
+      box(hz ? W*0.68 : W*0.6, gy - 40*s, W*0.4, 30*s, "#8a5a35", 0.95); floor("#9fc48a"); }
+  };
+}
+Object.assign(AN_PLACES, { carretera: "🛣️ Carretera con tráfico", hospital: "🏥 Hospital", supermercado: "🛒 Supermercado", restaurante: "🍽️ Restaurante", iglesia: "⛪ Iglesia", autobus: "🚌 Dentro del autobús",
+  metro: "🚇 Metro", jardin: "🌷 Jardín con parrilla", azotea: "🌃 Azotea de noche", mercado: "🍎 Mercado", cine: "🎬 Cine", fiesta: "🎉 Fiesta", piscina: "🏊 Piscina", lago: "🛶 Lago con muelle" });
+PLACE_RULES.unshift([/\bhospital|\bdoctor|\bm[eé]dic|\benferm|\bcl[ií]nica/, "hospital"], [/\bsuper|\bcompras|\btienda|\bcarrito/, "supermercado"], [/\brestaurante|\bmesero|\bcita\b|\bcenar/, "restaurante"],
+  [/\biglesia|\bmisa|\bdios\b|\borar|\boraci[oó]n|\bfe\b/, "iglesia"], [/\bautob[uú]s|\bcami[oó]n\b|\bpasaje/, "autobus"], [/\bmetro\b|\bsubte/, "metro"], [/\bjard[ií]n|\bparrill|\basado|\bbarbacoa/, "jardin"],
+  [/\bfiesta|\bcumplea|\bcelebr|\bbail/, "fiesta"], [/\bpelícula|\bpel[ií]cula|\bcine\b/, "cine"], [/\bmercado|\bfruta|\bverdura/, "mercado"], [/\bpiscina|\bnadar|\bvacaciones/, "piscina"], [/\blago\b|\bpescar|\bbarca|\bmuelle/, "lago"],
+  [/\bcarretera|\btr[aá]fico|\bmanejar|\bconducir|\bauto\b|\bcarro\b|\bcoche/, "carretera"]);
+
 function anPlaceDetails(c, name){
   const { g, W, H, gy, t, s, lw, ink, dk, L, fillA, box, hz } = c;
-  if (name === "calle"){ const cx = ((t*0.18) % 1.4 - 0.2)*W; fillA("#e0263f", 0.9); g.beginPath(); g.moveTo(cx, gy + 60*s); g.lineTo(cx + 230*s, gy + 60*s); g.lineTo(cx + 230*s, gy + 10*s); g.lineTo(cx + 170*s, gy - 30*s); g.lineTo(cx + 60*s, gy - 30*s); g.lineTo(cx + 20*s, gy + 10*s); g.closePath(); g.fill(); g.globalAlpha = 1; g.stroke();
-    [cx + 50*s, cx + 180*s].forEach(wx => { g.fillStyle = ink; g.beginPath(); g.arc(wx, gy + 62*s, 22*s, 0, Math.PI*2); g.fill(); }); }
+  if (name === "calle") anTraffic(c, gy - 4*s, 1, 230, 1.05*s, [["sedan", "#c0392b", 0.05], ["taxi", "#ffd400", 0.4], ["suv", "#2e86de", 0.75]], false);
+  if (name === "noche") anTraffic(c, gy - 4*s, -1, 260, 1.0*s, [["sedan", "#f5f6fa", 0.1], ["deportivo", "#c0392b", 0.55]], true);
+  if (name === "lluvia") anTraffic(c, gy - 4*s, 1, 150, 1.0*s, [["sedan", "#2d3436", 0.3], ["bus", "#27ae60", 0.8]], true);
+  if (name === "pueblo") anTraffic(c, gy - 4*s, -1, 120, 1.0*s, [["camion", "#e67e22", 0.2], ["sedan", "#27ae60", 0.7]], false);
   if (name === "parque" || name === "playa"){ g.save(); g.lineWidth = lw*0.7; for (let i = 0; i < 3; i++){ const x = ((t*50*s + i*300*s) % (W + 200*s)) - 100*s, y = gy*0.25 + i*30*s + Math.sin(t + i)*15*s, fl = Math.sin(t*9 + i)*7*s;
       g.beginPath(); g.moveTo(x - 16*s, y - fl); g.quadraticCurveTo(x - 8*s, y - 7*s, x, y); g.quadraticCurveTo(x + 8*s, y - 7*s, x + 16*s, y - fl); g.stroke(); } g.restore(); }
   if (name === "parque"){ for (let i = 0; i < 10; i++){ const x = (i*97 % 1000)/1000*W, y = gy + 25*s + (i % 3)*25*s; g.fillStyle = ["#ff7aa8","#ffd34a","#ffffff"][i % 3]; g.beginPath(); g.arc(x, y, 7*s, 0, Math.PI*2); g.fill(); } }
@@ -3539,10 +4067,12 @@ function anReact(pose, k, i){ if (["celebra"].includes(pose)) return (k + i) % 2
 function anBuildTimeline(A){
   const segs = []; let t = 0; const cps = 14, n = A.cast.length;
   A.script.lines.forEach((l, i) => {
-    const vd = l.voice ? l.voice.duration : Math.max(1.6, l.text.length/cps), d = vd + (i === 0 ? 0.35 : 0.28) + (l.beat === "cta" ? 0.8 : 0);
+    const vd = l.silent ? 0 : l.voice ? l.voice.duration : Math.max(1.6, l.text.length/cps), next = A.script.lines[i + 1];
+    const d = l.silent ? 1.7 : vd + (i === 0 ? 0.35 : 0.28) + (l.beat === "cta" ? 0.8 : 0) + (next && next.beat === "punch" ? 0.45 : 0);
     const poses = [], facing = [];
     for (let k = 0; k < n; k++){
       if (l.who === k) poses.push(AN_POSE_DEF[l.pose] ? l.pose : "habla");
+      else if (l.pose === "rie") poses.push("rie");
       else if (l.who < 0 || l.who == null) poses.push(n === 1 ? (AN_POSE_DEF[l.pose] ? l.pose : "habla") : (l.beat === "cta" ? "saluda" : l.beat === "close" ? "feliz" : "escucha"));
       else poses.push(anReact(l.pose, k, i));
     }
@@ -3565,10 +4095,11 @@ function anDrawFrame(g, t, A, W, H){
   g.save(); g.translate(W/2, gy); g.scale(zoom, zoom); g.translate(-W/2, -gy);
   // lugar (con fundido al cambiar)
   const place = seg.place || "vacio", prev = segs[i-1];
-  drawPlace(g, place, W, H, gy, t, T, hz);
-  if (prev && prev.place && prev.place !== place && lt < 0.5){ g.save(); g.globalAlpha = 1 - easeIO(lt/0.5); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); drawPlace(g, prev.place, W, H, gy, t, T, hz); g.restore(); }
+  anDrawBg(g, place, W, H, gy, t, T, hz, A);
+  if (prev && prev.place && prev.place !== place && lt < 0.5){ g.save(); g.globalAlpha = 1 - easeIO(lt/0.5); g.fillStyle = T.bg; g.fillRect(0, 0, W, H); anDrawBg(g, prev.place, W, H, gy, t, T, hz, A); g.restore(); }
   // objeto de apoyo (solo con un personaje y si aporta a la historia)
-  if (n === 1 && seg.scene && (place === "vacio" ? seg.scene !== "vacio" : AN_BG_PROPS.has(seg.scene))) drawAnScene(g, seg.scene, W, H, gy, t, T, easeOut(clamp(lt/0.7, 0, 1)), hz, place !== "vacio");
+  const realBg = (A.photos && A.photos[place]) || (A.bgVids && A.bgVids[place]);
+  if (n === 1 && !realBg && seg.scene && (place === "vacio" ? seg.scene !== "vacio" : AN_BG_PROPS.has(seg.scene))) drawAnScene(g, seg.scene, W, H, gy, t, T, easeOut(clamp(lt/0.7, 0, 1)), hz, place !== "vacio");
   // personajes
   const { scale, xs } = anLayout(n, W, H, hz), order = [...Array(n).keys()].sort((a, b) => (a === seg.who) - (b === seg.who));
   let amp = 0; const v = segs.find(sg => sg.voice && t >= sg.voiceAt && t < sg.voiceAt + sg.vd); if (v && v.voice.env) amp = v.voice.env[Math.floor((t - v.voiceAt)*30)] || 0;
@@ -3595,35 +4126,38 @@ function anDrawFrame(g, t, A, W, H){
 }
 
 /* ============================== ANIMADOS: REPARTO (UI) ============================== */
-const DEFAULT_CAST = ["leo", "sofia", "abuelo", "valentina", "mateo"];
+const DEFAULT_CAST = ["andres", "valentina", "abuelo", "sofia", "santi"];
 const presetName = p => p.label.replace(/^\S+\s/, "").replace(/\s*\(.*\)\s*$/, "");
 function presetChar(key, name){ const p = CHAR_PRESETS[key] || CHAR_PRESETS.leo; return { ...p, preset: key, name: name || presetName(p), kid: key === "nino" || key === "nina" }; }
 function anRenderCast(){
-  const n = clamp(+$("anCastN").value || 1, 1, 5), box = $("anCast"), old = [...box.querySelectorAll(".castcard")].map(c => ({ name: c.querySelector(".cn").value, preset: c.querySelector(".cp").value, skin: c.querySelector(".cs").value, shirt: c.querySelector(".cc").value, voice: c.querySelector(".cv").value, pitch: c.querySelector(".ct").value }));
+  const n = clamp(+$("anCastN").value || 1, 1, 5), box = $("anCast"), old = [...box.querySelectorAll(".castcard")].map(c => ({ name: c.querySelector(".cn").value, preset: c.querySelector(".cp").value, skin: c.querySelector(".cs").value, shirt: c.querySelector(".cc").value, voice: c.querySelector(".cv").value, pitch: c.querySelector(".ct").value, outfit: c.querySelector(".co").value, pants: c.querySelector(".cpn").value }));
   box.innerHTML = "";
   const pv = $("voice").value, proList = pv === "eleven" || pv === "openai" ? [...$("proVoiceId").options].map(o => [o.value, o.textContent]) : [];
   for (let k = 0; k < n; k++){
     const o = old[k] || {}, key = o.preset || DEFAULT_CAST[k], p = CHAR_PRESETS[key];
     const d = document.createElement("div"); d.className = "castcard";
     d.innerHTML = `<div class="row3"><div><label>Nombre</label><input class="cn" type="text"></div><div><label>Personaje</label><select class="cp"></select></div><div><label>Piel</label><select class="cs"><option value="dibujo">Dibujo</option><option value="clara">Clara</option><option value="media">Media</option><option value="morena">Morena</option><option value="oscura">Oscura</option></select></div></div>
-      <div class="row3"><div><label>Color de ropa</label><input class="cc" type="color"></div><div><label>Voz</label><select class="cv"></select></div><div><label>Tono de voz</label><select class="ct"><option value="auto">Automático</option><option value="0">Normal</option><option value="3">Más aguda</option><option value="5">Infantil</option><option value="-3">Más grave</option></select></div></div>`;
+      <div class="row3"><div><label>Ropa</label><select class="co"></select></div><div><label>Color de arriba</label><input class="cc" type="color"></div><div><label>Color del pantalón/falda</label><input class="cpn" type="color"></div></div>
+      <div class="row3"><div><label>Voz</label><select class="cv"></select></div><div><label>Tono de voz</label><select class="ct"><option value="auto">Automático</option><option value="0">Normal</option><option value="3">Más aguda</option><option value="5">Infantil</option><option value="-3">Más grave</option></select></div><div></div></div>`;
+    Object.entries(AN_OUTFITS).forEach(([ok, ov]) => { const op = document.createElement("option"); op.value = ok; op.textContent = ov[0]; d.querySelector(".co").appendChild(op); });
     Object.entries(CHAR_PRESETS).forEach(([pk, pp]) => { const op = document.createElement("option"); op.value = pk; op.textContent = pp.label; d.querySelector(".cp").appendChild(op); });
     const cv2 = d.querySelector(".cv"); [["auto", "Automática (según Sonido)"], ["es_MX-claude-high", "Gratis: México 1"], ["es_MX-ald-medium", "Gratis: México 2"], ["es_ES-davefx-medium", "Gratis: España 1"], ["es_ES-sharvard-medium", "Gratis: España 2"], ...proList.map(([v, t2]) => ["pro:" + v, (pv === "eleven" ? "ElevenLabs: " : "OpenAI: ") + t2])]
       .forEach(([v, t2]) => { const op = document.createElement("option"); op.value = v; op.textContent = t2; cv2.appendChild(op); });
-    d.querySelector(".cn").value = o.name || presetName(p); d.querySelector(".cp").value = key; d.querySelector(".cs").value = o.skin || "dibujo"; d.querySelector(".cc").value = o.shirt || p.shirt;
+    d.querySelector(".cn").value = o.name || presetName(p); d.querySelector(".cp").value = key; d.querySelector(".cs").value = o.skin || "dibujo"; d.querySelector(".cc").value = o.shirt || p.shirt; d.querySelector(".cpn").value = o.pants || p.pants; d.querySelector(".co").value = o.outfit || "preset";
     cv2.value = [...cv2.options].some(x => x.value === o.voice) ? o.voice : "auto"; d.querySelector(".ct").value = o.pitch || "auto";
-    d.querySelector(".cp").onchange = () => { const np = CHAR_PRESETS[d.querySelector(".cp").value]; d.querySelector(".cc").value = np.shirt; d.querySelector(".cn").value = presetName(np); };
+    d.querySelector(".cp").onchange = () => { const np = CHAR_PRESETS[d.querySelector(".cp").value]; d.querySelector(".cc").value = np.shirt; d.querySelector(".cpn").value = np.pants; d.querySelector(".co").value = "preset"; d.querySelector(".cn").value = presetName(np); };
     box.appendChild(d);
   }
   $("anCastHint").textContent = n === 1 ? "Un personaje narra la historia." : `Historia con ${n} personajes: hablan entre ellos, se miran y reaccionan. ${n <= 3 ? "Hay historias listas para " + n + " personajes; " : ""}con IA o tu propio guion puedes usar hasta 5.`;
 }
 function anReadCast(){
   return [...$("anCast").querySelectorAll(".castcard")].map(c => { const key = c.querySelector(".cp").value, base = presetChar(key, c.querySelector(".cn").value.trim());
-    return { ...base, skin: c.querySelector(".cs").value, shirt: c.querySelector(".cc").value, voice: c.querySelector(".cv").value, pitch: c.querySelector(".ct").value }; });
+    const of = AN_OUTFITS[c.querySelector(".co").value], wear = of && of.length > 1 ? { top: of[1], bottom: of[2], shoe: of[3], inner: base.inner || "#ffffff", rolled: false } : {};
+    return { ...base, ...wear, skin: c.querySelector(".cs").value, shirt: c.querySelector(".cc").value, pants: c.querySelector(".cpn").value, voice: c.querySelector(".cv").value, pitch: c.querySelector(".ct").value }; });
 }
 
 /* ============================== ANIMADOS: FLUJO ============================== */
-const AN_SIZES = { v720: [720, 1280], v1080: [1080, 1920], v1440: [1440, 2560], v2160: [2160, 3840], h720: [1280, 720], h1080: [1920, 1080], h1440: [2560, 1440], h2160: [3840, 2160] };
+const AN_SIZES = { v720: [720, 1280], v1080: [1080, 1920], v1440: [1440, 2560], v2160: [2160, 3840], v4320: [4320, 7680], h720: [1280, 720], h1080: [1920, 1080], h1440: [2560, 1440], h2160: [3840, 2160], h4320: [7680, 4320] };
 async function anMakeOne(ac, idx, fileHandle){
   let cast = anReadCast(); const n = cast.length;
   const nicheSel = $("anNiche").value, recent = (() => { try { return JSON.parse(localStorage.getItem("cv:an:nichos") || "[]"); } catch(e){ return []; } })();
@@ -3641,6 +4175,7 @@ async function anMakeOne(ac, idx, fileHandle){
         try { localStorage.setItem("cv:aikey:" + src, key); } catch(e){} log(`Guion escrito por IA (${src === "claude" ? "Claude" : "OpenAI"})`, "ok"); }
       catch(e){ log(e.message + " · Se usa el generador incorporado.", "warn"); } }
   }
+  if (!script && nicheKey === "chistes"){ script = anJokeScript(n, length, seed); log(`Chistes: ${script.usedItems.length}`, "ok"); }
   if (!script && n > 1){ script = anDialogueScript(nicheSel, n, seed);
     // las historias incluidas traen sus propios personajes (los nombres aparecen en el diálogo)
     cast = script.castPresets.map((key, k) => { const ui = cast[k] || {}; const base = presetChar(key); return { ...base, skin: ui.skin || "dibujo", voice: ui.voice || "auto", pitch: ui.pitch || "auto" }; });
@@ -3651,18 +4186,19 @@ async function anMakeOne(ac, idx, fileHandle){
   progress(0.15);
   const A = { script, cast, theme: AN_THEMES[$("anTheme").value], accent: $("anAccent").value, progressBar: $("anProgress").checked };
   const voiceId = $("voice").value;
-  if (voiceId === "mic"){ const bufs = await recordNarrations(ac, script.lines.map((l, i) => ({ label: l.who >= 0 ? cast[l.who].name : "Narrador", text: l.text }))); if (bufs) script.lines.forEach((l, i) => l.voice = bufs[i]); }
+  if (voiceId === "mic"){ const spoken = script.lines.filter(l => !l.silent && l.text); const bufs = await recordNarrations(ac, spoken.map(l => ({ label: l.who >= 0 ? cast[l.who].name : "Narrador", text: l.text }))); if (bufs) spoken.forEach((l, i) => l.voice = bufs[i]); }
   else if (voiceId !== "none"){
     let vid = voiceId; lastSpoken = ""; cacheStats.hit = cacheStats.miss = 0; resetProVoice();
     if (vid === "local"){ const st = await localStatus(); if (!st || !st.muestra){ log("El programa de voz clonada no está listo; se usa la voz gratis.", "warn"); vid = "es_MX-claude-high"; } }
     if (vid === "eleven" || vid === "openai"){ try { await speak(ac, "Hola.", vid); saveKey(); } catch(e){ log(e.message + " Se usa la voz gratis.", "warn"); vid = "es_MX-claude-high"; } }
     const prog = p => { if (p && p.total) status(`Descargando voz… ${Math.round(100*p.loaded/p.total)}%`); };
-    let k = 0; for (const l of script.lines){ status(`Poniendo voz ${++k}/${script.lines.length}…`); try { l.voice = await anSpeak(ac, l.text, l.who, A, vid, prog); } catch(e){ log("Voz: " + e.message, "warn"); if (k === 1) break; } progress(0.15 + 0.3*k/script.lines.length); }
+    let k = 0; for (const l of script.lines){ status(`Poniendo voz ${++k}/${script.lines.length}…`); if (l.silent || !l.text) continue; try { l.voice = await anSpeak(ac, l.text, l.who, A, vid, prog); } catch(e){ log("Voz: " + e.message, "warn"); if (k === 1) break; } progress(0.15 + 0.3*k/script.lines.length); }
   }
   script.lines.forEach(l => { if (l.voice) l.voice.env = anEnvelope(l.voice); });
   const tl = anBuildTimeline(A); A.segs = tl.segs; A.total = tl.total;
   const [w, h] = AN_SIZES[$("anSize").value], hz = w > h;
-  if ($("anSubs").checked){ A.capOpts = capOpts(); A.cues = []; A.segs.forEach(sg => A.cues.push(...makeCues(sg.text, sg.voiceAt, sg.vd, hz ? 70 : 32))); }
+  if ($("anBgMode").value !== "dibujo" || ($("anBgFiles").files || []).length) await anLoadBackgrounds(A, [...new Set(script.lines.map(l => l.place || "vacio"))], w, h, $("anBgMode").value);
+  if ($("anSubs").checked){ A.capOpts = capOpts(); A.cues = []; A.segs.forEach(sg => { if (sg.text && sg.vd) A.cues.push(...makeCues(sg.text, sg.voiceAt, sg.vd, hz ? 70 : 32)); }); }
   log(`Duración: ${fmtTime(A.total)}`, "ok");
   let music = null; const mode = $("music").value;
   if (mode === "synth" || mode === "auto"){ let st = $("mstyle").value; if (st === "pais" || !STYLES[st]) st = NICHES[script.niche].music; status("Componiendo música…"); music = { buffer: await composeMusic(st, Math.min(90, A.total + 1), false), credit: `🎵 Música original estilo ${STYLES[st].name}` }; }
@@ -3920,7 +4456,7 @@ async function chBuildScript(o){
     const S = CH_STORIES[o.story]; let got = own || await bibGet(S.ref, o.modern);
     // video largo: continúa la lectura del pasaje (versículos siguientes, y el capítulo siguiente si hace falta)
     if (o.target){ const parts = bibParse(got.ref); let wc = got.text.split(/\s+/).length, guard = 0;
-      while (wc < words*0.82 && guard++ < 150){ const last = parts[parts.length - 1], ch = await bibChapter(last.b, last.c).catch(() => null); if (!ch) break;
+      while (wc < words*0.95 && guard++ < 150){ const last = parts[parts.length - 1], ch = await bibChapter(last.b, last.c).catch(() => null); if (!ch) break;
         let v = null; if (last.z < ch.length){ last.z++; v = ch.find(x => x[0] === last.z); }
         else { const nx = await bibChapter(last.b, last.c + 1).catch(() => null); if (!nx) break; parts.push({ b: last.b, c: last.c + 1, a: 1, z: 1 }); v = nx[0]; }
         if (v) wc += String(v[1]).split(/\s+/).length; }
@@ -4104,7 +4640,7 @@ function chDrawFrame(g, t, A, W, H){
   if (!photo){ drawBg(seg.bg); if (prev && prev.bg !== seg.bg && lt < 0.9){ g.save(); g.globalAlpha = 1 - easeIO(lt/0.9); drawBg(prev.bg); g.restore(); } }
   else { g.fillStyle = "rgba(40,22,5,.22)"; g.fillRect(0, 0, W, H); chMotes(g, W, H, 14, t, "rgba(255,225,160,.5)", s); }
   // velo para que el texto se lea
-  const vg = g.createRadialGradient(W/2, H/2, Math.min(W, H)*0.2, W/2, H/2, Math.max(W, H)*0.75); vg.addColorStop(0, photo ? "rgba(0,0,0,.45)" : "rgba(0,0,0,.30)"); vg.addColorStop(1, photo ? "rgba(0,0,0,.8)" : "rgba(0,0,0,.72)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  const vg = g.createRadialGradient(W/2, H/2, Math.min(W, H)*0.2, W/2, H/2, Math.max(W, H)*0.75); vg.addColorStop(0, photo ? "rgba(0,0,0,.56)" : "rgba(0,0,0,.30)"); vg.addColorStop(1, photo ? "rgba(0,0,0,.8)" : "rgba(0,0,0,.72)"); g.fillStyle = vg; g.fillRect(0, 0, W, H);
   const fadeIn = clamp(lt/0.45, 0, 1), fadeOut = 1 - clamp((lt - (seg.end - seg.start) + 0.3)/0.3, 0, 1), alpha = easeOut(fadeIn)*fadeOut;
   const maxW = W*(hz ? 0.7 : 0.84), cx = W/2, cy = H*(hz ? 0.47 : 0.46);
   // etiqueta superior fija (serie / tipo de video)
@@ -4491,7 +5027,7 @@ async function chStart(){
   if ($("chRef").value.trim()){ try { bibParse($("chRef").value.trim()); } catch(e){ status(e.message); $("chRef").focus(); return; } }
   sharedAC = sharedAC || new (window.AudioContext || window.webkitAudioContext)(); try { await sharedAC.resume(); } catch(e){}
   busy = true; $("chGo").disabled = true; $("log").innerHTML = "";
-  let handle = null; if (+$("chLength").value >= 180 && n === 1 && window.showSaveFilePicker && typeof Mp4Muxer.FileSystemWritableFileStreamTarget === "function"){
+  let handle = null; if ((+$("chLength").value >= 180 || $("chSize").value.endsWith("4320")) && n === 1 && window.showSaveFilePicker && typeof Mp4Muxer.FileSystemWritableFileStreamTarget === "function"){
     try { handle = await window.showSaveFilePicker({ suggestedName: `biblia-${Date.now().toString().slice(-5)}.mp4`, types: [{ description: "Video MP4", accept: { "video/mp4": [".mp4"] } }] }); }
     catch(e){ if (e.name === "AbortError"){ status("Elige dónde guardar el video para continuar."); return; } } }
   for (let i = 0; i < n; i++){
