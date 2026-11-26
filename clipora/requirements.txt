@@ -1,0 +1,16 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+numpy>=1.26
+# yt-dlp con sus complementos y Deno (motor JavaScript que YouTube exige hoy)
+yt-dlp[default]>=2025.11.12
+deno>=2.0
+# Respaldo para lives (YouTube, Twitch, Kick) cuando yt-dlp no entrega el stream
+streamlink>=7.0
+# Detección de rostros (la 5.x ya no incluye el detector Haar)
+opencv-python-headless>=4.8,<5
+# Opcionales: subtítulos automáticos y modo con IA
+faster-whisper>=1.0
+anthropic>=0.70
+# Medir la RAM y la CPU que usa la app (Ajustes › Rendimiento)
+psutil>=5.9
