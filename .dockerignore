@@ -1,0 +1,10 @@
+*.bat
+*.command
+.venv-clipora/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.git/
+.env
+data/

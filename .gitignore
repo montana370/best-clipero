@@ -1,5 +1,7 @@
-.venv*/
+.venv-clipora/
+venv/
+.venv/
 __pycache__/
-data/
 *.pyc
-cookies.txt
+.env
+data/
