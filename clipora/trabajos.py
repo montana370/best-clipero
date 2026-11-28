@@ -262,7 +262,8 @@ def edicion_por_defecto(op: dict, semilla: str) -> dict:
                     "audio": {"pitido": "pitido", "silencio": "silencio"}.get(c, "nada")},
         "unico": {"nivel": op.get("unico", "apagado"), "semilla": semilla, "manual": {}},
         "extras": {"gancho": bool(op.get("gancho")), "barra": bool(op.get("barra")), "enfasis": bool(op.get("enfasis"))},
-        "sub_pos": POS_SUBS.get(op.get("subs_pos", "estilo")),
+        "sub_pos": ({"x": float(op.get("subs_x", 0.5)), "y": float(op.get("subs_y", 0.75))}
+                    if op.get("subs_pos") == "manual" else POS_SUBS.get(op.get("subs_pos", "estilo"))),
         "velocidad": float(op.get("velocidad", 1.0) or 1.0),
         "filtro": op.get("filtro", "normal"),
     }
@@ -359,6 +360,7 @@ def marca_agua_img(aj: dict) -> dict | None:
         return None
     # «siempre transparente»: la opacidad nunca pasa de 80 %
     return {"path": str(f), "pos": aj.get("marca_agua_pos", "inf-der"), "tam": float(aj.get("marca_agua_tam", 0.2)),
+            "x": float(aj.get("marca_agua_x", 0.8)), "y": float(aj.get("marca_agua_y", 0.86)),
             "opacidad": min(0.8, max(0.08, float(aj.get("marca_agua_opacidad", 0.35))))}
 
 
@@ -513,6 +515,15 @@ def _renderizar_clip_(pid: str, cid: str, exportar: bool = True) -> None:
             "codec": aj.get("render_codec", "h264"),
             "metadatos": f"clipora-{cid}-{(ed.get('unico') or {}).get('semilla', '')}" if aj.get("metadatos_unicos", True) else "",
         }
+        if ed.get("camara", True):
+            try:
+                from . import camvivo
+                if camvivo.hay_camara(pid):
+                    store.actualizar_clip(pid, cid, mensaje="Poniendo tu cámara…")
+                    extras["camara"] = camvivo.pista_para_clip(pid, cid, ed["planos"], W, H)
+                    store.actualizar_clip(pid, cid, mensaje="")
+            except Exception:  # noqa: BLE001
+                log.exception("Cámara en vivo")
         tmp = dir_ / f"{cid}.tmp.mp4"
         ultimo = [0.0]
 

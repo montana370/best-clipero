@@ -529,30 +529,34 @@ function dibujarEmojis(ctx, cw, ch, tOut) {
     else { ctx.font = `${lado * 0.8}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(e.caracter || "🙂", cw * sp.x, y + pop); }
   }
 }
-function dibujarImagenMarca(ctx, cw, ch, archivo, pos, tam, opacidad) {
+function dibujarImagenMarca(ctx, cw, ch, archivo, pos, tam, opacidad, xy) {
   const img = imagen(`/api/marcas/logo/${archivo}`); if (!img) return;
   const w = cw * (tam || 0.18), h = w * img.naturalHeight / img.naturalWidth, m = cw * 0.04;
   pos = pos || "sup-der";
-  const x = pos === "centro" ? (cw - w) / 2 : pos.endsWith("izq") ? m : cw - w - m;
-  const y = pos === "centro" ? (ch - h) / 2 : pos.startsWith("sup") ? ch * 0.04 : ch - h - ch * 0.06;
+  let x = pos === "centro" ? (cw - w) / 2 : pos.endsWith("izq") ? m : cw - w - m;
+  let y = pos === "centro" ? (ch - h) / 2 : pos.startsWith("sup") ? ch * 0.04 : ch - h - ch * 0.06;
+  if (pos === "manual" && xy) { x = Math.min(Math.max(0, cw * xy[0] - w / 2), cw - w); y = Math.min(Math.max(0, ch * xy[1] - h / 2), ch - h); }
   ctx.save(); ctx.globalAlpha = opacidad; ctx.drawImage(img, x, y, w, h); ctx.restore();
 }
 function dibujarLogo(ctx, cw, ch) {
   const lg = E?.ed.logo;
   if (lg?.archivo) dibujarImagenMarca(ctx, cw, ch, lg.archivo, lg.pos, lg.tam, lg.opacidad ?? 0.9);
   const a = S.ajustes;
-  if (a.marca_agua_img) dibujarImagenMarca(ctx, cw, ch, a.marca_agua_img, a.marca_agua_pos, a.marca_agua_tam ?? 0.2, Math.min(0.8, a.marca_agua_opacidad ?? 0.35));
+  if (a.marca_agua_img) dibujarImagenMarca(ctx, cw, ch, a.marca_agua_img, a.marca_agua_pos, a.marca_agua_tam ?? 0.2, Math.min(0.8, a.marca_agua_opacidad ?? 0.35), [a.marca_agua_x ?? 0.8, a.marca_agua_y ?? 0.86]);
 }
 // ====================================================================== marca de agua (texto o imagen, siempre transparente)
 function panelMarcaAgua() {
   const a = S.ajustes; const op = Math.min(0.8, a.marca_agua_opacidad ?? 0.35);
-  const posiciones = [["sup-izq", "Arriba izq."], ["sup-der", "Arriba der."], ["centro", "Centro"], ["inf-izq", "Abajo izq."], ["inf-der", "Abajo der."]];
+  const posiciones = [["sup-izq", "Arriba izq."], ["sup-der", "Arriba der."], ["centro", "Centro"], ["inf-izq", "Abajo izq."], ["inf-der", "Abajo der."], ["manual", "✋ Donde yo quiera"]];
   return `<section class="card"><h3 class="card-title">${ico("tag")} Marca de agua</h3>
     <p class="muted small">Se pone en todos los clips. Sirve para proteger tu contenido o entregar muestras a clientes.</p>
-    <div class="form-grid"><div class="full"><div class="field-label">Texto <span class="hint">opcional, arriba a la derecha</span></div><input class="input" data-aj="marca_agua" value="${esc(a.marca_agua)}" placeholder="@tucanal"></div></div>
+    <div class="form-grid"><div class="full"><div class="field-label">Texto <span class="hint">opcional · arrástralo en la vista previa para ponerlo donde quieras</span></div><input class="input" data-aj="marca_agua" value="${esc(a.marca_agua)}" placeholder="@tucanal"></div></div>
     <div class="field-label" style="margin-top:1.3rem">Imagen <span class="hint">PNG, JPG o WEBP · siempre transparente</span></div>
     <div class="agua">
-      <div class="agua-prev" id="agua-prev">${a.marca_agua_img ? `<img src="/api/marcas/logo/${esc(a.marca_agua_img)}?v=${Date.now()}" style="opacity:${op}" data-pos="${esc(a.marca_agua_pos || "inf-der")}" data-tam="${a.marca_agua_tam ?? 0.2}">` : `<span class="small muted">Sin imagen</span>`}</div>
+      <div><div class="agua-prev" id="agua-prev">${a.marca_agua_img ? `<img src="/api/marcas/logo/${esc(a.marca_agua_img)}?v=${Date.now()}" style="opacity:${op}" data-pos="${esc(a.marca_agua_pos || "inf-der")}" data-tam="${a.marca_agua_tam ?? 0.2}" draggable="false">` : `<span class="small muted">Sin imagen</span>`}
+        <span class="agua-txt" id="agua-txt" ${a.marca_agua ? "" : "hidden"}>${esc(a.marca_agua || "")}</span></div>
+        <p class="small muted" style="margin:.4rem 0 0;text-align:center">✋ Arrastra la imagen o el texto</p>
+        ${a.marca_agua_texto_pos === "manual" ? `<button class="btn sm" data-agua-txt-reset style="margin:.3rem auto 0;display:flex">Texto arriba a la derecha</button>` : ""}</div>
       <div class="agua-ctrl">
         <div class="row wrap" style="gap:.5rem"><label class="btn sm primario">${ico("upload")} ${a.marca_agua_img ? "Cambiar imagen" : "Subir imagen"}<input type="file" id="agua-file" accept="image/png,image/jpeg,image/webp" hidden></label>
           ${a.marca_agua_img ? `<button class="btn sm peligro" data-agua="quitar">${ico("trash")} Quitar</button>` : ""}</div>
@@ -567,6 +571,7 @@ function panelMarcaAgua() {
       </div></div></section>`;
 }
 function vistaAgua() {
+  vistaAguaTexto();
   const img = $("#agua-prev img"); if (!img) return;
   const a = S.ajustes; const pos = a.marca_agua_pos || "inf-der";
   img.style.opacity = Math.min(0.8, a.marca_agua_opacidad ?? 0.35);
@@ -574,6 +579,7 @@ function vistaAgua() {
   img.style.left = pos === "centro" ? "50%" : pos.endsWith("izq") ? "4%" : "auto"; img.style.right = pos.endsWith("der") ? "4%" : "auto";
   img.style.top = pos === "centro" ? "50%" : pos.startsWith("sup") ? "4%" : "auto"; img.style.bottom = pos.startsWith("inf") ? "6%" : "auto";
   img.style.transform = pos === "centro" ? "translate(-50%,-50%)" : "none";
+  if (pos === "manual") aguaManual(img, a.marca_agua_x ?? 0.8, a.marca_agua_y ?? 0.86);
 }
 document.addEventListener("input", (ev) => {
   const t = ev.target;
@@ -927,3 +933,106 @@ document.addEventListener("click", async (ev) => {
 });
 document.addEventListener("change", (ev) => { const t = ev.target; if (t.matches("[data-ev]")) t.closest("label").classList.toggle("on", t.checked); });
 new MutationObserver(() => { const el = $("#panel-auto"); if (el && el.querySelector(".spinner") && !el.dataset.cargando) { el.dataset.cargando = "1"; pintarAutomatizacion(); } }).observe(document.body, { childList: true, subtree: true });
+
+
+// ====================================================================== posiciones a mano: subtítulos y marca de agua
+// Pantalla de muestra donde arrastras un elemento. `ancla`: "abajo" (subtítulos, la línea base) o "centro".
+const PADS = {};
+function padHtml(clave, { x, y, aspecto = "9 / 16", contenido, ancla = "centro", ancho = "11rem" }) {
+  return `<div class="pad-pos" data-pad="${clave}" style="aspect-ratio:${aspecto};width:${ancho}">
+    <div class="pad-item ${ancla}" style="left:${x * 100}%;top:${y * 100}%">${contenido}</div><span class="pad-guia"></span></div>`;
+}
+let padArr = null;
+document.addEventListener("pointerdown", (ev) => {
+  const pad = ev.target.closest("[data-pad]"); if (!pad || !PADS[pad.dataset.pad]) return;
+  ev.preventDefault(); padArr = pad; pad.setPointerCapture?.(ev.pointerId); padMover(ev);
+});
+document.addEventListener("pointermove", (ev) => { if (padArr) padMover(ev); });
+document.addEventListener("pointerup", () => { if (!padArr) return; const def = PADS[padArr.dataset.pad]; const it = $(".pad-item", padArr); padArr = null; def.alSoltar?.(Number(it.dataset.x), Number(it.dataset.y)); });
+function padMover(ev) {
+  const def = PADS[padArr.dataset.pad]; const r = padArr.getBoundingClientRect();
+  let x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+  const [x0, x1, y0, y1] = def.limites || [0.05, 0.95, 0.05, 0.95];
+  x = Math.min(Math.max(x, x0), x1); y = Math.min(Math.max(y, y0), y1);
+  if (Math.abs(x - 0.5) < 0.03) x = 0.5;                                  // se pega al centro
+  x = +x.toFixed(3); y = +y.toFixed(3);
+  const it = $(".pad-item", padArr); it.style.left = `${x * 100}%`; it.style.top = `${y * 100}%`; it.dataset.x = x; it.dataset.y = y;
+  padArr.classList.toggle("centrado", x === 0.5);
+  def.alMover?.(x, y);
+}
+const _aspecto = (fmt) => ({ "9:16": "9 / 16", "4:5": "4 / 5", "3:4": "3 / 4", "2:3": "2 / 3", "1:1": "1 / 1", "4:3": "4 / 3", "16:9": "16 / 9", "21:9": "21 / 9" }[fmt] || "9 / 16");
+
+// subtítulos «donde yo quiera» al crear clips
+function padSubsOpciones(clave, o) {
+  const x = o.subs_x ?? 0.5, y = o.subs_y ?? 0.75;
+  PADS[`subs-${clave}`] = {
+    limites: [0.22, 0.78, 0.12, 0.97],
+    alMover: (nx, ny) => { o.subs_x = nx; o.subs_y = ny; },
+    alSoltar: () => guardarLocal(`clipora.${clave}`, o),
+  };
+  return `<div class="pad-caja">${padHtml(`subs-${clave}`, { x, y, aspecto: _aspecto(o.formato), ancla: "abajo", ancho: o.formato === "16:9" || o.formato === "21:9" ? "15rem" : "8.5rem",
+    contenido: `<span class="pad-sub">ASÍ SE <b>VERÁN</b></span>` })}
+    <p class="small muted" style="margin:0">Arrastra los subtítulos a donde quieras en el video: arriba, al medio, a un lado… Se usa en todos los clips de este proyecto.</p></div>`;
+}
+
+// editor de estilos: lado y altura en pantalla
+function padEstilo(e) {
+  PADS.estilo = {
+    limites: [0.22, 0.78, 0.15, 0.9],
+    alMover: (x, y) => {
+      e.posicion = y; e.posicion_x = x;
+      const r = $("[data-k=posicion]"); if (r) { r.value = y; const h = r.closest("div").querySelector(".hint"); if (h) h.textContent = `${Math.round(y * 100)}%`; }
+    },
+  };
+  return `<div class="field-label">Posición en pantalla <span class="hint">arrástralo: altura y lado</span></div>
+    <div class="pad-caja">${padHtml("estilo", { x: e.posicion_x ?? 0.5, y: e.posicion ?? 0.72, ancla: "abajo", ancho: "7.5rem",
+      contenido: `<span class="pad-sub" style="color:${esc(e.color || "#fff")}">ASÍ SE <b style="color:${esc(e.resalte || "#2BFF7A")}">VEN</b></span>` })}
+    <p class="small muted" style="margin:0">Arriba, en el medio, abajo o a un lado: así quedan en todos los clips con este estilo.</p></div>`;
+}
+// si mueves el control «Altura en pantalla», la muestra se mueve también
+document.addEventListener("input", (ev) => {
+  if (!ev.target.matches("[data-k=posicion]")) return;
+  const it = $('[data-pad="estilo"] .pad-item'); if (it) it.style.top = `${Number(ev.target.value) * 100}%`;
+});
+
+// marca de agua: arrastrar la imagen o el texto en la vista previa
+function aguaManual(img, x, y) {
+  Object.assign(img.style, { left: `${x * 100}%`, top: `${y * 100}%`, right: "auto", bottom: "auto", transform: "translate(-50%,-50%)" });
+}
+function vistaAguaTexto() {
+  const t = $("#agua-txt"); if (!t) return;
+  const a = S.ajustes; t.hidden = !a.marca_agua;
+  if (t.textContent !== (a.marca_agua || "")) t.textContent = a.marca_agua || "";      // sin cambios no se toca (evita un bucle con el observador)
+  if (a.marca_agua_texto_pos === "manual") aguaManual(t, a.marca_agua_texto_x ?? 0.8, a.marca_agua_texto_y ?? 0.06);
+  else Object.assign(t.style, { left: "auto", right: "5%", top: "6%", bottom: "auto", transform: "none" });
+}
+let aguaArr = null;
+document.addEventListener("pointerdown", (ev) => {
+  const prev = ev.target.closest("#agua-prev"); if (!prev) return;
+  const el = ev.target.closest("#agua-txt") || ev.target.closest("#agua-prev img") || (S.ajustes.marca_agua_img ? $("#agua-prev img") : (S.ajustes.marca_agua ? $("#agua-txt") : null));
+  if (!el) return;
+  ev.preventDefault(); aguaArr = { el, prev, txt: el.id === "agua-txt" }; prev.setPointerCapture?.(ev.pointerId); aguaMover(ev);
+});
+document.addEventListener("pointermove", (ev) => { if (aguaArr) aguaMover(ev); });
+document.addEventListener("pointerup", async () => {
+  if (!aguaArr) return; const { txt } = aguaArr; aguaArr = null; const a = S.ajustes;
+  const cambios = txt ? { marca_agua_texto_pos: "manual", marca_agua_texto_x: a.marca_agua_texto_x, marca_agua_texto_y: a.marca_agua_texto_y }
+    : { marca_agua_pos: "manual", marca_agua_x: a.marca_agua_x, marca_agua_y: a.marca_agua_y };
+  try { await api("/api/ajustes", { method: "PUT", body: cambios }); } catch (e) { toast(e.message, "err"); }
+  if (txt && !$("[data-agua-txt-reset]")) { $("#aj-panel").innerHTML = panelAjuste("vender"); vistaAgua(); }
+});
+function aguaMover(ev) {
+  const { el, prev, txt } = aguaArr; const r = prev.getBoundingClientRect();
+  const x = +Math.min(Math.max((ev.clientX - r.left) / r.width, 0.03), 0.97).toFixed(3);
+  const y = +Math.min(Math.max((ev.clientY - r.top) / r.height, 0.03), 0.97).toFixed(3);
+  const a = S.ajustes;
+  if (txt) { a.marca_agua_texto_pos = "manual"; a.marca_agua_texto_x = x; a.marca_agua_texto_y = y; }
+  else { a.marca_agua_pos = "manual"; a.marca_agua_x = x; a.marca_agua_y = y; $$("[data-agua-pos]").forEach((b) => b.classList.toggle("on", b.dataset.aguaPos === "manual")); }
+  aguaManual(el, x, y);
+}
+document.addEventListener("input", (ev) => { if (ev.target.matches("[data-aj=marca_agua]")) { S.ajustes.marca_agua = ev.target.value; vistaAguaTexto(); } });
+document.addEventListener("click", async (ev) => {
+  if (!ev.target.closest("[data-agua-txt-reset]")) return;
+  S.ajustes.marca_agua_texto_pos = "sup-der"; await api("/api/ajustes", { method: "PUT", body: { marca_agua_texto_pos: "sup-der" } });
+  $("#aj-panel").innerHTML = panelAjuste("vender"); vistaAgua();
+});

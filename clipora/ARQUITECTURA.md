@@ -82,11 +82,14 @@ Clipora-Studio/
    ├─ highlights.py    video resumen con los mejores momentos (uniones por grupos de 8: poca RAM)
    ├─ doblaje.py       doblaje con ElevenLabs (voz clonada) y subtítulos traducidos con Claude
    ├─ automatizacion.py webhooks salientes (Zapier, Make, Slack…) y aviso del programador
+   ├─ camvivo.py       tu cámara mientras ves el live: pedazos + sincronía → pista de cámara en cada clip
+   ├─ camweb.py        grabaciones de la cámara web (el navegador compone y graba; aquí se pasan a MP4)
    ├─ modelos/         detector de caras YuNet (incluido)
    ├─ requirements.txt
    └─ web/
       ├─ index.html    estructura e íconos
       ├─ app.js        dashboard, proyectos, editor, ajustes
+      ├─ camweb.js     cámara web: lienzo con capas (contenido + cámara), diseños, grabación (MediaRecorder)
       ├─ pro.js        resultados por viralidad, edición por texto, B-roll, emojis, marca,
       │                línea de tiempo multipista, programador social, espacios y créditos
       ├─ app.css

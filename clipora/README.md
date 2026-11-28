@@ -151,6 +151,26 @@ Nuevo en el menú: **Studio (editor pro)**. Todo lo anterior sigue igual; el Stu
   aplicaba. Además la lista de proyectos ya no se redibuja cada 2,5 s si nada cambió (un clic en la papelera justo
   en ese momento se perdía).
 
+
+- **Cámara web (v2.7)**: graba tu cámara junto a un live o video de Clipora, un video de tu equipo, tu pantalla o
+  un juego, u otra cámara (invitado). Diseños listos: pantalla dividida (contenido arriba o abajo), gameplay,
+  reacción, podcast, cámara redonda en la esquina… Cada parte se arrastra y se cambia de tamaño; forma (recta,
+  redondeada, círculo), borde, zoom, encuadre, fondo y volumen de cada sonido. Guardas tus diseños, descargas la
+  grabación o la mandas a Clipora para sacarle clips.
+- **Cámara con imagen, GIF, video o avatar (v2.8)**: en la parte «Tu cámara» puedes poner, en vez de la cámara
+  web, una imagen o un GIF animado (con una segunda imagen para cuando hablas, estilo PNGtuber), un video en
+  bucle o un avatar animado que se mueve con tu voz. Resoluciones de 480p a 4K, 24/30/60 fps y formatos 9:16,
+  16:9, 1:1, 4:5, 3:4, 4:3 y 21:9.
+- **Mi cámara en el live (v2.10)**: en la página de un live (o de un video) enciendes tu cámara mientras lo ves;
+  se graba en pedazos que se suben solos y se sincroniza con lo que ves. Cada clip que sacas (automático o con
+  «Últimos 30 s / 1 min / 2 min») lleva tu cámara y tu voz de ese mismo momento, en la forma (círculo, cuadrada,
+  vertical, ancha), tamaño, borde y lugar que elijas. «Poner mi cámara en los clips ya hechos» los vuelve a renderizar.
+- **Ajustes de cámara y color (v2.9)**: corrección de color por cada parte (gamma, contraste, luminosidad,
+  saturación, tonalidad, temperatura, nitidez, opacidad, multiplicar y añadir color, con estilos rápidos) y los
+  ajustes propios de la cámara web (brillo, contraste, saturación, nitidez, balance de blancos, exposición,
+  enfoque, zoom, pan/tilt, con «Auto»), solo los que tu cámara permite.
+- **Posiciones a mano (v2.7)**: subtítulos «Donde yo quiera» al crear clips y en cada estilo (altura y lado), y
+  marca de agua (imagen y texto) arrastrándola a cualquier lugar.
 Detalles técnicos en `ARQUITECTURA.md`.
 
 ## Rendimiento: poca RAM, más CPU

@@ -126,7 +126,7 @@ async def _sin_cache(request: Request, call_next):
 def _huella_web() -> str:
     """Cambia cada vez que cambian app.js / app.css: las URLs nuevas obligan a descargar la versión nueva."""
     try:
-        return f"{__version__}-" + "-".join(str(int((WEB / f).stat().st_mtime)) for f in ("app.js", "app.css", "pro.js", "studio.js", "studio2.js", "studio3.js", "studio.css"))
+        return f"{__version__}-" + "-".join(str(int((WEB / f).stat().st_mtime)) for f in ("app.js", "app.css", "pro.js", "studio.js", "studio2.js", "studio3.js", "studio.css", "camweb.js", "camvivo.js"))
     except OSError:
         return __version__
 
@@ -158,7 +158,7 @@ def _p(pid: str) -> dict:
 def inicio():
     v = _huella_web()
     html = (WEB / "index.html").read_text(encoding="utf-8")
-    for f in ("app.js", "app.css", "pro.js", "studio.js", "studio2.js", "studio3.js", "studio.css"):
+    for f in ("app.js", "app.css", "pro.js", "studio.js", "studio2.js", "studio3.js", "studio.css", "camweb.js", "camvivo.js"):
         html = html.replace(f"/static/{f}\"", f"/static/{f}?v={v}\"")
     return HTMLResponse(html, headers={"Cache-Control": "no-store"})
 
@@ -337,6 +337,145 @@ async def crear_desde_archivo(archivo: UploadFile = File(...), opciones: str = F
     store.actualizar_proyecto(p["id"], fuente=str(destino))
     trabajos.procesar_video(p["id"])
     return store.proyecto(p["id"])
+
+
+# ------------------------------------------------------------------ cámara web (grabaciones del navegador)
+def _proyecto_desde_grabacion(g: dict, opciones: dict | None, espacio: str) -> dict:
+    from . import camweb
+    src = camweb.ruta(g["archivo"])
+    if not src:
+        raise HTTPException(404, "La grabación todavía no está lista")
+    p = store.crear_proyecto(tipo="video", nombre=g["nombre"], nombre_auto=False, opciones=_opciones(opciones),
+                             espacio=espacio)
+    destino = store.dir_proyecto(p["id"]) / "fuente.mp4"
+    try:
+        os.link(src, destino)                 # sin copiar: mismo archivo, cero espacio extra
+    except OSError:
+        shutil.copyfile(src, destino)
+    store.actualizar_proyecto(p["id"], fuente=str(destino))
+    camweb.actualizar(g["id"], proyecto=p["id"])
+    trabajos.procesar_video(p["id"])
+    return store.proyecto(p["id"])
+
+
+# ------------------------------------------------------------------ tu cámara mientras ves el live (y en los clips)
+@app.get("/api/proyectos/{pid}/camvivo")
+def camvivo_estado(pid: str):
+    from . import camvivo
+    _p(pid)
+    ses = camvivo.sesiones(pid)
+    return {"config": camvivo.config(pid), "cobertura": camvivo.cobertura(pid),
+            "sesiones": [{"id": s["id"], "pedazos": len(s["segmentos"]), "listos": sum(1 for g in s["segmentos"] if g.get("listo")),
+                          "segundos": round(sum(g.get("dur", 0) for g in s["segmentos"]), 1)} for s in ses]}
+
+
+@app.put("/api/proyectos/{pid}/camvivo")
+async def camvivo_config(pid: str, request: Request):
+    from . import camvivo
+    _p(pid)
+    return camvivo.guardar_config(pid, await request.json())
+
+
+@app.post("/api/proyectos/{pid}/camvivo/sesion")
+def camvivo_sesion(pid: str):
+    from . import camvivo
+    _p(pid)
+    return {"id": camvivo.iniciar(pid)}
+
+
+@app.post("/api/proyectos/{pid}/camvivo/{sid}/pedazo")
+async def camvivo_pedazo(pid: str, sid: str, request: Request, n: int = 0, ini: float = 0.0):
+    import tempfile
+    from . import camvivo
+    _p(pid)
+    fd, ruta = tempfile.mkstemp(prefix="clipora-cam-", suffix=".webm")
+    with os.fdopen(fd, "wb") as f:
+        async for trozo in request.stream():
+            f.write(trozo)
+    camvivo.agregar_segmento(pid, sid, n, ini, Path(ruta))
+    return {"ok": True}
+
+
+@app.post("/api/proyectos/{pid}/camvivo/{sid}/sync")
+async def camvivo_sync(pid: str, sid: str, request: Request):
+    from . import camvivo
+    _p(pid)
+    d = await request.json()
+    return {"ok": True, "n": camvivo.agregar_muestras(pid, sid, d.get("muestras") or [])}
+
+
+@app.post("/api/proyectos/{pid}/camvivo/aplicar")
+def camvivo_aplicar(pid: str):
+    """Vuelve a renderizar los clips que tienen tu cámara en su momento (por ejemplo, tras moverla de lugar)."""
+    from . import camvivo
+    p = _p(pid)
+    cob = camvivo.cobertura(pid)
+    n = 0
+    for c in p.get("clips", []):
+        if any(a < float(c["fin"]) and float(c["inicio"]) < b for a, b in cob) and c.get("estado") in ("listo", "error"):
+            trabajos.encolar_render(pid, c["id"])
+            n += 1
+    return {"ok": True, "n": n}
+
+
+@app.get("/api/camweb")
+def camweb_lista():
+    from . import camweb
+    return {"grabaciones": camweb.lista(), "disenos": store.ajustes().get("camweb_disenos") or []}
+
+
+@app.post("/api/camweb")
+async def camweb_subir(archivo: UploadFile = File(...), nombre: str = Form(""), accion: str = Form("guardar"),
+                       diseno: str = Form(""), opciones: str = Form("{}"), fps: int = Form(30)):
+    import json
+    from . import camweb
+    espacio = _con_creditos() if accion == "clips" else ""
+    ext = Path(archivo.filename or "g.webm").suffix.lower() or ".webm"
+    g, original = camweb.nueva(nombre, ext, diseno)
+    with original.open("wb") as f:
+        while chunk := await archivo.read(8 << 20):
+            f.write(chunk)
+    ops = json.loads(opciones or "{}")
+    despues = (lambda gg: _proyecto_desde_grabacion(gg, ops, espacio)) if accion == "clips" else None
+    camweb.convertir(g["id"], original, despues, fps)
+    return camweb.obtener(g["id"])
+
+
+@app.post("/api/camweb/{gid}/clips")
+async def camweb_clips(gid: str, request: Request):
+    from . import camweb
+    g = camweb.obtener(gid)
+    if not g or g.get("estado") != "listo":
+        raise HTTPException(404, "La grabación no existe o no está lista")
+    d = await request.json() if (await request.body()) else {}
+    return _proyecto_desde_grabacion(g, d.get("opciones"), _con_creditos())
+
+
+@app.get("/api/camweb/archivo/{nombre}")
+def camweb_archivo(nombre: str, descargar: bool = False):
+    from . import camweb
+    f = camweb.ruta(nombre)
+    if not f:
+        raise HTTPException(404)
+    g = next((x for x in camweb.lista() if x.get("archivo") == f.name), None)
+    if descargar and g:
+        return FileResponse(f, filename=f"{g['nombre']}.mp4")
+    return FileResponse(f)
+
+
+@app.delete("/api/camweb/{gid}")
+def camweb_borrar(gid: str):
+    from . import camweb
+    camweb.borrar(gid)
+    return {"ok": True}
+
+
+@app.put("/api/camweb/disenos")
+async def camweb_disenos(request: Request):
+    d = await request.json()
+    ds = [x for x in (d.get("disenos") or []) if isinstance(x, dict)][:40]
+    store.guardar_ajustes({"camweb_disenos": ds})
+    return {"ok": True, "disenos": ds}
 
 
 @app.post("/api/proyectos/live")
@@ -1238,7 +1377,7 @@ def borrar_estilo(eid: str):
     return {"ok": True}
 
 
-_AJ_PROPIOS = ("webhooks", "api_token", "elevenlabs_guardada")  # se cambian solo desde sus propias secciones
+_AJ_PROPIOS = ("webhooks", "api_token", "elevenlabs_guardada", "camweb_disenos")  # se cambian solo desde sus propias secciones
 
 
 @app.get("/api/ajustes")

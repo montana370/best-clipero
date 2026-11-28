@@ -197,6 +197,10 @@ AJUSTES_DEFECTO = {
     "marca_agua": "", "firma_texto": "",
     "marca_agua_img": "",            # imagen de marca de agua (en data/clipora/marca), siempre con transparencia
     "marca_agua_pos": "inf-der", "marca_agua_tam": 0.2, "marca_agua_opacidad": 0.35,
+    "marca_agua_x": 0.8, "marca_agua_y": 0.86,          # centro de la imagen cuando la pones a mano (pos = manual)
+    "marca_agua_texto_pos": "sup-der",                   # sup-der | manual
+    "marca_agua_texto_x": 0.8, "marca_agua_texto_y": 0.06,
+    "camweb_disenos": [],                                # diseños de cámara web guardados por ti
     "render_resolucion": "1080",   # 720 | 1080 | 1440 (2K) | 2160 (4K) | 2880 (5K) | 4320 (8K)
     "render_fps": 30, "render_calidad": 20, "render_preset": "medium",
     "render_codec": "h264",        # h264 (compatible con todo) | h265 (archivos ~40% más livianos)
@@ -229,7 +233,8 @@ PERSONALIZAR_DEFECTO = {
     "gancho": False,            # título gancho los primeros 2.8 s
     "barra": False,             # barra de progreso de retención
     "enfasis": False,           # golpes de zoom en los momentos fuertes
-    "subs_pos": "estilo",       # estilo | arriba | medio | abajo  (en el editor: donde quieras)
+    "subs_pos": "estilo",       # estilo | arriba | medio | abajo | manual  (en el editor: donde quieras)
+    "subs_x": 0.5, "subs_y": 0.75,   # posición elegida a mano (subs_pos = manual)
     "prompt": "",               # «Encuentra los mejores consejos de marketing»
     "velocidad": 1.0,           # 0.5 = más lento … 2 = el doble de rápido
     "filtro": "normal",         # normal | bn | bn_contraste | sepia | calido | frio | vivido | cine | retro

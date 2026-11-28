@@ -329,6 +329,8 @@ def generar_ass(palabras: list[dict], estilo: dict, W: int, H: int, destino: Pat
         # posición elegida por ti: alto (y) y lado (x) en cualquier parte de la pantalla
         estilo = {**estilo, "posicion": min(max(float(pos.get("y", estilo.get("posicion", 0.72))), 0.08), 0.97)}
         pos_x = min(max(float(pos.get("x", 0.5)), 0.1), 0.9)
+    elif abs(float(estilo.get("posicion_x", 0.5)) - 0.5) > 0.01:
+        pos_x = min(max(float(estilo.get("posicion_x", 0.5)), 0.1), 0.9)     # lado elegido en el estilo
     esc = W / 1080
     tam = int(estilo.get("tam", 70) * esc * (1.0 if W <= H else 0.75))
     caja = bool(estilo.get("fondo"))
@@ -443,6 +445,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                       r"{\fad(0,250)\fscx80\fscy80\t(0,160,\fscx100\fscy100)}" + g)
     if marca_agua:
         fin_total = max((w["fin"] for w in palabras), default=gancho_dur) + 3600
-        lineas.append(f"Dialogue: 1,{_tiempo(0)},{_tiempo(fin_total)},Marca,,0,0,0,,{_esc(marca_agua)}")
+        pre_m = ""
+        if m.get("marca_agua_texto_pos") == "manual":       # texto de marca de agua donde lo pusiste a mano
+            mx = min(max(float(m.get("marca_agua_texto_x", 0.8)), 0.02), 0.98)
+            my = min(max(float(m.get("marca_agua_texto_y", 0.06)), 0.02), 0.98)
+            pre_m = "{\\an5\\pos(" + f"{int(W * mx)},{int(H * my)}" + ")}"
+        lineas.append(f"Dialogue: 1,{_tiempo(0)},{_tiempo(fin_total)},Marca,,0,0,0,,{pre_m}{_esc(marca_agua)}")
     destino.write_text(cab + "\n".join(lineas) + "\n", encoding="utf-8")
     return destino

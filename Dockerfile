@@ -4,7 +4,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     HOST=0.0.0.0 \
-    CLIPORA_DATA_DIR=/app/data/clipora
+    CLIPORA_DATA_DIR=/data/clipora \
+    HF_HOME=/data/modelos-ia
 
 # Dependencias del sistema: FFmpeg, librerias de OpenCV/Whisper y fuentes para subtitulos ASS
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -36,7 +37,8 @@ RUN pip install --upgrade pip && \
 COPY . .
 
 # Carpetas de datos y salida por defecto
-RUN mkdir -p /app/data/clipora /root/Downloads
+# /data es el volumen de Railway: proyectos, clips y grabaciones de la cámara se conservan entre versiones
+RUN mkdir -p /data/clipora /root/Downloads
 
 EXPOSE 8790
 

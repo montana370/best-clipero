@@ -936,6 +936,30 @@ def render(fuente: str | Path, info: dict, planos: list[dict], W: int, H: int, d
         if cad:
             filtros.append(f"[{v}]" + ",".join(cad) + "[vu]")
             v = "vu"
+    # tu cámara (grabada mientras veías el live): pista alineada con el clip, en su forma, tamaño y lugar
+    cam = ex.get("camara") if modo != "segmento" else None
+    cam_idx = None
+    if cam and Path(cam["path"]).exists():
+        cw, ch, cx, cy = int(cam["w"]), int(cam["h"]), int(cam["x"]), int(cam["y"])
+        cam_idx = nueva_entrada(["-i", str(cam["path"])])
+        cad = f"[{cam_idx}:v]setpts=PTS-STARTPTS,fps={fps},scale={cw}:{ch}:force_original_aspect_ratio=increase,crop={cw}:{ch}" \
+              + (",hflip" if cam.get("espejo") else "") + ",format=yuva420p"
+        if cam.get("mask") and Path(cam["mask"]).exists():
+            im = nueva_entrada(["-loop", "1", "-t", f"{total + 1:.3f}", "-i", str(cam["mask"])])
+            filtros.append(cad + "[cam0]")
+            filtros.append(f"[{im}:v]format=gray,scale={cw}:{ch}[cmk]")
+            filtros.append("[cam0][cmk]alphamerge[cam1]")
+        else:
+            filtros.append(cad + "[cam1]")
+        vis = cam.get("visible") or []
+        en = "+".join(f"between(t,{a:.3f},{b:.3f})" for a, b in vis) if vis else "1"
+        filtros.append(f"[{v}][cam1]overlay={cx}:{cy}:eof_action=pass:format=auto:enable='{en}'[vcam]")
+        v = "vcam"
+        if cam.get("marco") and Path(cam["marco"]).exists():
+            im2 = nueva_entrada(["-loop", "1", "-t", f"{total + 1:.3f}", "-i", str(cam["marco"])])
+            filtros.append(f"[{im2}:v]format=rgba[cmar]")
+            filtros.append(f"[{v}][cmar]overlay={cx}:{cy}:eof_action=pass:format=auto:enable='{en}'[vcm]")
+            v = "vcm"
     if abs(vel - 1) > 1e-3:
         filtros.append(f"[{v}]setpts=PTS/{vel:.4f},fps={fps}[vv]")
         v = "vv"
@@ -967,7 +991,10 @@ def render(fuente: str | Path, info: dict, planos: list[dict], W: int, H: int, d
         idx = nueva_entrada(["-i", str(logo["path"])])
         m = int(W * 0.04)
         pos = logo.get("pos", "sup-der")
-        if pos == "centro":
+        if pos == "manual":                       # donde la pusiste a mano (centro de la imagen), sin salirse
+            cx, cy = float(logo.get("x", 0.8)), float(logo.get("y", 0.86))
+            x_, y_ = f"'max(0,min(W-w,{cx:.4f}*W-w/2))'", f"'max(0,min(H-h,{cy:.4f}*H-h/2))'"
+        elif pos == "centro":
             x_, y_ = "(W-w)/2", "(H-h)/2"
         else:
             x_ = f"{m}" if pos.endswith("izq") else f"W-w-{m}"
@@ -1001,6 +1028,11 @@ def render(fuente: str | Path, info: dict, planos: list[dict], W: int, H: int, d
                 a = "acc"
             else:
                 a = "acm"
+        if cam_idx is not None and cam.get("voz"):
+            filtros.append(f"[{cam_idx}:a]asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,"
+                           f"volume={max(0.0, float(cam.get('vol_voz', 1.0))):.3f}[camv]")
+            filtros.append(f"[{a}][camv]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[acv]")
+            a = "acv"
         if un_on and un.get("huella_audio"):
             g = float(un.get("eq_audio", 1.5) or 1.5)
             filtros.append(f"[{a}]highpass=f=35,equalizer=f=3150:t=q:w=1.1:g={g:.1f},equalizer=f=180:t=q:w=0.9:g={-g / 2:.1f}[ah0]")

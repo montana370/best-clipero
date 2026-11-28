@@ -110,7 +110,7 @@ const OPC = {
     ["medio", "Medio", "+ espejo a veces, giro leve, encuadre en movimiento, viñeta y grano.", "bolt"], ["fuerte", "Fuerte", "+ espejo, voz más distinta, marco y color marcado.", "star"],
     ["extremo", "Extremo", "Todo al máximo: para resubir contenido muy vigilado.", "shield"]],
   division: [["auto", "Automática (director)"], ["director", "Director: 1 o 2 cámaras"], ["camara", "Sigue al que habla"], ["1", "1 persona"], ["2", "Dividida 2"], ["3", "Dividida en 3"], ["esquina", "Persona en esquina"], ["gameplay", "Gameplay"], ["ajustar", "Pantalla completa"]],
-  subs_pos: [["estilo", "Como el estilo"], ["arriba", "Arriba"], ["medio", "En el medio"], ["abajo", "Abajo"]],
+  subs_pos: [["estilo", "Como el estilo"], ["arriba", "Arriba"], ["medio", "En el medio"], ["abajo", "Abajo"], ["manual", "Donde yo quiera"]],
   cantidad: [[0, "Todos los buenos"], [5, "5 clips"], [10, "10 clips"], [20, "20 clips"], [40, "40 clips"]],
   modo: [["sin-ia", "Sin IA", "Picos de audio y energía. Rápido y gratis.", "bolt"], ["con-ia", "Con IA", "Ve todo el video, puntúa cada momento y saca todos los buenos con título.", "sparkle"], ["con-agente", "Con mi agente", "La IA sigue tus instrucciones de Ajustes › Agente.", "robot"]],
 };
@@ -122,9 +122,9 @@ const DIV_NOM = Object.fromEntries(OPC.division);
 const RUTAS = {
   "": pgInicio, trabajos: pgTrabajos, descargas: pgDescargas, rostros: pgRostros, estilos: pgEstilos,
   edicion: pgEdicion, ventas: pgVentas, ajustes: pgAjustes, soporte: pgSoporte, proyecto: pgProyecto, editor: abrirEditor,
-  calendario: (...a) => pgCalendario(...a), highlights: (...a) => pgHighlights(...a),
+  calendario: (...a) => pgCalendario(...a), highlights: (...a) => pgHighlights(...a), camweb: (...a) => pgCamweb(...a),
 };
-const TITULOS = { "": "Inicio", trabajos: "Trabajos realizados", descargas: "Descargas y grabaciones", rostros: "Rostros guardados", estilos: "Estilos de subtítulos", edicion: "Edición", ventas: "Ventas", ajustes: "Ajustes", soporte: "Soporte y contacto", proyecto: "Proyecto", calendario: "Programador social", highlights: "Highlights" };
+const TITULOS = { "": "Inicio", trabajos: "Trabajos realizados", descargas: "Descargas y grabaciones", rostros: "Rostros guardados", estilos: "Estilos de subtítulos", edicion: "Edición", ventas: "Ventas", ajustes: "Ajustes", soporte: "Soporte y contacto", proyecto: "Proyecto", calendario: "Programador social", highlights: "Highlights", camweb: "Cámara web" };
 
 async function navegar() {
   const partes = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
@@ -217,7 +217,7 @@ function personalizar(clave, esLive) {
       ${esLive ? `<div class="opt-group"><label>Tipo de clipeo</label>${chips("tipo", [["automatico", "Automático (corta solo en los picos)"], ["manual", "Manual (tú decides cuándo)"]])}</div>`
         : `<div class="opt-group"><label>Cantidad</label>${chips("cantidad", OPC.cantidad)}</div>`}
       <div class="opt-group"><label>Estilo de subtítulos</label>${chips("estilo", S.estilos.map((e) => [e.id, e.nombre]))}</div>
-      <div class="opt-group"><label>Posición de los subtítulos <span class="hint">en el editor los puedes arrastrar a donde quieras</span></label>${chips("subs_pos", OPC.subs_pos)}</div>
+      <div class="opt-group"><label>Posición de los subtítulos <span class="hint">en el editor los puedes arrastrar a donde quieras</span></label>${chips("subs_pos", OPC.subs_pos)}${o.subs_pos === "manual" ? padSubsOpciones(clave, o) : ""}</div>
       <div class="opt-group row wrap" style="gap:1.4rem">
         <label class="switch"><input type="checkbox" data-perso="${clave}" data-campo="subtitulos" ${o.subtitulos ? "checked" : ""}>Subtítulos automáticos</label>
         <label class="switch"><input type="checkbox" data-perso="${clave}" data-campo="detectar_rostros" ${o.detectar_rostros ? "checked" : ""}>Detectar rostros${esLive ? " mientras graba" : ""}</label>
@@ -685,6 +685,7 @@ function editorEstilo(base) {
       ${campo("tam", `Tamaño <span class="hint">${e.tam}</span>`, `<input type="range" min="36" max="120" data-k="tam" value="${e.tam}" style="width:100%">`)}
       ${campo("palabras", `Palabras por bloque <span class="hint">${e.palabras}</span>`, `<input type="range" min="1" max="8" data-k="palabras" value="${e.palabras}" style="width:100%">`)}
       ${campo("posicion", `Altura en pantalla <span class="hint">${Math.round(e.posicion * 100)}%</span>`, `<input type="range" min="0.15" max="0.9" step="0.01" data-k="posicion" value="${e.posicion}" style="width:100%">`)}
+      <div class="full">${padEstilo(e)}</div>
       ${campo("animacion", "Cómo entra", `<select class="select input" data-k="animacion">${Object.entries(ANIM_NOM).map(([v, t]) => `<option value="${v}" ${v === e.animacion ? "selected" : ""}>${t}</option>`).join("")}</select>`)}
       <div class="full row wrap" style="gap:1.4rem"><label class="switch"><input type="checkbox" data-k="mayus" ${e.mayus ? "checked" : ""}>MAYÚSCULAS</label>
         <label class="switch"><input type="checkbox" data-k="resaltar_claves" ${e.resaltar_claves ? "checked" : ""}>Resaltar palabras clave</label>
@@ -1285,7 +1286,7 @@ function pintarEditor() {
     const r = $("#lienzo").getBoundingClientRect();
     E.hist.push(snap()); E.fut = []; mano.setPointerCapture(ev.pointerId); mano.classList.add("arrastrando");
     const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {};
-    const p0 = E.ed.sub_pos || { x: 0.5, y: est.posicion ?? 0.72 }; const x0 = ev.clientX, y0 = ev.clientY;
+    const p0 = E.ed.sub_pos || { x: est.posicion_x ?? 0.5, y: est.posicion ?? 0.72 }; const x0 = ev.clientX, y0 = ev.clientY;
     mano.onpointermove = (m) => ponerPosSubs(p0.x + (m.clientX - x0) / r.width, p0.y + (m.clientY - y0) / r.height, { guardar: false });
     mano.onpointerup = () => { mano.onpointermove = null; mano.classList.remove("arrastrando"); E.sucio = true; marcarGuardado(false); programarGuardado(); if (E.tab === "subs") pintarPanel(); };
   };
@@ -1401,7 +1402,7 @@ function dibujar() {
     ctx.fillStyle = "rgba(0,0,0,.35)"; ctx.fillRect(0, y, cw, h);
     ctx.fillStyle = E.ed.extras.barra_color || S.ajustes.barra_color || "#FFD52E"; ctx.fillRect(0, y, cw * clamp(tOut / Math.max(dOut, 0.1), 0, 1), h);
   }
-  if (S.ajustes.marca_agua) { ctx.save(); ctx.font = `800 ${Math.round(cw * 0.032)}px Arial`; ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = cw * 0.004; const y = ch * (S.ajustes.margen_sup || .06) + cw * .03; ctx.strokeText(S.ajustes.marca_agua, cw * .95, y); ctx.fillText(S.ajustes.marca_agua, cw * .95, y); ctx.restore(); }
+  if (S.ajustes.marca_agua) { ctx.save(); ctx.font = `800 ${Math.round(cw * 0.032)}px Arial`; ctx.textAlign = "right"; ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.lineWidth = cw * 0.004; let y = ch * (S.ajustes.margen_sup || .06) + cw * .03, xm = cw * .95; if (S.ajustes.marca_agua_texto_pos === "manual") { ctx.textAlign = "center"; ctx.textBaseline = "middle"; xm = cw * (S.ajustes.marca_agua_texto_x ?? 0.8); y = ch * (S.ajustes.marca_agua_texto_y ?? 0.06); } ctx.strokeText(S.ajustes.marca_agua, xm, y); ctx.fillText(S.ajustes.marca_agua, xm, y); ctx.restore(); }
   dibujarEmojis(ctx, cw, ch, tOut); dibujarLogo(ctx, cw, ch);
   const tt = $("#ed-tiempo"); if (tt) tt.textContent = `${fmtT(tOut)} / ${fmtT(dOut)}${velE() !== 1 ? ` · ×${velE().toFixed(2)}` : ""}`;
 }
@@ -1411,7 +1412,7 @@ function moverManoSubs() {
   if (E.ed.subtitulos === false) { m.hidden = true; return; }
   m.hidden = false;
   const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {};
-  const sp = E.ed.sub_pos || { x: 0.5, y: est.posicion ?? 0.72 };
+  const sp = E.ed.sub_pos || { x: est.posicion_x ?? 0.5, y: est.posicion ?? 0.72 };
   const c = E.subCaja || { x: sp.x, y: sp.y, w: 0.6, h: 0.07 };
   m.style.left = `${c.x * 100}%`; m.style.top = `${c.y * 100}%`;
   m.style.width = `${Math.max(c.w, 0.25) * 100 + 4}%`; m.style.height = `${Math.max(c.h, 0.05) * 100 + 1.5}%`;
@@ -1489,7 +1490,7 @@ function dibujarSubs(ctx, cw, ch, t) {
   const lineas = []; let cur = [], ancho = 0;
   palabras.forEach((p, i) => { const w = ctx.measureText(p).width; if (cur.length && ancho + esp + w > maxW) { lineas.push(cur); cur = []; ancho = 0; } cur.push({ p, i, w }); ancho += (cur.length > 1 ? esp : 0) + w; });
   if (cur.length) lineas.push(cur);
-  const sp = E.ed.sub_pos || { x: 0.5, y: est.posicion };
+  const sp = E.ed.sub_pos || { x: est.posicion_x ?? 0.5, y: est.posicion };
   const lh = tam * 1.18; const y0 = ch * sp.y - lh * 0.55 - (lineas.length - 1) * lh;
   const anchoMax = Math.max(...lineas.map((ln) => ln.reduce((a, x) => a + x.w, 0) + esp * (ln.length - 1)));
   E.subCaja = { x: sp.x, y: sp.y, w: anchoMax / cw, h: (lineas.length * lh) / ch };
@@ -1692,7 +1693,7 @@ function pintarPanel() {
       <div class="chips">${[["estilo", "Del estilo"], ["arriba", "Arriba"], ["medio", "Medio"], ["abajo", "Abajo"]].map(([k, t]) => {
         const p = POS_SUBS[k]; const on = k === "estilo" ? !E.ed.sub_pos : E.ed.sub_pos && Math.abs(E.ed.sub_pos.y - p.y) < 0.01 && Math.abs(E.ed.sub_pos.x - 0.5) < 0.01;
         return `<button class="chip ${on ? "on" : ""}" data-subpos="${k}">${t}</button>`; }).join("")}</div>
-      ${(() => { const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {}; const sp = E.ed.sub_pos || { x: 0.5, y: est.posicion ?? 0.72 };
+      ${(() => { const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {}; const sp = E.ed.sub_pos || { x: est.posicion_x ?? 0.5, y: est.posicion ?? 0.72 };
         return `<div class="pro-sl"><div class="field-label">Altura <span class="hint">${Math.round(sp.y * 100)}%</span></div><input type="range" min="0.1" max="0.97" step="0.005" value="${sp.y}" data-subpos-eje="y" style="width:100%"></div>
         <div class="pro-sl"><div class="field-label">Lado <span class="hint">${sp.x === 0.5 ? "centro" : `${Math.round(sp.x * 100)}%`}</span></div><input type="range" min="0.1" max="0.9" step="0.005" value="${sp.x}" data-subpos-eje="x" style="width:100%"></div>`; })()}</div>
     <div class="ed-sec"><h4>Estilo</h4><div class="mini-estilos">${S.estilos.map((e) => `<button class="mini-estilo ${E.ed.estilo === e.id ? "on" : ""}" data-estilo-ed="${e.id}" title="${esc(e.nombre)}">${previewEstilo(e, "así se", 0.82)}</button>`).join("")}</div>
@@ -1873,7 +1874,7 @@ function inputEditor(ev) {
   if (t.matches("[data-ia-manos]")) { E.manosLibres = t.checked; if (t.checked) escucharVoz(true); else if (reconocedor) { try { reconocedor.stop(); } catch { /* */ } } return; }
   if (t.matches("[data-subpos-eje]")) {
     if (!E._posSnap) { E.hist.push(snap()); E.fut = []; E._posSnap = true; setTimeout(() => { if (E) E._posSnap = false; }, 800); }
-    const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {}; const sp = E.ed.sub_pos || { x: 0.5, y: est.posicion ?? 0.72 };
+    const est = S.estilos.find((e) => e.id === E.ed.estilo) || S.estilos[0] || {}; const sp = E.ed.sub_pos || { x: est.posicion_x ?? 0.5, y: est.posicion ?? 0.72 };
     const v = Number(t.value); ponerPosSubs(t.dataset.subposEje === "x" ? v : sp.x, t.dataset.subposEje === "y" ? v : sp.y);
     const h = t.parentElement.querySelector(".hint"); if (h) h.textContent = t.dataset.subposEje === "y" ? `${Math.round(v * 100)}%` : (E.ed.sub_pos.x === 0.5 ? "centro" : `${Math.round(v * 100)}%`);
   }
