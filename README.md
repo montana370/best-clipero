@@ -80,6 +80,16 @@ Personajes originales dibujados a mano cuentan historias de superación:
 - **Voces por personaje**: gratis (con tono más agudo/infantil/grave), o voces de ElevenLabs/OpenAI distintas por género asignadas solas.
 - Vertical u horizontal hasta 4K, de 40 s a ~7 min, varios videos de una vez; video, texto con hashtags, guion, .srt y miniaturas.
 
+### 🎞️ Animados en estilo de cine con Lemo-Opuscar (Claude Code)
+Además de la página, puedes pedirle a Claude Code un video animado hecho en código con uno de los
+99 estilos de [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) (acuarela, anime 80s, caricatura
+clásica, ukiyo-e con olas, isla low-poly…). Ideal para historias del mar y el océano.
+1. Abre esta carpeta en Claude Code y acepta instalar el plugin `lemo-opuscar` (ya viene activado en `.claude/settings.json`).
+   A mano: `/plugin marketplace add lemomo-ai/lemo-opuscar` y `/plugin install lemo-opuscar@lemolab`.
+2. Pide, por ejemplo: «hazme un video animado vertical de 45 s, estilo acuarela, de una tortuga que cruza el océano, con voz en español».
+3. Necesita Node 20+, Python 3.11+ y ffmpeg en tu PC; la primera vez descarga sus dependencias (unos minutos).
+   El video queda en `videos-lemo/<nombre>/`.
+
 ## ✝️ Iglesia · mensajes bíblicos (pestaña **Iglesia** o `index.html?modo=iglesia`)
 - **Versículos 100 % reales**: se descargan al momento de la **Biblia Reina-Valera 1909** (dominio público, api.getbible.net) y se muestran y narran tal cual.
   La página nunca escribe ni cambia un versículo; si una cita no existe, avisa y no hace el video. Solo opcional: «ortografía actual» (la «á» suelta de 1909 → «a»).

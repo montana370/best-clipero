@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .env
 data/
+
+# Videos hechos con Lemo-Opuscar
+videos-lemo/*/render/
+videos-lemo/**/*.mp4
